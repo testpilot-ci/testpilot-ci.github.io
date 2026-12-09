@@ -244,7 +244,7 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
   // One pool file, three systems. Only the marked lines change.
   const pools = {
     linux: ['linux,x64', '/opt/testpilot/backends/docker.sh', 'IMAGE=testpilot/runner-linux', 'Linux containers on a Linux server, ready in seconds.'],
-    windows: ['windows,x64', '/opt/testpilot/backends/qemu.sh', 'DISK=/var/lib/testpilot/windows.qcow2', 'Windows virtual machines with KVM on a Linux server, or Windows on ARM on a Mac.'],
+    windows: ['windows,x64', '/opt/testpilot/backends/qemu.sh', 'DISK=/var/lib/testpilot/windows.qcow2', 'Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac.'],
     macos: ['macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=ghcr.io/cirruslabs/macos-tahoe-base:latest', 'macOS virtual machines on a Mac with Apple silicon, two at a time.'],
   };
   const file = document.getElementById('swapfile'), hint = document.getElementById('swaphint');
