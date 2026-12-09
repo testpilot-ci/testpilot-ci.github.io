@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>testpilot · Self-hosted CI runners for GitHub Actions</title>
-<meta name="claude:search" content="Homepage for testpilot, an open-source tool that runs self-hosted GitHub Actions runners on machines you own, with a fresh Linux, Windows or macOS machine for every job. A black, grey and white page with an aviator helmet logo, a large slowly turning propeller behind the headline, and a platform table. Similar to a modern developer tool site.">
+<meta name="claude:search" content="Homepage for testpilot, an open-source tool that runs self-hosted GitHub Actions runners on machines you own, with a fresh Linux, Windows or macOS machine for every job. A black, grey and white page with an aviator helmet logo, a large slowly turning propeller behind the headline, a pool file that switches between Linux, Windows and macOS. Similar to a modern developer tool site.">
 <meta name="description" content="Run GitHub Actions jobs on any machine. Every job gets a fresh Linux, Windows or macOS machine. One small open-source Go program, no server to run.">
 <link rel="canonical" href="{{SITE}}/">
 <meta property="og:type" content="website">
@@ -46,14 +46,46 @@
 .st:first-child b{background:#fff;color:#000;border-color:#fff}
 .st h3{margin-top:20px}
 .st p{margin-top:6px;color:var(--mute);font-size:15px}
-#platforms table{margin-top:40px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:44px}
 .f{background:#000;padding:26px}
 .safehead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .chute{width:clamp(110px,14vw,170px);height:auto;flex:none;margin-bottom:-28px;animation:float 6s ease-in-out infinite alternate}
 @keyframes float{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(6px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.chute{animation:none}}
+.calc{margin-top:40px;padding:clamp(20px,3vw,32px)}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 36px;align-items:end}
+.ctl{display:grid;gap:10px}
+.lbl{font-size:13.5px;color:var(--mute)}
+.lbl b{color:var(--ink);font-weight:500;margin-left:6px;font-family:var(--mono)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:#fff;height:36px}
+.money{display:flex;align-items:center;gap:4px;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;font-family:var(--mono)}
+.money input{width:80px;background:transparent;border:0;color:var(--ink);font:14px var(--mono);outline:0}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.readout div{padding:18px 0}
+.readout div+div{padding-left:24px;border-left:1px solid var(--line)}
+.readout b{display:block;font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+.readout .per{font-size:13px;color:var(--mute)}
+.plot{position:relative;margin-top:24px}
+#chart{display:block;width:100%;height:280px;overflow:visible}
+.tip{position:absolute;top:0;pointer-events:none;background:#111;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font:12.5px var(--mono);color:var(--soft);white-space:nowrap}
+.tip b{color:var(--ink);font-weight:500}
+.note{margin-top:18px;font-size:13px;color:var(--mute);max-width:80ch}
+.note a{color:var(--soft)}
+@media(max-width:700px){.controls{grid-template-columns:minmax(0,1fr)}.readout{grid-template-columns:minmax(0,1fr)}.readout div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.swap{margin-top:40px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;margin-bottom:16px}
+.tab{height:36px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:#000}
+.swap pre{padding:18px 22px;color:#6b6b6b}
+.swap pre mark{background:#1d1d1d;color:#fff;border-radius:4px;padding:1px 4px;margin:0 -4px}
+.hint{margin-top:14px;color:var(--mute);font-size:15px;max-width:70ch}
 .ico{display:block;width:44px;height:44px;margin-bottom:22px}
+.f .big{display:block;font-size:clamp(26px,2.6vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.f p a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#555}
 .f p{margin-top:8px;color:var(--mute);font-size:15px}
 .closing{position:relative;overflow:hidden}
 .closing .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
@@ -118,19 +150,59 @@
   </div>
 </section>
 
+<section class="band" id="agents">
+  <div class="wrap">
+    <h2>Built for agents.</h2>
+    <div class="grid3">
+      <div class="f"><b class="big">Every hour</b><p>Agents land changes around the clock, and each one runs the whole suite on every system.</p></div>
+      <div class="f"><b class="big">No meter</b><p>Self-hosted jobs aren't billed by the minute, and they keep running when hosted minutes run out.</p></div>
+      <div class="f"><b class="big">One afternoon</b><p>A 1.2 million line Rust project moved its CI to testpilot, set up by an agent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cost">
+  <div class="wrap">
+    <h2>Minutes cost money. Machines you own don't.</h2>
+    <div class="calc card">
+      <div class="controls">
+        <div class="ctl"><span class="lbl">Platforms</span>
+          <div class="chips" role="group" aria-label="Platforms">
+            <button type="button" class="chip" aria-pressed="true" data-rate="0.006">Linux</button>
+            <button type="button" class="chip" aria-pressed="true" data-rate="0.010">Windows</button>
+            <button type="button" class="chip" aria-pressed="true" data-rate="0.062">macOS</button>
+          </div>
+        </div>
+        <label class="ctl"><span class="lbl">Minutes a month, per platform <b id="minv"></b></span>
+          <input id="mins" type="range" min="0" max="100" value="55"></label>
+        <label class="ctl"><span class="lbl">Your hardware, per month</span>
+          <span class="money">$<input id="hw" type="number" min="0" step="10" value="150" inputmode="numeric"></span></label>
+      </div>
+      <div class="readout">
+        <div><span class="lbl">GitHub hosted</span><b id="hosted"></b><span class="per">a month</span></div>
+        <div><span class="lbl">testpilot</span><b id="ours"></b><span class="per">a month</span></div>
+        <div><span class="lbl">You keep</span><b id="saved"></b><span class="per">a year</span></div>
+      </div>
+      <div class="plot" id="plot">
+        <svg id="chart" role="img" aria-label="Monthly cost of hosted runners against testpilot as CI minutes grow"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <p class="note">GitHub's list prices for standard runners, $0.006 a minute for Linux, $0.010 for Windows and $0.062 for macOS, before included minutes. Jobs on self-hosted runners are not billed by the minute. <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">Source</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="platforms">
   <div class="wrap">
     <h2>Linux, Windows and macOS, on whatever you own.</h2>
-    <div class="scroll">
-      <table class="stack">
-        <thead><tr><th>Backend</th><th>Host</th><th>Machines</th></tr></thead>
-        <tbody>
-          <tr><td data-l="Backend"><code>docker.sh</code></td><td data-l="Host">Linux</td><td data-l="Machines">Linux containers, ready in seconds</td></tr>
-          <tr><td data-l="Backend"><code>qemu.sh</code></td><td data-l="Host">Linux or a Mac</td><td data-l="Machines">Windows and Linux, and Windows on ARM</td></tr>
-          <tr><td data-l="Backend"><code>tart.sh</code></td><td data-l="Host">Apple silicon</td><td data-l="Machines">macOS and Linux</td></tr>
-          <tr><td data-l="Backend"><code>yours.sh</code></td><td data-l="Host">anything</td><td data-l="Machines">whatever twenty lines of shell can boot</td></tr>
-        </tbody>
-      </table>
+    <div class="swap">
+      <div class="tabs" role="tablist" aria-label="Operating system">
+        <button type="button" class="tab" role="tab" aria-selected="true" data-os="linux">Linux</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-os="windows">Windows</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-os="macos">macOS</button>
+      </div>
+      <div class="card code"><div class="cap">pools/runners.env<button class="copy" type="button">Copy</button></div><pre id="swapfile"></pre></div>
+      <p class="hint" id="swaphint"></p>
     </div>
   </div>
 </section>
@@ -167,5 +239,80 @@
 </footer>
 
 <script src="copy.js"></script>
+<script>
+{
+  // One pool file, three systems. Only the marked lines change.
+  const pools = {
+    linux: ['linux,x64', '/opt/testpilot/backends/docker.sh', 'IMAGE=testpilot/runner-linux', 'Linux containers on a Linux server, ready in seconds.'],
+    windows: ['windows,x64', '/opt/testpilot/backends/qemu.sh', 'DISK=/var/lib/testpilot/windows.qcow2', 'Windows virtual machines with KVM on a Linux server, or Windows on ARM on a Mac.'],
+    macos: ['macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=ghcr.io/cirruslabs/macos-tahoe-base:latest', 'macOS virtual machines on a Mac with Apple silicon, two at a time.'],
+  };
+  const file = document.getElementById('swapfile'), hint = document.getElementById('swaphint');
+  const show = os => {
+    const [labels, run, image, about] = pools[os];
+    file.innerHTML = `POOL=runners\nSIZE=4\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>\nRUNNER_TTL=30m`;
+    hint.textContent = about + ' Change the marked lines and restart the pool.';
+  };
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    show(t.dataset.os);
+  });
+  show('linux');
+}
+</script>
+<script>
+{
+  // Monthly cost of hosted runners against your own machines, as minutes grow.
+  const $ = id => document.getElementById(id);
+  const svg = $('chart'), tip = $('tip'), plot = $('plot');
+  const MAX = 200000;
+  const minutes = v => Math.round(MAX * Math.pow(v / 100, 2.2) / 500) * 500;
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+  const short = n => n >= 1000 ? (n / 1000).toLocaleString('en-US', {maximumFractionDigits: 1}) + 'k' : String(n);
+  const rate = () => [...document.querySelectorAll('.chip[aria-pressed="true"]')].reduce((a, b) => a + +b.dataset.rate, 0);
+
+  function draw() {
+    const m = minutes(+$('mins').value), r = rate(), hw = Math.max(0, +$('hw').value || 0);
+    $('minv').textContent = short(m);
+    $('hosted').textContent = usd(m * r);
+    $('ours').textContent = usd(hw);
+    $('saved').textContent = usd(Math.max(0, m * r - hw) * 12);
+
+    const W = plot.clientWidth, H = 280, L = 56, R = 96, T = 12, B = 30;
+    const xmax = Math.max(20000, m * 1.25), ymax = Math.max(xmax * r, hw, 10) * 1.1;
+    const x = v => L + (W - L - R) * v / xmax, y = v => T + (H - T - B) * (1 - v / ymax);
+    const nice = s => { const p = Math.pow(10, Math.floor(Math.log10(s))); return [1, 2, 5, 10].map(k => k * p).find(k => k >= s); };
+    const ys = nice(ymax / 4), xs = nice(xmax / 5);
+    let g = '';
+    for (let v = 0; v <= ymax; v += ys) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#1c1c1c"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end" fill="#6b6b6b" font-size="12" font-family="Geist Mono">${usd(v)}</text>`;
+    for (let v = 0; v <= xmax; v += xs) g += `<text x="${x(v)}" y="${H - 8}" text-anchor="middle" fill="#6b6b6b" font-size="12" font-family="Geist Mono">${short(v)}</text>`;
+    g += `<line x1="${x(m)}" x2="${x(m)}" y1="${T}" y2="${H - B}" stroke="#333" stroke-dasharray="2 4"/>`;
+    g += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(xmax)}" y2="${y(xmax * r)}" stroke="#f2f2f2" stroke-width="2" stroke-linecap="round"/>`;
+    g += `<line x1="${x(0)}" y1="${y(hw)}" x2="${x(xmax)}" y2="${y(hw)}" stroke="#8f8f8f" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>`;
+    g += `<circle cx="${x(m)}" cy="${y(m * r)}" r="5" fill="#f2f2f2" stroke="#000" stroke-width="2"/><circle cx="${x(m)}" cy="${y(hw)}" r="5" fill="#8f8f8f" stroke="#000" stroke-width="2"/>`;
+    const ly = Math.min(y(xmax * r), y(hw) - 22);
+    g += `<text x="${W - R + 10}" y="${Math.max(ly, T + 10) + 4}" fill="#f2f2f2" font-size="13" font-family="Geist">Hosted</text>`;
+    g += `<text x="${W - R + 10}" y="${y(hw) + 4}" fill="#8f8f8f" font-size="13" font-family="Geist">testpilot</text>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = g + `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+
+    $('hit').onpointermove = e => {
+      const box = svg.getBoundingClientRect(), v = Math.max(0, Math.min(xmax, (e.clientX - box.left - L) / (W - L - R) * xmax));
+      tip.hidden = false;
+      tip.innerHTML = `${short(Math.round(v / 500) * 500)} min<br>Hosted <b>${usd(v * r)}</b><br>testpilot <b>${usd(hw)}</b>`;
+      tip.style.left = Math.min(W - tip.offsetWidth, Math.max(0, x(v) + 12)) + 'px';
+    };
+    $('hit').onpointerleave = () => (tip.hidden = true);
+  }
+
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    draw();
+  });
+  $('mins').oninput = $('hw').oninput = draw;
+  addEventListener('resize', draw);
+  draw();
+}
+</script>
 </body>
 </html>
