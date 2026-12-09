@@ -1,0 +1,52 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [release]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: testpilot-ci/testpilot
+          path: tool
+          fetch-depth: 0
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: tool/go.mod
+      - name: Build testpilot for every release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir bins
+          tags=$(gh release list -R testpilot-ci/testpilot --exclude-drafts --exclude-pre-releases --json tagName -q '.[].tagName')
+          for tag in ${tags:-main}; do
+            git -C tool checkout -q "$tag"
+            (cd tool && go build -o "../bins/$tag" .)
+          done
+      - run: ./build.sh _site bins
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
