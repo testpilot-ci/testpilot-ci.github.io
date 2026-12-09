@@ -35,7 +35,8 @@ jobs:
           tags=$(gh release list -R testpilot-ci/testpilot --exclude-drafts --exclude-pre-releases --json tagName -q '.[].tagName')
           for tag in ${tags:-main}; do
             git -C tool checkout -q "$tag"
-            (cd tool && go build -o "../bins/$tag" .)
+            version=${tag#v}; [ "$tag" = main ] && version=dev
+            (cd tool && go build -ldflags "-X main.version=$version" -o "../bins/$tag" .)
           done
       - run: ./build.sh _site bins
       - uses: actions/upload-pages-artifact@v4

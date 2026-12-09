@@ -88,7 +88,9 @@ menu() { # selected version
 }
 
 fill() { # file version robots
-  TOC=$(cat "$tmp/$2.toc") DOCS=$(cat "$tmp/$2.docs") MENU=$(menu "$2") VERSION=$2 ROBOTS=$3 SITE=$site \
+  local label="Testpilot v$2"
+  [ "$2" = dev ] && label="the latest Testpilot"
+  TOC=$(cat "$tmp/$2.toc") DOCS=$(cat "$tmp/$2.docs") MENU=$(menu "$2") VERSION=$label ROBOTS=$3 SITE=$site \
     perl -0pi -e 's/\{\{(TOC|DOCS|MENU|VERSION|ROBOTS|SITE)\}\}/$ENV{$1}/g' "$1"
 }
 
