@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="{{ROBOTS}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · testpilot</title>
+<meta name="claude:search" content="Documentation for testpilot, which runs self-hosted GitHub Actions runners on your own Linux servers and Macs. A dark reference page with a sidebar of sections, copyable commands, a settings table, the backend contract, run logs and security notes. Similar to a developer API docs page.">
+<meta name="description" content="Set up testpilot: connect a GitHub App, run a pool of self-hosted runners on Linux or a Mac, write backends, and read run logs.">
+<link rel="canonical" href="{{SITE}}/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="testpilot">
+<meta property="og:title" content="Docs · testpilot">
+<meta property="og:description" content="Set up testpilot: connect a GitHub App, run a pool of self-hosted runners on Linux or a Mac, write backends, and read run logs.">
+<meta property="og:url" content="{{SITE}}/docs.html">
+<meta property="og:image" content="{{SITE}}/assets/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="testpilot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/testpilot-helmet-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.cover{position:relative;overflow:hidden;padding-block:clamp(56px,8vw,96px) clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+
+
+.cover .wrap{position:relative}
+.docs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(32px,5vw,72px);padding-block:48px 96px}
+.toc{position:sticky;top:84px;align-self:start;display:grid;gap:2px;font-size:14px}
+.toc a{text-decoration:none;color:var(--mute);padding:7px 12px;border-left:1px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:#fff}
+article{max-width:720px}
+article section{padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid var(--line)}
+article section:last-child{border-bottom:0;margin-bottom:0}
+article h2{font-size:clamp(26px,3vw,32px)}
+article p,article li{color:var(--soft);font-size:16.5px;line-height:1.7}
+article p{margin-top:16px}
+article ol{margin:16px 0 0;padding-left:22px}
+article li+li{margin-top:10px}
+article .card{margin-top:22px}
+article h3{margin-top:32px}
+article .card pre{padding:18px 22px;color:var(--soft)}
+article table{margin-top:22px;font-size:14.5px}
+article td code{white-space:nowrap}
+.ver{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--mute)}
+.ver select{font:14px var(--sans);color:var(--ink);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;height:36px;padding:0 10px}
+.kicker{color:var(--mute);font-size:15px;margin-top:14px}
+@media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px}.toc a{border:0;white-space:nowrap;padding:8px 10px}.toc a.on{background:var(--panel2);border-radius:8px}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="testpilot home"><img src="assets/testpilot-helmet-right-white.svg" alt="testpilot" width="107" height="40"></a>
+    <div class="links">
+      <a class="opt" href="index.html#how">How it works</a>
+      <a class="opt" href="index.html#platforms">Platforms</a>
+      <a href="docs.html" aria-current="page">Docs</a>
+    </div>
+    <a class="btn" href="https://github.com/testpilot-ci/testpilot">GitHub</a>
+  </div>
+</nav>
+
+<header class="cover">
+  <div class="wrap">
+    <h1>Documentation</h1>
+    <p class="lead">For testpilot v{{VERSION}}. The same text is built into the program, under <code>testpilot help</code>.</p>
+    {{MENU}}
+  </div>
+</header>
+
+<div class="wrap docs">
+  <nav class="toc" id="toc" aria-label="Sections">{{TOC}}</nav>
+
+  <article>
+{{DOCS}}
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Testpilot CI</span>
+    <div class="end">
+      <a href="index.html">Home</a>
+      <a href="https://github.com/testpilot-ci/testpilot">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="copy.js"></script>
+<script>
+{
+  const links = [...document.querySelectorAll('#toc a')];
+  const spy = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+    }
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('article section').forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>
