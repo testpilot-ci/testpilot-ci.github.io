@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>testpilot · Self-hosted CI runners for GitHub Actions</title>
-<meta name="claude:search" content="Homepage for testpilot, an open-source tool that runs self-hosted GitHub Actions runners on machines you own, with a fresh Linux, Windows or macOS machine for every job. A black, grey and white page with an aviator helmet logo, a large slowly turning propeller behind the headline, a pool file that switches between Linux, Windows and macOS. Similar to a modern developer tool site.">
+<title>Testpilot · Self-hosted CI runners for GitHub Actions</title>
+<meta name="claude:search" content="Homepage for Testpilot, an open-source tool that runs self-hosted GitHub Actions runners on machines you own, with a fresh Linux, Windows or macOS machine for every job. A black, grey and white page with an aviator helmet logo, a large slowly turning propeller behind the headline, a pool file that switches between Linux, Windows and macOS. Similar to a modern developer tool site.">
 <meta name="description" content="Run GitHub Actions jobs on any machine. Every job gets a fresh Linux, Windows or macOS machine. One small open-source Go program, no server to run.">
 <link rel="canonical" href="{{SITE}}/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="testpilot">
-<meta property="og:title" content="testpilot · Self-hosted CI runners for GitHub Actions">
+<meta property="og:site_name" content="Testpilot">
+<meta property="og:title" content="Testpilot · Self-hosted CI runners for GitHub Actions">
 <meta property="og:description" content="Run GitHub Actions jobs on any machine. Every job gets a fresh Linux, Windows or macOS machine. One small open-source Go program, no server to run.">
 <meta property="og:url" content="{{SITE}}/">
 <meta property="og:image" content="{{SITE}}/assets/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="testpilot">
+<meta property="og:image:alt" content="Testpilot">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS","description":"Self-hosted CI runners for GitHub Actions. Every job gets a fresh Linux, Windows or macOS machine on hardware you control.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS","description":"Self-hosted CI runners for GitHub Actions. Every job gets a fresh Linux, Windows or macOS machine on hardware you control.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
 </script>
 <link rel="icon" href="assets/testpilot-helmet-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/testpilot-helmet-bottom-white.png">
@@ -96,7 +96,7 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
 
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="testpilot home"><img src="assets/testpilot-helmet-right-white.svg" alt="testpilot" width="107" height="40"></a>
+    <a class="brand" href="index.html" aria-label="Testpilot home"><img src="assets/testpilot-helmet-right-white.svg" alt="Testpilot" width="107" height="40"></a>
     <div class="links">
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#platforms">Platforms</a>
@@ -156,7 +156,7 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
     <div class="grid3">
       <div class="f"><b class="big">Every hour</b><p>Agents land changes around the clock, and each one runs the whole suite on every system.</p></div>
       <div class="f"><b class="big">No meter</b><p>Self-hosted jobs aren't billed by the minute, and they keep running when hosted minutes run out.</p></div>
-      <div class="f"><b class="big">One afternoon</b><p>A 1.2 million line Rust project moved its CI to testpilot, set up by an agent.</p></div>
+      <div class="f"><b class="big">One afternoon</b><p>A 1.2 million line Rust project moved its CI to Testpilot, set up by an agent.</p></div>
     </div>
   </div>
 </section>
@@ -180,11 +180,11 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
       </div>
       <div class="readout">
         <div><span class="lbl">GitHub hosted</span><b id="hosted"></b><span class="per">a month</span></div>
-        <div><span class="lbl">testpilot</span><b id="ours"></b><span class="per">a month</span></div>
+        <div><span class="lbl">Testpilot</span><b id="ours"></b><span class="per">a month</span></div>
         <div><span class="lbl">You keep</span><b id="saved"></b><span class="per">a year</span></div>
       </div>
       <div class="plot" id="plot">
-        <svg id="chart" role="img" aria-label="Monthly cost of hosted runners against testpilot as CI minutes grow"></svg>
+        <svg id="chart" role="img" aria-label="Monthly cost of hosted runners against Testpilot as CI minutes grow"></svg>
         <div class="tip" id="tip" hidden></div>
       </div>
       <p class="note">GitHub's list prices for standard runners, $0.006 a minute for Linux, $0.010 for Windows and $0.062 for macOS, before included minutes. Jobs on self-hosted runners are not billed by the minute. <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">Source</a></p>
@@ -292,14 +292,14 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
     g += `<circle cx="${x(m)}" cy="${y(m * r)}" r="5" fill="#f2f2f2" stroke="#000" stroke-width="2"/><circle cx="${x(m)}" cy="${y(hw)}" r="5" fill="#8f8f8f" stroke="#000" stroke-width="2"/>`;
     const ly = Math.min(y(xmax * r), y(hw) - 22);
     g += `<text x="${W - R + 10}" y="${Math.max(ly, T + 10) + 4}" fill="#f2f2f2" font-size="13" font-family="Geist">Hosted</text>`;
-    g += `<text x="${W - R + 10}" y="${y(hw) + 4}" fill="#8f8f8f" font-size="13" font-family="Geist">testpilot</text>`;
+    g += `<text x="${W - R + 10}" y="${y(hw) + 4}" fill="#8f8f8f" font-size="13" font-family="Geist">Testpilot</text>`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = g + `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
 
     $('hit').onpointermove = e => {
       const box = svg.getBoundingClientRect(), v = Math.max(0, Math.min(xmax, (e.clientX - box.left - L) / (W - L - R) * xmax));
       tip.hidden = false;
-      tip.innerHTML = `${short(Math.round(v / 500) * 500)} min<br>Hosted <b>${usd(v * r)}</b><br>testpilot <b>${usd(hw)}</b>`;
+      tip.innerHTML = `${short(Math.round(v / 500) * 500)} min<br>Hosted <b>${usd(v * r)}</b><br>Testpilot <b>${usd(hw)}</b>`;
       tip.style.left = Math.min(W - tip.offsetWidth, Math.max(0, x(v) + 12)) + 'px';
     };
     $('hit').onpointerleave = () => (tip.hidden = true);
