@@ -285,3 +285,6 @@ msgstr "Si instalas la app de Testpilot, GitHub nos informa de tus tareas, como 
 
 msgid "Badge"
 msgstr "Insignia"
+
+msgid "Agents"
+msgstr "Agentes"
