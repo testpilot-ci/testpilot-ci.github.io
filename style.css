@@ -23,7 +23,9 @@ code,pre{font-family:var(--mono);font-size:13.5px}
 :not(pre)>code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
 pre{margin:0;overflow-x:auto;line-height:1.7}
 
-nav.top{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:10;background:#000;border-bottom:1px solid var(--line)}
+/* The sun comes up along its edge as you read. */
+nav.top::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;transform:scaleX(var(--far,0));transform-origin:0 0;background:linear-gradient(90deg,#2c2174,#7031b9 35%,#df7d52 75%,#f1e7d4)}
 nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .brand{display:flex;align-items:center;text-decoration:none;flex:none}
 .brand img{display:block;height:auto}
