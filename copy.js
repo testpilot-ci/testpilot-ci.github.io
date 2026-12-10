@@ -5,9 +5,11 @@
 }
 
 // The top bar knows how far down the page you are, and banks with your speed.
+// It clears away over the sky at the end.
 {
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const sky = document.getElementById('day');
   let at = scrollY, speed = 0, moving = false;
   const fly = () => {
     const next = at + (scrollY - at) * .16;
@@ -19,7 +21,9 @@
     if (moving) requestAnimationFrame(fly);
   };
   const scrolled = () => {
-    document.body.classList.toggle('gone', scrollY > 12);
+    const day = sky?.getBoundingClientRect().top < 61;
+    document.body.classList.toggle('day', day);
+    document.body.classList.toggle('gone', scrollY > 12 && !day);
     root.style.setProperty('--far', scrollY / Math.max(1, root.scrollHeight - innerHeight));
     if (!moving) requestAnimationFrame(fly);
     moving = true;
