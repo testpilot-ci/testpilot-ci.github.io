@@ -16,6 +16,22 @@ tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
 # own become headings, and the rest becomes paragraphs.
 render() {
   awk -v RS= '
+    # mark sets names of files, settings and commands apart from the words
+    # around them, and links each help topic.
+    function mark(s,   out, w, t) {
+      s = esc(s)
+      while (match(s, /testpilot (setup github|[a-z]+( --[a-z]+)?)|[A-Za-z0-9_\/.-]+\.(env|sh|ps1|qcow2|vhdx|jsonl|nft|pem|md)(\.example)?|--[a-z]+-[a-z]+|[A-Z]+(_[A-Z]+)+/)) {
+        w = substr(s, RSTART, RLENGTH); t = substr(s, RSTART + RLENGTH)
+        out = out substr(s, 1, RSTART - 1)
+        if (w == "testpilot help" && match(t, /^ [a-z]+/)) {
+          w = w substr(t, 1, RLENGTH)
+          out = out "<a href=\"#" substr(t, 2, RLENGTH - 1) "\"><code translate=\"no\">" w "</code></a>"
+          t = substr(t, RLENGTH + 1)
+        } else out = out "<code translate=\"no\">" w "</code>"
+        s = t
+      }
+      return out s
+    }
     function esc(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }
     {
       n = split($0, l, "\n"); indented = 1; columns = (l[1] ~ /[^ ]  +[^ ]/)
@@ -24,10 +40,10 @@ render() {
         printf "<ol>"; item = ""
         for (i = 1; i <= n; i++) {
           s = l[i]; sub(/^ +/, "", s)
-          if (s ~ /^[0-9]+\. /) { if (item != "") printf "<li>%s</li>", esc(item); sub(/^[0-9]+\. /, "", s); item = s }
+          if (s ~ /^[0-9]+\. /) { if (item != "") printf "<li>%s</li>", mark(item); sub(/^[0-9]+\. /, "", s); item = s }
           else item = item " " s
         }
-        printf "<li>%s</li></ol>\n", esc(item)
+        printf "<li>%s</li></ol>\n", mark(item)
       } else if (indented && columns) {
         row = ""
         for (i = 1; i <= n; i++) {
@@ -45,7 +61,7 @@ render() {
       } else if (n == 1 && length($0) < 40 && $0 !~ /[.:]$/) {
         printf "<h3>%s</h3>\n", esc($0)
       } else {
-        s = $0; gsub(/\n/, " ", s); printf "<p>%s</p>\n", esc(s)
+        s = $0; gsub(/\n/, " ", s); printf "<p>%s</p>\n", mark(s)
       }
     }'
 }
