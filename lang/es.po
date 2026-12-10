@@ -312,3 +312,123 @@ msgstr "Insignia"
 
 msgid "Agents"
 msgstr "Agentes"
+
+msgid "Brand"
+msgstr "Marca"
+
+msgid "Testpilot logo, colors and fonts"
+msgstr "Logo, colores y tipografías de Testpilot"
+
+msgid "Download the Testpilot logo in SVG and PNG, with banners, avatars, colors and fonts, for articles, talks and posts."
+msgstr "Descarga el logo de Testpilot en SVG y PNG, con banners, avatares, colores y tipografías, para artículos, charlas y publicaciones."
+
+msgid "The Testpilot logo, colors and type, for anyone writing about it or sharing it."
+msgstr "El logo, los colores y la tipografía de Testpilot, para quien escriba sobre él o lo comparta."
+
+msgid "Download everything"
+msgstr "Descargar todo"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Use white on dark and black on light, with some room around it."
+msgstr "Usa blanco sobre oscuro y negro sobre claro, con algo de espacio alrededor."
+
+msgid "For dark backgrounds"
+msgstr "Para fondos oscuros"
+
+msgid "For light backgrounds"
+msgstr "Para fondos claros"
+
+msgid "Stacked, for dark backgrounds"
+msgstr "Apilado, para fondos oscuros"
+
+msgid "Stacked, for light backgrounds"
+msgstr "Apilado, para fondos claros"
+
+msgid "Pictures"
+msgstr "Imágenes"
+
+msgid "Banners for posts and links, and avatars for profiles."
+msgstr "Banners para publicaciones y enlaces, y avatares para perfiles."
+
+msgid "Dark banner"
+msgstr "Banner oscuro"
+
+msgid "Light banner"
+msgstr "Banner claro"
+
+msgid "Dark avatar"
+msgstr "Avatar oscuro"
+
+msgid "Light avatar"
+msgstr "Avatar claro"
+
+msgid "Colors"
+msgstr "Colores"
+
+msgid "From the night at the top of our homepage to the morning at the bottom. Click one to copy it."
+msgstr "De la noche al principio de nuestra página de inicio a la mañana al final. Haz clic en uno para copiarlo."
+
+msgid "Space"
+msgstr "Espacio"
+
+msgid "Midnight"
+msgstr "Medianoche"
+
+msgid "Dusk"
+msgstr "Crepúsculo"
+
+msgid "Violet"
+msgstr "Violeta"
+
+msgid "City lights"
+msgstr "Luces de ciudad"
+
+msgid "Altitude"
+msgstr "Altitud"
+
+msgid "Sky"
+msgstr "Cielo"
+
+msgid "Horizon"
+msgstr "Horizonte"
+
+msgid "Cloud"
+msgstr "Nube"
+
+msgid "Sun"
+msgstr "Sol"
+
+msgid "Type"
+msgstr "Tipografía"
+
+msgid "Both are free to use. The name in the logo is a drawing, so use the file and don't type it."
+msgstr "Ambas son gratuitas. El nombre del logo es un dibujo, así que usa el archivo y no lo escribas."
+
+msgid "For headings and text."
+msgstr "Para títulos y texto."
+
+msgid "Get Geist"
+msgstr "Obtener Geist"
+
+msgid "For code and commands."
+msgstr "Para código y comandos."
+
+msgid "Get Geist Mono"
+msgstr "Obtener Geist Mono"
+
+msgid "Please"
+msgstr "Por favor"
+
+msgid "Write Testpilot as one word, with a capital T."
+msgstr "Escribe Testpilot en una sola palabra, con T mayúscula."
+
+msgid "Link to testpilot.ci where you can."
+msgstr "Enlaza a testpilot.ci cuando puedas."
+
+msgid "Keep the logo as it is, with no stretching, new colors or effects."
+msgstr "Deja el logo como está, sin estirarlo ni añadir colores o efectos."
+
+msgid "Don't use it as your own logo, or in a way that says we made or approved your work."
+msgstr "No lo uses como tu propio logo ni de forma que diga que hicimos o aprobamos tu trabajo."

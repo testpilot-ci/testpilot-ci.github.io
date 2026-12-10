@@ -5,9 +5,11 @@
 # Releases with the same help text share a page and a line in the version
 # menu, such as v0.1.0 to v0.1.1.
 #
-#   ./build.sh _site bins
+#   ./build.sh _site bins brand
+#
+# BRAND is the folder of logos from Testpilot itself.
 set -euo pipefail
-out=$1 bins=$2
+out=$1 bins=$2 brand=$3
 site=${SITE_URL:-https://testpilot.ci}
 tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
 
@@ -129,8 +131,13 @@ fill() { # file version robots name
 }
 
 rm -rf "$out" && mkdir -p "$out"
-cp -r index.html privacy.html style.css *.js robots.txt favicon.ico CNAME assets "$out/"
-SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/privacy.html"
+cp -r index.html brand.html privacy.html style.css *.js robots.txt favicon.ico CNAME assets "$out/"
+SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/brand.html" "$out/privacy.html"
+cp -r "$brand" "$out/assets/brand"
+(cd "$out/assets/brand" && python3 -m zipfile -c testpilot-brand.zip *)
+for f in $(grep -oP '(?<=")assets/brand/[^"]+' brand.html); do
+  [ -f "$out/$f" ] || { echo "brand.html links to $f, which is missing"; exit 1; }
+done
 cp docs.html "$out/docs.html" && fill "$out/docs.html" "$latest" index,follow "$latest"
 for v in "${older[@]}"; do
   cp docs.html "$out/docs-v$v.html" && fill "$out/docs-v$v.html" "$v" noindex,follow "$v"
@@ -157,7 +164,7 @@ today=$(date -u +%F)
 cat >"$out/sitemap.xml" <<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-$(cd "$out" && for f in {,*/}{index,docs,privacy}.html; do
+$(cd "$out" && for f in {,*/}{index,docs,brand,privacy}.html; do
     [ ! -f "$f" ] || echo "  <url><loc>$site/${f%index.html}</loc><lastmod>$today</lastmod></url>"
   done)
 </urlset>
