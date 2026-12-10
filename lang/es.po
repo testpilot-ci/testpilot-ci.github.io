@@ -262,8 +262,8 @@ msgstr "Web"
 msgid "A fresh Chrome for every job, in the Linux image with more tools. Good for agents, screenshots and Playwright."
 msgstr "Un Chrome nuevo para cada tarea, en la imagen de Linux con más herramientas. Bueno para agentes, capturas y Playwright."
 
-msgid "Join others discussing Testpilot on Discord"
-msgstr "Únete a quienes hablan de Testpilot en Discord"
+msgid "Join others discussing Testpilot."
+msgstr "Únete a quienes hablan de Testpilot."
 
 msgid "Earn your wings."
 msgstr "Gánate las alas."
