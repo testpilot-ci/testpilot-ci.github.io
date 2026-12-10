@@ -22,7 +22,6 @@ p{margin:0}
 code,pre{font-family:var(--mono);font-size:13.5px}
 :not(pre)>code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
 pre{margin:0;overflow-x:auto;line-height:1.7}
-.dim{color:#6b6b6b}
 
 nav.top{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
@@ -42,7 +41,6 @@ nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
-
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .code pre{padding:18px 22px;color:var(--soft)}
 .code .cap{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:6px 10px 6px 22px;border-bottom:1px solid var(--line);font:12.5px var(--mono);color:var(--mute)}
@@ -51,7 +49,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-weight:500;color:var(--mute);font-size:13.5px;padding:0 16px 12px 0;border-bottom:1px solid var(--line2)}
 td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
 td:first-child{color:var(--ink);white-space:nowrap}
 
@@ -69,7 +66,7 @@ footer a:hover{color:var(--ink)}
 [dir=rtl] .lang{padding:8px 0 8px 16px;background-position:left center}
 .lang option{background:#000;color:#fff}
 
-@media(max-width:600px){.code .cap{gap:10px;padding-left:16px;font-size:11px;overflow-wrap:anywhere}.copy{flex:none}nav.top .wrap{gap:4px}.burger{display:grid}.gh{margin:0 0 0 auto}.links{display:none}.links:popover-open{display:grid;align-items:stretch;position:fixed;inset:60px 0 auto;width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:#000;border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}.links .lang{justify-self:start;padding-block:14px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}}
+@media(max-width:600px){.code .cap{gap:10px;padding-left:16px;font-size:11px;overflow-wrap:anywhere}.copy{flex:none}nav.top .wrap{gap:4px}.burger{display:grid}.gh{margin:0 0 0 auto}.links{display:none}.links:popover-open{display:grid;align-items:stretch;position:fixed;inset:60px 0 auto;width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:#000;border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}.links .lang{justify-self:start;padding-block:14px}table{font-size:14px}}
 
 /* The question about analytics. */
 .consent{position:fixed;z-index:20;inset:auto 16px 16px auto;width:min(360px,calc(100% - 32px));padding:20px 22px;background:rgba(11,11,11,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:14px;font-size:15px}

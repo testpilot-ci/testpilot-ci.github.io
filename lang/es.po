@@ -35,7 +35,7 @@ msgid "Keep your CI. Bring the machines."
 msgstr "Conserva tu CI. Trae las máquinas."
 
 msgid "Testpilot is not another CI. Your workflows, logs and checks stay on GitHub, GitLab, Forgejo or your own git service."
-msgstr "Testpilot no es otro CI. Tus flujos de trabajo, registros y comprobaciones siguen en GitHub, GitLab, Forgejo o tu propio servicio git."
+msgstr "Testpilot no es otra CI. Tus flujos de trabajo, registros y comprobaciones siguen en GitHub, GitLab, Forgejo o tu propio servicio git."
 
 msgid "Copy"
 msgstr "Copiar"
@@ -280,8 +280,11 @@ msgstr "La insignia y la app"
 msgid "A README badge tells Google Cloud, which hosts it, which repository it is for. GitHub usually fetches it for your readers, so we see GitHub and not them."
 msgstr "La insignia de un README indica a Google Cloud, donde se aloja, de qué repositorio es. Normalmente GitHub la pide por tus lectores, así que vemos a GitHub y no a ellos."
 
-msgid "If you install the Testpilot app, GitHub tells us about your jobs, such as their names and whether they passed, so that we can show the result. All we keep is a log of errors, for 30 days, and we cannot see your code."
-msgstr "Si instalas la app de Testpilot, GitHub nos informa de tus tareas, como sus nombres y si pasaron, para que podamos mostrar el resultado. Solo guardamos un registro de errores, durante 30 días, y no podemos ver tu código."
+msgid "If you install the Testpilot app, GitHub tells us about your jobs, such as their names and whether they passed, so that we can show the result. We cannot see your code."
+msgstr "Si instalas la app de Testpilot, GitHub nos informa de tus tareas, como sus nombres y si pasaron, para que podamos mostrar el resultado. No podemos ver tu código."
+
+msgid "Google Cloud logs each request to the badge and the app, with its IP address, for 30 days. Beyond that we keep nothing."
+msgstr "Google Cloud registra cada petición a la insignia y a la app, con su dirección IP, durante 30 días. Aparte de eso no guardamos nada."
 
 msgid "Badge"
 msgstr "Insignia"

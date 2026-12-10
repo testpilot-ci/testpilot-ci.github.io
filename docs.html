@@ -44,12 +44,15 @@ article ol{margin:16px 0 0;padding-left:22px}
 article li+li{margin-top:10px}
 article .card{margin-top:22px}
 article h3{margin-top:32px}
+article .card{position:relative}
 article .card pre{padding:18px 22px;color:var(--soft)}
+article .copy{position:absolute;top:10px;right:10px;background:var(--panel);opacity:0;transition:opacity .15s}
+article .card:hover .copy,article .copy:focus-visible{opacity:1}
+@media(hover:none){article .copy{opacity:1}}
 article table{margin-top:22px;font-size:14.5px}
 article td code{white-space:nowrap}
 .ver{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--mute)}
 .ver select{font:14px var(--sans);color:var(--ink);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;height:36px;padding:0 10px}
-.kicker{color:var(--mute);font-size:15px;margin-top:14px}
 @media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:140px}.toc{top:60px;z-index:1;display:flex;align-self:auto;overflow-x:auto;gap:4px;border-bottom:1px solid var(--line);padding-block:10px;background:#000}.toc a{flex:none;border:0;white-space:nowrap;padding:8px 10px}.toc a.on{background:var(--panel2);border-radius:8px}}
 @media(max-width:600px){article .card pre{padding:14px 16px;font-size:12px}}
 </style>
@@ -102,10 +105,13 @@ article td code{white-space:nowrap}
   </div>
 </footer>
 
+<template id="copy"><button class="copy" type="button">Copy</button></template>
 {{CONSENT}}
 <script src="copy.js"></script>
 <script>
 {
+  document.querySelectorAll('article .code').forEach(c => c.append(document.getElementById('copy').content.cloneNode(true)));
+
   const links = [...document.querySelectorAll('#toc a')];
   const spy = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) {
