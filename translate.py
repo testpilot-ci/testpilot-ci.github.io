@@ -3,9 +3,9 @@
 
     translate.py _site https://testpilot.ci
 
-Each lang/CODE.po holds the English text of the site and the docs, with a
-translation below each piece. It becomes the pages in _site/CODE. Text with
-no translation stays in English. _site/template.pot lists all the text
+Each lang/CODE.po holds the English text of the site, with a translation
+below each piece. It becomes the pages in _site/CODE. Text with no
+translation stays in English. The docs are translated in Testpilot itself. _site/template.pot lists all the text
 there is to translate.
 """
 import json
@@ -17,8 +17,8 @@ out, site = Path(sys.argv[1]), sys.argv[2]
 pages = ["index.html", "docs.html", "privacy.html"]
 right_to_left = {"ar", "fa", "he", "ur"}
 
-# Code, drawings and anything marked translate="no" are left alone.
-skip = re.compile(r'(<(script|style|pre|svg)\b.*?</\2>|<(\w+)[^>]* translate="no".*?</\3>)', re.S)
+# Code, drawings, the help and anything marked translate="no" are left alone.
+skip = re.compile(r'(<!--help-->.*?<!--/help-->|<(script|style|pre|svg)\b.*?</\2>|<(\w+)[^>]* translate="no".*?</\3>)', re.S)
 text = re.compile(r"(<(title|h[1-3]|p|li|td|a|b|button|span)\b[^>]*>)(.*?)(</\2>)", re.S)
 attribute = re.compile(r'((?:aria-label|(?:name="description"|property="og:(?:title|description)") content)=")([^"]*)(")')
 
@@ -85,8 +85,10 @@ for page, html in english.items():
     translate(html, lambda s: found.setdefault(s, s))
 
 for code, (words, _) in languages.items():
-    (out / code).mkdir()
+    (out / code).mkdir(exist_ok=True)
     for page, html in english.items():
+        if (out / code / page).exists():
+            html = (out / code / page).read_text()
         html = translate(finish(html, page, code), lambda s: words.get(s, s))
         direction = ' dir="rtl"' if code in right_to_left else ""
         html = html.replace('<html lang="en">', f'<html lang="{code}"{direction}>')

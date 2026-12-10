@@ -179,7 +179,7 @@ msgid "Documentation"
 msgstr "Documentación"
 
 msgid "Run <code>testpilot help</code> to read these in your terminal."
-msgstr "Ejecuta <code>testpilot help</code> para leerla en inglés en tu terminal."
+msgstr "Ejecuta <code>testpilot help</code> para leerla en tu terminal."
 
 msgid "Version"
 msgstr "Versión"
@@ -208,80 +208,8 @@ msgstr "Seguridad"
 msgid "Config"
 msgstr "Configuración"
 
-msgid "Testpilot turns your own machines into CI runners. Every job gets a fresh container or virtual machine, which is deleted when the job ends."
-msgstr "Testpilot convierte tus propias máquinas en runners de CI. Cada tarea recibe un contenedor o una máquina virtual nuevos, que se eliminan cuando termina."
-
 msgid "Sections"
 msgstr "Secciones"
-
-msgid "start a pool"
-msgstr "iniciar un grupo"
-
-msgid "check its settings and connection"
-msgstr "comprobar su configuración y conexión"
-
-msgid "also boot one machine"
-msgstr "además, arrancar una máquina"
-
-msgid "show every setting"
-msgstr "mostrar todas las opciones"
-
-msgid "show the last n runs, or 20"
-msgstr "mostrar las últimas n ejecuciones, o 20"
-
-msgid "read about a topic"
-msgstr "leer sobre un tema"
-
-msgid "A pool is a set of runners that are all alike. Its settings come from two files, host.env for the whole machine and one for the pool."
-msgstr "Un grupo es un conjunto de runners iguales. Su configuración viene de dos archivos, host.env para toda la máquina y otro para el grupo."
-
-msgid "Each line is NAME=value, and the later file wins. Variables in your shell are not read."
-msgstr "Cada línea es NOMBRE=valor, y gana el último archivo. No se leen las variables de tu terminal."
-
-msgid "The GitHub App"
-msgstr "La GitHub App"
-
-msgid "Your first job"
-msgstr "Tu primera tarea"
-
-msgid "Sharing a host"
-msgstr "Compartir una máquina"
-
-msgid "Other systems"
-msgstr "Otros sistemas"
-
-msgid "Your own backend"
-msgstr "Tu propio backend"
-
-msgid "Your own service"
-msgstr "Tu propio servicio"
-
-msgid "Your own script"
-msgstr "Tu propio script"
-
-msgid "Linux containers"
-msgstr "Contenedores Linux"
-
-msgid "Linux machines"
-msgstr "Máquinas Linux"
-
-msgid "macOS machines"
-msgstr "Máquinas macOS"
-
-msgid "Windows machines"
-msgstr "Máquinas Windows"
-
-msgid "Other Linux systems"
-msgstr "Otros sistemas Linux"
-
-msgid "Apple devices"
-msgstr "Dispositivos de Apple"
-
-msgid "Faster jobs"
-msgstr "Tareas más rápidas"
-
-msgid "Common mistakes"
-msgstr "Errores comunes"
 
 msgid "Home"
 msgstr "Inicio"

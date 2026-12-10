@@ -51,21 +51,22 @@ render() {
 }
 
 section() { # id title
-  printf '<section id="%s"><h2>%s</h2>\n%s\n</section>\n' "$1" "$2" "$(render)"
+  printf '<section id="%s"><h2>%s</h2>\n<!--help-->%s<!--/help-->\n</section>\n' "$1" "$2" "$(render)"
 }
 
 # docs writes the table of contents and the docs of one binary to files.
-docs() { # binary version
-  local tp=$1 v=$2 toc docs title
+docs() { # binary language name
+  local tp=$1 lang=$2 v=$3 toc docs title
   toc='<a href="#overview">Overview</a>'
-  docs=$("$tp" help | awk '/^The topics are/ {exit} {print}' | section overview Overview)
-  for t in $("$tp" help | awk '/^The topics are/ {on = 1; next} on && /^    [a-z]/ {print $1}'); do
+  # The overview ends with a line about the topics, and then their list.
+  docs=$(LC_ALL=$lang "$tp" help | awk -v RS= -v ORS='\n\n' '/(^|\n)    setup / {exit} NR > 1 {print last} {last = $0}' | section overview Overview)
+  for t in $(LC_ALL=$lang "$tp" help | awk '/^    setup / {on = 1} on && /^    [a-z]/ {print $1}'); do
     title="$(tr '[:lower:]' '[:upper:]' <<<"${t:0:1}")${t:1}"
     toc+="<a href=\"#$t\">$title</a>"
     if [ "$t" = config ]; then
       docs+=$(env -i "$tp" config | sed 's/^/    /' | section config Config)
     else
-      docs+=$("$tp" help "$t" | section "$t" "$title")
+      docs+=$(LC_ALL=$lang "$tp" help "$t" | section "$t" "$title")
     fi
   done
   printf '%s' "$toc" >"$tmp/$v.toc"
@@ -73,10 +74,11 @@ docs() { # binary version
 }
 
 versions=() kept=() last=
-declare -A name
+declare -A name binary
 for b in "$bins"/*; do
   v=$("$b" version | awk '{print $2}')
-  docs "$b" "$v"
+  docs "$b" en "$v"
+  binary[$v]=$b
   versions+=("$v")
 done
 mapfile -t versions < <(printf '%s\n' "${versions[@]}" | sort -V)
@@ -100,22 +102,34 @@ menu() { # selected version
   printf '<label class="ver"><span>Version</span> <select onchange="location.href=this.value">%s</select></label>' "$o"
 }
 
-fill() { # file version robots
-  TOC=$(cat "$tmp/$2.toc") DOCS=$(cat "$tmp/$2.docs") MENU=$(menu "$2") ROBOTS=$3 SITE=$site \
+fill() { # file version robots name
+  TOC=$(cat "$tmp/$4.toc") DOCS=$(cat "$tmp/$4.docs") MENU=$(menu "$2") ROBOTS=$3 SITE=$site \
     perl -0pi -e 's/\{\{(TOC|DOCS|MENU|ROBOTS|SITE)\}\}/$ENV{$1}/g' "$1"
 }
 
 rm -rf "$out" && mkdir -p "$out"
 cp -r index.html privacy.html style.css *.js robots.txt CNAME assets "$out/"
 SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/privacy.html"
-cp docs.html "$out/docs.html" && fill "$out/docs.html" "$latest" index,follow
+cp docs.html "$out/docs.html" && fill "$out/docs.html" "$latest" index,follow "$latest"
 for v in "${older[@]}"; do
-  cp docs.html "$out/docs-v$v.html" && fill "$out/docs-v$v.html" "$v" noindex,follow
+  cp docs.html "$out/docs-v$v.html" && fill "$out/docs-v$v.html" "$v" noindex,follow "$v"
 done
 
-CONSENT=$(cat consent.html) perl -pi -e 's/\{\{CONSENT\}\}/$ENV{CONSENT}/' "$out"/*.html
+# Every lang/CODE.po adds the site in another language. The docs in that
+# language come from the newest release.
+for po in lang/*.po; do
+  [ -f "$po" ] || continue
+  code=$(basename "$po" .po)
+  docs "${binary[$latest]}" "$code" "$code"
+  mkdir "$out/$code"
+  cp docs.html "$out/$code/docs.html" && fill "$out/$code/docs.html" "$latest" index,follow "$code"
+done
 
-# Every lang/CODE.po adds the site in another language.
+# The styles and scripts get a new address when they change, so that nobody
+# sees a page with old ones.
+CONSENT=$(cat consent.html) HASH=$(cat style.css ./*.js | sha256sum | cut -c1-8) find "$out" -name '*.html' -exec \
+  perl -pi -e 's/\{\{CONSENT\}\}/$ENV{CONSENT}/; s/((?:href|src)="(?:style\.css|\w+\.js))"/$1?v=$ENV{HASH}"/g' {} +
+
 ./translate.py "$out" "$site"
 
 today=$(date -u +%F)

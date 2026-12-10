@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="style.css">
 <style>
 body>nav.top{background:rgba(0,0,0,.28);border-color:transparent}
-body>nav.top .links a{color:var(--soft)}
-body>nav.top .links a:hover{color:var(--ink)}
+body>nav.top .links :is(a,.lang){color:var(--soft)}
+body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 13svh);text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
 #sky{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(#0000,#000)}

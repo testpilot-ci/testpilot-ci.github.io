@@ -29,7 +29,7 @@ nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .brand{display:flex;align-items:center;text-decoration:none;flex:none}
 .brand img{display:block;height:auto}
 /* The links are a row on a wide screen and a menu on a phone. */
-.links{display:flex;position:static;width:auto;height:auto;gap:24px;margin:0 0 0 auto;padding:0;border:0;background:none;color:inherit;overflow:visible;font-size:14px}
+.links{display:flex;align-items:center;position:static;width:auto;height:auto;gap:24px;margin:0 0 0 auto;padding:0;border:0;background:none;color:inherit;overflow:visible;font-size:14px}
 .burger{display:none;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
 .links a{text-decoration:none;color:var(--mute);white-space:nowrap;padding-block:8px}
 .links a:hover,.links a[aria-current]{color:var(--ink)}
@@ -60,11 +60,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 footer .end{display:flex;align-items:center;gap:22px;margin-left:auto;flex-wrap:wrap}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
-.lang{height:36px;margin-left:-4px;max-width:9em;padding:0;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer}
+.lang{appearance:none;max-width:9em;margin:0;padding:8px 16px 8px 0;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238f8f8f' stroke-width='1.4'/%3E%3C/svg%3E") right center/9px no-repeat;color:var(--mute);font:inherit;line-height:inherit;cursor:pointer}
 .lang:hover{color:var(--ink)}
+[dir=rtl] .lang{padding:8px 0 8px 16px;background-position:left center}
 .lang option{background:#000;color:#fff}
 
-@media(max-width:600px){.code .cap{gap:10px;padding-left:16px;font-size:11px;overflow-wrap:anywhere}.copy{flex:none}nav.top .wrap{gap:4px}.burger{display:grid}.gh{margin:0 0 0 auto}.links{display:none}.links:popover-open{display:grid;position:fixed;inset:60px 0 auto;width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:#000;border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}.links .lang{height:60px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}}
+@media(max-width:600px){.code .cap{gap:10px;padding-left:16px;font-size:11px;overflow-wrap:anywhere}.copy{flex:none}nav.top .wrap{gap:4px}.burger{display:grid}.gh{margin:0 0 0 auto}.links{display:none}.links:popover-open{display:grid;align-items:stretch;position:fixed;inset:60px 0 auto;width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:#000;border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}.links .lang{justify-self:start;padding-block:14px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}}
 
 /* The question about analytics. */
 .consent{position:fixed;z-index:20;inset:auto 16px 16px auto;width:min(360px,calc(100% - 32px));padding:20px 22px;background:rgba(11,11,11,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:14px;font-size:15px}
