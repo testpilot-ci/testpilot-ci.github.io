@@ -264,3 +264,21 @@ msgstr "Un Chrome nuevo para cada tarea, en la imagen de Linux con más herramie
 
 msgid "Join others discussing Testpilot on Discord"
 msgstr "Únete a quienes hablan de Testpilot en Discord"
+
+msgid "Earn your wings."
+msgstr "Gánate las alas."
+
+msgid "Put the badge on anything you test with Testpilot."
+msgstr "Pon la insignia en todo lo que pruebes con Testpilot."
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Yellow"
+msgstr "Amarillo"
+
+msgid "Red"
+msgstr "Rojo"
