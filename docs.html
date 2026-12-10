@@ -45,16 +45,16 @@ article li+li{margin-top:10px}
 article .card{margin-top:22px}
 article h3{margin-top:32px}
 article .card{position:relative}
-article .card pre{padding:18px 22px;color:var(--soft)}
+article .card pre{padding:18px 22px;margin-right:84px;color:var(--soft)}
 article .copy{position:absolute;top:10px;right:10px;background:var(--panel);opacity:0;transition:opacity .15s}
 article .card:hover .copy,article .copy:focus-visible{opacity:1}
 @media(hover:none){article .copy{opacity:1}}
 article table{margin-top:22px;font-size:14.5px}
-article td code{white-space:nowrap}
+article :is(td,a) code{white-space:nowrap}
 .ver{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--mute)}
 .ver select{font:14px var(--sans);color:var(--ink);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;height:36px;padding:0 10px}
 @media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:140px}.toc{top:60px;z-index:1;display:flex;align-self:auto;overflow-x:auto;gap:4px;border-bottom:1px solid var(--line);padding-block:10px;background:#000}.toc a{flex:none;border:0;white-space:nowrap;padding:8px 10px}.toc a.on{background:var(--panel2);border-radius:8px}}
-@media(max-width:600px){article .card pre{padding:14px 16px;font-size:12px}}
+@media(max-width:600px){article .card pre{margin:0;padding:14px 16px;font-size:12px}article .copy{display:none}article tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}article td{display:block;padding:3px 0;border:0}}
 </style>
 </head>
 <body>
