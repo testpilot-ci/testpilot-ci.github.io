@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS","description":"Self-hosted CI runners for GitHub Actions. Every job gets a fresh Linux, Windows or macOS machine on hardware you control.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","description":"Self-hosted CI runners for GitHub Actions. Every job gets a fresh Linux, Windows or macOS machine, on hardware you own or rent.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
 </script>
 <link rel="icon" href="assets/testpilot-helmet-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/testpilot-helmet-bottom-white.png">
@@ -121,7 +121,7 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
   <div class="wrap split">
     <div>
       <h2>Keep GitHub Actions. Bring the machines.</h2>
-      <p class="lead">Testpilot is not another CI. Your workflows, logs and checks stay where they are, and run on the computers you already have.</p>
+      <p class="lead">Testpilot is not another CI. Your workflows, logs and checks stay where they are, and run on machines you own or rent.</p>
     </div>
     <div class="card code">
       <div class="cap">.github/workflows/test.yml<button class="copy" type="button">Copy</button></div>
@@ -163,7 +163,7 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
 
 <section class="band" id="cost">
   <div class="wrap">
-    <h2>Minutes cost money. Machines you own don't.</h2>
+    <h2>Stop paying by the minute.</h2>
     <div class="calc card">
       <div class="controls">
         <div class="ctl"><span class="lbl">Platforms</span>
@@ -175,7 +175,7 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
         </div>
         <label class="ctl"><span class="lbl">Minutes a month, per platform <b id="minv"></b></span>
           <input id="mins" type="range" min="0" max="100" value="55"></label>
-        <label class="ctl"><span class="lbl">Your hardware, per month</span>
+        <label class="ctl"><span class="lbl">Your machines, per month</span>
           <span class="money">$<input id="hw" type="number" min="0" step="10" value="150" inputmode="numeric"></span></label>
       </div>
       <div class="readout">
@@ -194,7 +194,7 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
 
 <section class="band" id="platforms">
   <div class="wrap">
-    <h2>Linux, Windows and macOS, on any machine.</h2>
+    <h2>Linux, Windows and macOS.</h2>
     <div class="swap">
       <div class="tabs" role="tablist" aria-label="Operating system">
         <button type="button" class="tab" role="tab" aria-selected="true" data-os="linux">Linux</button>
@@ -213,17 +213,16 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
     <div class="grid3">
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M60 6 L4 26 L20 36 Z" fill="#fff"/><path d="M60 6 L20 36 L24 58 L34 42 Z" fill="#fff"/><path d="M60 6 L20 36 L24 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg><h3>A clean machine for every job</h3><p>Each job runs on a new container or virtual machine, which is deleted when the job ends.</p></div>
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28 V20 a12 12 0 0 1 24 0 V28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="10" y="26" width="44" height="32" rx="8" fill="#fff"/><path d="M10 36 H54" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="32" cy="44" r="4.5" fill="#000"/><path d="M32 46 V51" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg><h3>No open ports</h3><p>Testpilot only calls out to GitHub, so it works behind any firewall or home router.</p></div>
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="44" height="52" rx="6" fill="#fff"/><path d="M18 6 V58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M26 20 H46 M26 29 H46 M26 38 H40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="M40 58 V48 L45 52 L50 48 V58" fill="#000"/></svg><h3>A record of every run</h3><p>Each run is logged with its machine, image, job and duration.</p></div>
+      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="44" height="52" rx="6" fill="#fff"/><path d="M18 6 V58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M26 20 H46 M26 29 H46 M26 38 H40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="M40 58 V48 L45 52 L50 48 V58" fill="#000"/></svg><h3>A record of every run</h3><p>Each run is logged with its machine, image, job and timings.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band closing">
   <div class="wrap">
-    <h2>Put the hardware you have to work.</h2>
+    <h2>Put your machines to work.</h2>
     <div class="ctas" style="margin-top:0">
       <a class="btn solid" href="docs.html#setup">Get started</a>
-      <a class="btn" href="docs.html">Read the docs</a>
     </div>
   </div>
 </section>
@@ -244,13 +243,13 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
   // One pool file, three systems. Only the marked lines change.
   const pools = {
     linux: ['linux,x64', '/opt/testpilot/backends/docker.sh', 'IMAGE=testpilot/runner-linux', 'Linux containers on a Linux server, ready in seconds.'],
-    windows: ['windows,x64', '/opt/testpilot/backends/qemu.sh', 'DISK=/var/lib/testpilot/windows.qcow2', 'Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac.'],
-    macos: ['macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos', 'macOS virtual machines on a Mac with Apple silicon, two at a time.'],
+    windows: ['windows,x64', '/opt/testpilot/backends/qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"', 'Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac.'],
+    macos: ['macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin', 'macOS virtual machines on a Mac with Apple silicon, two at a time.'],
   };
   const file = document.getElementById('swapfile'), hint = document.getElementById('swaphint');
   const show = os => {
     const [labels, run, image, about] = pools[os];
-    file.innerHTML = `POOL=runners\nSIZE=${os === 'macos' ? 2 : 4}\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>\nRUNNER_TTL=30m`;
+    file.innerHTML = `POOL=runners\nSIZE=<mark>${os === 'macos' ? 2 : 4}</mark>\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>\nRUNNER_TTL=30m`;
     hint.textContent = about + ' Change the marked lines and restart the pool.';
   };
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
@@ -262,7 +261,7 @@ input[type=range]{width:100%;accent-color:#fff;height:36px}
 </script>
 <script>
 {
-  // Monthly cost of hosted runners against your own machines, as minutes grow.
+  // Monthly cost of hosted runners against your machines, as minutes grow.
   const $ = id => document.getElementById(id);
   const svg = $('chart'), tip = $('tip'), plot = $('plot');
   const MAX = 200000;
