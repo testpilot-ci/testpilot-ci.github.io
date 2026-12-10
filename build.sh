@@ -101,7 +101,7 @@ fill() { # file version robots
 }
 
 rm -rf "$out" && mkdir -p "$out"
-cp -r index.html style.css copy.js robots.txt CNAME assets "$out/"
+cp -r index.html style.css copy.js sky.js robots.txt CNAME assets "$out/"
 SITE=$site perl -0pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html"
 cp docs.html "$out/docs.html" && fill "$out/docs.html" "$latest" index,follow
 for v in "${older[@]}"; do

@@ -1,6 +1,6 @@
 /* VOICE   calm, exact, few words, after the old Bell Labs papers
-   IDEA    black ground, grey rules, white type, the helmet as the only picture
-   COLOUR  black, three greys, white, nothing else
+   IDEA    black ground, grey rules, white type, a night sky to open
+   COLOUR  black, three greys and white, with purple only in the sky
    TYPE    Geist for text, Geist Mono for code
    LAYOUT  content up to 1180px, full-width bands, single column below 600px */
 :root{color-scheme:dark;--bg:#000;--panel:#0b0b0b;--panel2:#111;--line:#1f1f1f;--line2:#2c2c2c;--mute:#8f8f8f;--soft:#bdbdbd;--ink:#f2f2f2;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -35,7 +35,8 @@ nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .btn.solid{background:var(--ink);color:#000;border-color:var(--ink)}
 .btn.solid:hover{background:#fff}
 .btn:not(.solid):hover{border-color:#555;background:var(--panel2)}
-nav.top .btn{height:36px;font-size:14px;padding:0 14px}
+.gh{display:grid;place-items:center;width:44px;height:44px;margin:0 -11px 0 -8px;color:var(--soft);transition:color .15s}
+.gh:hover{color:#fff}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
