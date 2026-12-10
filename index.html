@@ -63,12 +63,12 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink);color:#000}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.stack{display:grid;justify-items:start;margin-bottom:20px}
-.stack button{grid-area:1/1;z-index:var(--i);padding:0;border:0;background:none;cursor:pointer;translate:calc((2 - var(--i))*56px);transition:translate .3s,filter .3s}
-.stack button[aria-pressed="false"]{filter:brightness(.55)}
-.stack button:hover{filter:none}
-.stack img{display:block;height:30px;border:1px solid var(--line2);border-radius:5px}
-@media(prefers-reduced-motion:reduce){.stack button{transition:none}}
+.stack{display:flex;isolation:isolate;margin-bottom:20px}
+.stack img{position:relative;height:30px;border:1px solid var(--line2);border-radius:5px}
+.stack img+img{margin-left:-76px;z-index:-1;filter:brightness(.55)}
+.stack img+img+img{z-index:-2}
+.repo{width:100%;height:48px;margin-bottom:12px;padding:0 18px;border:1px solid var(--line2);border-radius:14px;background:transparent;color:var(--ink);font:16px var(--mono)}
+.repo::placeholder{color:var(--mute)}
 #badge pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
 .kinds[hidden]{display:none}
 .kind{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
@@ -243,17 +243,16 @@ jobs:
   <div class="wrap split">
     <div>
       <h2>Earn your wings.</h2>
-      <p class="lead">Put the badge on anything you test with Testpilot.</p>
+      <p class="lead">Your badge follows your tests, and only counts jobs that ran on Testpilot.</p>
     </div>
     <div class="swap">
-      <div class="stack" role="group" aria-label="Color">
-        <button type="button" aria-label="Red" data-color="red"><img src="assets/badge-red.svg" alt=""></button>
-        <button type="button" aria-label="Yellow" data-color="yellow"><img src="assets/badge-yellow.svg" alt=""></button>
-        <button type="button" aria-label="Green" data-color="green"><img src="assets/badge-green.svg" alt=""></button>
+      <div class="stack" aria-hidden="true">
+        <img src="assets/badge-green.svg" alt=""><img src="assets/badge-yellow.svg" alt=""><img src="assets/badge-red.svg" alt="">
       </div>
+      <input class="repo" aria-label="Repository and workflow" placeholder="owner/repo/test.yml" autocomplete="off" autocapitalize="none" spellcheck="false">
       <div class="card code">
         <div class="cap">README.md<button class="copy" type="button">Copy</button></div>
-<pre>[![Testpilot]({{SITE}}/assets/badge-green.svg)]({{SITE}})</pre>
+<pre>[![Testpilot](https://badge.testpilot.ci/owner/repo/test.yml)]({{SITE}})</pre>
       </div>
     </div>
   </div>
@@ -317,20 +316,13 @@ jobs:
   });
   show('linux');
 
-  // The badges overlap in a row, the picked one in front on the left. Its
-  // color goes in the code.
-  const badges = [...document.querySelectorAll('.stack button')];
-  const code = document.querySelector('#badge pre');
-  const pick = b => {
-    badges.push(...badges.splice(badges.indexOf(b), 1));
-    badges.forEach((x, i) => {
-      x.style.setProperty('--i', i);
-      x.setAttribute('aria-pressed', x === b);
-    });
-    code.textContent = code.textContent.replace(/badge-\w+/, 'badge-' + b.dataset.color);
+  // The badge's code names the workflow that is typed, or pasted as a link.
+  const repo = document.querySelector('.repo'), code = document.querySelector('#badge pre');
+  const parts = ['owner', 'repo', 'test.yml'], line = code.textContent;
+  repo.oninput = () => {
+    const typed = repo.value.replace(/[?#].*$|^.*github\.com\/|actions\/workflows\/|[^\w.\/-]/g, '').split('/');
+    code.textContent = line.replace(parts.join('/'), parts.map((x, i) => typed[i] || x).join('/'));
   };
-  badges.forEach(b => b.onclick = () => pick(b));
-  pick(badges[2]);
 
   const git = document.querySelectorAll('#workflow .tab');
   git.forEach(t => t.onclick = () => {
