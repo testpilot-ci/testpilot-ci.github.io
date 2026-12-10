@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.cover{position:relative;overflow:hidden;padding-block:clamp(56px,8vw,96px) clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.cover{position:relative;z-index:2;padding-block:clamp(56px,8vw,96px) clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
 
 
 .cover .wrap{position:relative}
@@ -51,8 +51,11 @@ article .card:hover .copy,article .copy:focus-visible{opacity:1}
 @media(hover:none){article .copy{opacity:1}}
 article table{margin-top:22px;font-size:14.5px}
 article :is(td,a) code{white-space:nowrap}
-.ver{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--mute)}
-.ver select{font:14px var(--sans);color:var(--ink);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;height:36px;padding:0 10px}
+.title{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px}
+.ver summary{gap:8px;height:38px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;font-size:15px;color:var(--ink)}
+.ver summary:hover{border-color:#777}
+.ver summary path{fill:none;stroke:currentColor;stroke-width:1.5}
+.ver>div{inset-inline:0 auto}
 @media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:140px}.toc{top:60px;z-index:1;display:flex;align-self:auto;overflow-x:auto;gap:4px;border-bottom:1px solid var(--line);padding-block:10px;background:#000}.toc a{flex:none;border:0;white-space:nowrap;padding:8px 10px}.toc a.on{background:var(--panel2);border-radius:8px}}
 @media(max-width:600px){article .card pre{margin:0;padding:14px 16px;font-size:12px}article .copy{display:none}article tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}article td{display:block;padding:3px 0;border:0}}
 </style>
@@ -66,8 +69,8 @@ article :is(td,a) code{white-space:nowrap}
       <a href="index.html#how">How it works</a>
       <a href="index.html#platforms">Platforms</a>
       <a href="docs.html" aria-current="page">Docs</a>
-      {{LANGUAGES}}
     </div>
+    {{LANGUAGES}}
     <a class="gh" href="https://github.com/testpilot-ci/testpilot" aria-label="Testpilot on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
@@ -75,9 +78,8 @@ article :is(td,a) code{white-space:nowrap}
 
 <header class="cover">
   <div class="wrap">
-    <h1>Documentation</h1>
+    <div class="title"><h1>Documentation</h1>{{MENU}}</div>
     <p class="lead">Run <code>testpilot help</code> to read these in your terminal.</p>
-    {{MENU}}
   </div>
 </header>
 
@@ -100,7 +102,6 @@ article :is(td,a) code{white-space:nowrap}
       <a href="index.html">Home</a>
       <a href="privacy.html">Privacy</a>
       <a href="https://github.com/testpilot-ci/testpilot">GitHub</a>
-      {{LANGUAGES}}
     </div>
   </div>
 </footer>

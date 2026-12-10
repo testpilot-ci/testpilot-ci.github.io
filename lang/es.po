@@ -181,8 +181,8 @@ msgstr "Documentación"
 msgid "Run <code>testpilot help</code> to read these in your terminal."
 msgstr "Ejecuta <code>testpilot help</code> para leerla en tu terminal."
 
-msgid "Version"
-msgstr "Versión"
+msgid "Latest"
+msgstr "Última"
 
 msgid "Overview"
 msgstr "Resumen"
@@ -277,8 +277,11 @@ msgstr "Pega un enlace a tu proyecto de GitHub"
 msgid "Copy badge"
 msgstr "Copiar insignia"
 
-msgid "Now paste it into your README."
-msgstr "Ahora pégala en tu README."
+msgid "<img alt=\"\" height=\"26\"><span>Now paste it into your README.</span>"
+msgstr "<img alt=\"\" height=\"26\"><span>Ahora pégala en tu README.</span>"
+
+msgid "Language"
+msgstr "Idioma"
 
 msgid "GitHub has no public project with a workflow there."
 msgstr "GitHub no tiene ahí un proyecto público con un flujo de trabajo."

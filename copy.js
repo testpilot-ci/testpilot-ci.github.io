@@ -19,3 +19,18 @@
     setTimeout(() => (b.textContent = b.dataset.label), 1600);
   });
 }
+
+// The language and version menus close when you press Escape or click elsewhere.
+// A list loses its fade once its end is reached.
+document.querySelectorAll('.pick').forEach(p => {
+  const list = p.querySelector('nav');
+  const fade = () => list.parentElement.classList.toggle('end', list.scrollTop + list.clientHeight > list.scrollHeight - 4);
+  p.addEventListener('toggle', fade);
+  list.addEventListener('scroll', fade);
+  document.addEventListener('click', e => p.contains(e.target) || (p.open = false));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !p.open) return;
+    p.open = false;
+    p.querySelector('summary').focus();
+  });
+});

@@ -108,14 +108,19 @@ done
 latest=${versions[-1]}
 older=("${kept[@]:0:${#kept[@]}-1}")
 
+pick() { # page text selected version note
+  printf '<a href="%s"%s><span translate="no">%s</span>%s</a>' "$1" "$([ "$3" = "$4" ] && echo ' aria-current="true"')" "$2" "${5-}"
+}
+
 menu() { # selected version
   [ ${#older[@]} -eq 0 ] && return
-  local o="<option value=\"docs.html\"$([ "$1" = "$latest" ] && echo ' selected')>v$latest</option>"
+  local o i v
+  o=$(pick docs.html "v$latest" "$1" "$latest" ' <b>Latest</b>')
   for ((i = ${#older[@]} - 1; i >= 0; i--)); do
     v=${older[i]}
-    o+="<option value=\"docs-v$v.html\"$([ "$1" = "$v" ] && echo ' selected')>${name[$v]}</option>"
+    o+=$(pick "docs-v$v.html" "${name[$v]}" "$1" "$v")
   done
-  printf '<label class="ver"><span>Version</span> <select onchange="location.href=this.value">%s</select></label>' "$o"
+  printf '<details class="pick ver"><summary><span translate="no">%s</span><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary><div><nav>%s</nav></div></details>' "${name[$1]:-v$1}" "$o"
 }
 
 fill() { # file version robots name
