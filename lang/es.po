@@ -271,8 +271,17 @@ msgstr "Gánate las alas."
 msgid "Your badge follows your tests, and only counts jobs that ran on Testpilot."
 msgstr "Tu insignia sigue tus pruebas y solo cuenta las tareas que se ejecutaron en Testpilot."
 
-msgid "Repository and workflow"
-msgstr "Repositorio y flujo de trabajo"
+msgid "Add it to your README"
+msgstr "Añádela a tu README"
+
+msgid "In your README"
+msgstr "En tu README"
+
+msgid "On every pull request"
+msgstr "En cada pull request"
+
+msgid "Passed 4 jobs on Testpilot"
+msgstr "4 tareas pasaron en Testpilot"
 
 msgid "The badge and the app"
 msgstr "La insignia y la app"
