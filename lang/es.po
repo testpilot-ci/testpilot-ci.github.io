@@ -1,0 +1,323 @@
+msgid ""
+msgstr "Language: es\nX-Language-Name: Español\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "Testpilot · Self-hosted CI runners on any machine"
+msgstr "Testpilot · Runners de CI propios en cualquier máquina"
+
+msgid "Turn any machine into a CI runner for GitHub Actions, Forgejo or your own git service. Every job starts clean on Linux, Windows or macOS. Free and open source."
+msgstr "Convierte cualquier máquina en un runner de CI para GitHub Actions, Forgejo o tu propio servicio git. Cada tarea empieza limpia en Linux, Windows o macOS. Gratis y de código abierto."
+
+msgid "How it works"
+msgstr "Cómo funciona"
+
+msgid "Platforms"
+msgstr "Plataformas"
+
+msgid "Docs"
+msgstr "Documentación"
+
+msgid "Testpilot home"
+msgstr "Inicio de Testpilot"
+
+msgid "Testpilot on GitHub"
+msgstr "Testpilot en GitHub"
+
+msgid "Menu"
+msgstr "Menú"
+
+msgid "Any machine, as a CI runner."
+msgstr "Cualquier máquina, como runner de CI."
+
+msgid "Get started"
+msgstr "Empezar"
+
+msgid "Keep your CI. Bring the machines."
+msgstr "Conserva tu CI. Trae las máquinas."
+
+msgid "Testpilot is not another CI. Your workflows, logs and checks stay where they are, and run on machines you own or rent."
+msgstr "Testpilot no es otro CI. Tus flujos de trabajo, registros y comprobaciones siguen donde están, y se ejecutan en máquinas tuyas o alquiladas."
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "One loop, repeated."
+msgstr "Un ciclo que se repite."
+
+msgid "Ask"
+msgstr "Pedir"
+
+msgid "GitHub or Forgejo for a runner good for one job."
+msgstr "a GitHub o Forgejo un runner para una sola tarea."
+
+msgid "Boot"
+msgstr "Arrancar"
+
+msgid "a clean container or virtual machine."
+msgstr "un contenedor o una máquina virtual limpios."
+
+msgid "Run"
+msgstr "Ejecutar"
+
+msgid "the job the runner picks up."
+msgstr "la tarea que recibe el runner."
+
+msgid "Destroy"
+msgstr "Destruir"
+
+msgid "the machine, and begin again."
+msgstr "la máquina y volver a empezar."
+
+msgid "Built for agents."
+msgstr "Hecho para agentes."
+
+msgid "Every hour"
+msgstr "A toda hora"
+
+msgid "Agents land changes around the clock, and each one runs the whole suite on every system."
+msgstr "Los agentes suben cambios día y noche, y cada cambio ejecuta todas las pruebas en todos los sistemas."
+
+msgid "No meter"
+msgstr "Sin contador"
+
+msgid "Self-hosted jobs aren't billed by the minute, and they keep running when hosted minutes run out."
+msgstr "Las tareas en máquinas propias no se cobran por minuto y siguen funcionando cuando se agotan los minutos incluidos."
+
+msgid "Self-taught"
+msgstr "Autodidacta"
+
+msgid "The docs ship inside the program, so an agent can set up a host from <code>testpilot help</code> alone."
+msgstr "La documentación viene dentro del programa, así que a un agente le basta <code>testpilot help</code> para preparar una máquina."
+
+msgid "Your machine. Unlimited minutes."
+msgstr "Tu máquina. Minutos ilimitados."
+
+msgid "Testpilot is free. Buy or rent a machine, and run as much as it can handle for as long as you have it."
+msgstr "Testpilot es gratis. Compra o alquila una máquina y ejecuta todo lo que aguante mientras la tengas."
+
+msgid "Pick your platform."
+msgstr "Elige tu plataforma."
+
+msgid "Platform"
+msgstr "Plataforma"
+
+msgid "Watch"
+msgstr "Reloj"
+
+msgid "Phone"
+msgstr "Teléfono"
+
+msgid "Tablet"
+msgstr "Tableta"
+
+msgid "Car"
+msgstr "Coche"
+
+msgid "Device"
+msgstr "Dispositivo"
+
+msgid "Linux containers on a Linux server, ready in seconds. Change the marked lines and restart the pool."
+msgstr "Contenedores Linux en un servidor Linux, listos en segundos. Cambia las líneas marcadas y reinicia el grupo."
+
+msgid "Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac. Change the marked lines and restart the pool."
+msgstr "Máquinas virtuales Windows con KVM en un servidor Linux, con Hyper-V en un PC con Windows, o Windows para ARM en un Mac. Cambia las líneas marcadas y reinicia el grupo."
+
+msgid "macOS virtual machines on a Mac with Apple silicon, two at a time. Change the marked lines and restart the pool."
+msgstr "Máquinas virtuales macOS en un Mac con chip de Apple, dos a la vez. Cambia las líneas marcadas y reinicia el grupo."
+
+msgid "Simulators inside your macOS machines, with no extra pool. Change the marked line to pick the device."
+msgstr "Simuladores dentro de tus máquinas macOS, sin otro grupo. Cambia la línea marcada para elegir el dispositivo."
+
+msgid "Android emulators inside virtual machines on a Linux server. Change the marked lines and restart the pool."
+msgstr "Emuladores de Android en máquinas virtuales de un servidor Linux. Cambia las líneas marcadas y reinicia el grupo."
+
+msgid "Safe by default."
+msgstr "Seguro por defecto."
+
+msgid "A clean machine for every job"
+msgstr "Una máquina limpia para cada tarea"
+
+msgid "Each job runs on a new container or virtual machine, which is deleted when the job ends."
+msgstr "Cada tarea se ejecuta en un contenedor o una máquina virtual nuevos, que se eliminan cuando termina."
+
+msgid "No open ports"
+msgstr "Sin puertos abiertos"
+
+msgid "Testpilot only calls out, so it works behind any firewall or home router."
+msgstr "Testpilot solo hace conexiones de salida, así que funciona detrás de cualquier cortafuegos o router doméstico."
+
+msgid "A record of every run"
+msgstr "Un registro de cada ejecución"
+
+msgid "Each run is logged with its machine, image, job and timings."
+msgstr "Cada ejecución queda registrada con su máquina, imagen, tarea y tiempos."
+
+msgid "Put your machines to work."
+msgstr "Pon tus máquinas a trabajar."
+
+msgid "Privacy"
+msgstr "Privacidad"
+
+msgid "May we count your visit with Google Analytics? <a href=\"privacy.html\">Privacy</a>"
+msgstr "¿Podemos contar tu visita con Google Analytics? <a href=\"privacy.html\">Privacidad</a>"
+
+msgid "No thanks"
+msgstr "No, gracias"
+
+msgid "Allow"
+msgstr "Permitir"
+
+msgid "Analytics"
+msgstr "Analítica"
+
+msgid "Testpilot docs"
+msgstr "Documentación de Testpilot"
+
+msgid "Set up Testpilot on your machines, connect GitHub, Forgejo or your own git service, build images for your jobs, and read the run logs."
+msgstr "Instala Testpilot en tus máquinas, conecta GitHub, Forgejo o tu propio servicio git, crea imágenes para tus tareas y lee los registros."
+
+msgid "Documentation"
+msgstr "Documentación"
+
+msgid "Run <code>testpilot help</code> to read these in your terminal."
+msgstr "Ejecuta <code>testpilot help</code> para leerla en inglés en tu terminal."
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "Overview"
+msgstr "Resumen"
+
+msgid "Setup"
+msgstr "Instalación"
+
+msgid "Services"
+msgstr "Servicios"
+
+msgid "Images"
+msgstr "Imágenes"
+
+msgid "Labels"
+msgstr "Etiquetas"
+
+msgid "Logs"
+msgstr "Registros"
+
+msgid "Security"
+msgstr "Seguridad"
+
+msgid "Config"
+msgstr "Configuración"
+
+msgid "Testpilot turns your own machines into CI runners. Every job gets a fresh container or virtual machine, which is deleted when the job ends."
+msgstr "Testpilot convierte tus propias máquinas en runners de CI. Cada tarea recibe un contenedor o una máquina virtual nuevos, que se eliminan cuando termina."
+
+msgid "Sections"
+msgstr "Secciones"
+
+msgid "start a pool"
+msgstr "iniciar un grupo"
+
+msgid "check its settings and connection"
+msgstr "comprobar su configuración y conexión"
+
+msgid "also boot one machine"
+msgstr "además, arrancar una máquina"
+
+msgid "show every setting"
+msgstr "mostrar todas las opciones"
+
+msgid "show the last n runs, or 20"
+msgstr "mostrar las últimas n ejecuciones, o 20"
+
+msgid "read about a topic"
+msgstr "leer sobre un tema"
+
+msgid "A pool is a set of runners that are all alike. Its settings come from two files, host.env for the whole machine and one for the pool."
+msgstr "Un grupo es un conjunto de runners iguales. Su configuración viene de dos archivos, host.env para toda la máquina y otro para el grupo."
+
+msgid "Each line is NAME=value, and the later file wins. Variables in your shell are not read."
+msgstr "Cada línea es NOMBRE=valor, y gana el último archivo. No se leen las variables de tu terminal."
+
+msgid "The GitHub App"
+msgstr "La GitHub App"
+
+msgid "Your first job"
+msgstr "Tu primera tarea"
+
+msgid "Sharing a host"
+msgstr "Compartir una máquina"
+
+msgid "Other systems"
+msgstr "Otros sistemas"
+
+msgid "Your own backend"
+msgstr "Tu propio backend"
+
+msgid "Your own service"
+msgstr "Tu propio servicio"
+
+msgid "Your own script"
+msgstr "Tu propio script"
+
+msgid "Linux containers"
+msgstr "Contenedores Linux"
+
+msgid "Linux machines"
+msgstr "Máquinas Linux"
+
+msgid "macOS machines"
+msgstr "Máquinas macOS"
+
+msgid "Windows machines"
+msgstr "Máquinas Windows"
+
+msgid "Other Linux systems"
+msgstr "Otros sistemas Linux"
+
+msgid "Apple devices"
+msgstr "Dispositivos de Apple"
+
+msgid "Faster jobs"
+msgstr "Tareas más rápidas"
+
+msgid "Common mistakes"
+msgstr "Errores comunes"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "Testpilot privacy"
+msgstr "Privacidad de Testpilot"
+
+msgid "What the Testpilot website collects, and how to change your choice."
+msgstr "Qué recoge el sitio web de Testpilot y cómo cambiar tu elección."
+
+msgid "If you allow it, we count visits with Google Analytics. It sees the pages you open, how far you scroll, the links you follow, your browser and device, and roughly where you are. It keeps cookies that start with <code>_ga</code>."
+msgstr "Si lo permites, contamos las visitas con Google Analytics. Ve las páginas que abres, hasta dónde bajas, los enlaces que sigues, tu navegador y dispositivo, y tu ubicación aproximada. Guarda cookies que empiezan por <code>_ga</code>."
+
+msgid "If you say no, it never loads. A browser that sends Global Privacy Control counts as a no."
+msgstr "Si dices que no, nunca se carga. Un navegador que envía Global Privacy Control cuenta como un no."
+
+msgid "Google explains what it does with this in its <a href=\"https://policies.google.com/privacy\">privacy policy</a>."
+msgstr "Google explica qué hace con esto en su <a href=\"https://policies.google.com/privacy\">política de privacidad</a>."
+
+msgid "Change your choice"
+msgstr "Cambiar tu elección"
+
+msgid "This website"
+msgstr "Este sitio web"
+
+msgid "GitHub hosts it and Google supplies the fonts, so both see your IP address. Your browser remembers your choice about analytics. There are no accounts or forms."
+msgstr "GitHub lo aloja y Google proporciona las fuentes, así que ambos ven tu dirección IP. Tu navegador recuerda tu elección sobre la analítica. No hay cuentas ni formularios."
+
+msgid "The program"
+msgstr "El programa"
+
+msgid "Testpilot runs on your machines and sends us nothing."
+msgstr "Testpilot funciona en tus máquinas y no nos envía nada."
+
+msgid "Questions"
+msgstr "Preguntas"
+
+msgid "Open an <a href=\"https://github.com/testpilot-ci/testpilot/issues\">issue on GitHub</a>. Everyone can read it, so leave out anything private."
+msgstr "Abre una <a href=\"https://github.com/testpilot-ci/testpilot/issues\">incidencia en GitHub</a>. Todo el mundo puede leerla, así que no incluyas nada privado."

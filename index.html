@@ -89,6 +89,7 @@ body>nav.top .links a:hover{color:var(--ink)}
       <a href="#how">How it works</a>
       <a href="#platforms">Platforms</a>
       <a href="docs.html">Docs</a>
+      {{LANGUAGES}}
     </div>
     <a class="gh" href="https://github.com/testpilot-ci/testpilot" aria-label="Testpilot on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -162,15 +163,32 @@ body>nav.top .links a:hover{color:var(--ink)}
     <h2>Pick your platform.</h2>
     <div class="swap">
       <div class="tabs" role="tablist" aria-label="Platform">
-        <button type="button" class="tab" role="tab" aria-selected="true" data-os="linux">Linux</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-os="windows">Windows</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-os="macos">macOS</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-os="apple">Apple</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-os="android">Android</button>
+        <button type="button" class="tab" translate="no" role="tab" aria-selected="true" data-os="linux">Linux</button>
+        <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-os="windows">Windows</button>
+        <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-os="macos">macOS</button>
+        <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-os="apple">Apple</button>
+        <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-os="android">Android</button>
       </div>
-      <div class="kinds" id="kinds" role="group" aria-label="Device"></div>
+      <div class="kinds" data-os="apple" role="group" aria-label="Device" hidden>
+        <button type="button" class="kind" aria-pressed="true" data-kind="iOS Simulator,name=iPhone 17">iPhone</button>
+        <button type="button" class="kind" aria-pressed="false" data-kind="iOS Simulator,name=iPad Pro 13-inch (M5)">iPad</button>
+        <button type="button" class="kind" aria-pressed="false" data-kind="watchOS Simulator,name=Apple Watch Series 12 (46mm)">Watch</button>
+        <button type="button" class="kind" aria-pressed="false" data-kind="tvOS Simulator,name=Apple TV 4K (4th generation)">TV</button>
+        <button type="button" class="kind" aria-pressed="false" data-kind="visionOS Simulator,name=Apple Vision Pro">Vision</button>
+      </div>
+      <div class="kinds" data-os="android" role="group" aria-label="Device" hidden>
+        <button type="button" class="kind" aria-pressed="true" data-kind="phone">Phone</button>
+        <button type="button" class="kind" aria-pressed="false" data-kind="tablet">Tablet</button>
+        <button type="button" class="kind" aria-pressed="false" data-kind="watch">Watch</button>
+        <button type="button" class="kind" aria-pressed="false" data-kind="tv">TV</button>
+        <button type="button" class="kind" aria-pressed="false" data-kind="car">Car</button>
+      </div>
       <div class="card code"><div class="cap"><span id="swapcap"></span><button class="copy" type="button">Copy</button></div><pre id="swapfile"></pre></div>
-      <p class="hint" id="swaphint"></p>
+      <p class="hint" data-os="linux">Linux containers on a Linux server, ready in seconds. Change the marked lines and restart the pool.</p>
+      <p class="hint" data-os="windows" hidden>Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac. Change the marked lines and restart the pool.</p>
+      <p class="hint" data-os="macos" hidden>macOS virtual machines on a Mac with Apple silicon, two at a time. Change the marked lines and restart the pool.</p>
+      <p class="hint" data-os="apple" hidden>Simulators inside your macOS machines, with no extra pool. Change the marked line to pick the device.</p>
+      <p class="hint" data-os="android" hidden>Android emulators inside virtual machines on a Linux server. Change the marked lines and restart the pool.</p>
     </div>
   </div>
 </section>
@@ -197,14 +215,17 @@ body>nav.top .links a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Testpilot CI</span>
+    <span translate="no">© 2026 Testpilot CI</span>
     <div class="end">
       <a href="docs.html">Docs</a>
+      <a href="privacy.html">Privacy</a>
       <a href="https://github.com/testpilot-ci/testpilot">GitHub</a>
+      {{LANGUAGES}}
     </div>
   </div>
 </footer>
 
+{{CONSENT}}
 <script src="copy.js"></script>
 <script src="sky.js"></script>
 <script>
@@ -213,40 +234,26 @@ body>nav.top .links a:hover{color:var(--ink)}
   // devices run inside the macOS machines, so they show a workflow instead.
   const pool = (size, labels, run, image) =>
     `POOL=runners\nSIZE=<mark>${size}</mark>\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>\nRUNNER_TTL=30m`;
-  const restart = ' Change the marked lines and restart the pool.';
   const linux = '/opt/testpilot/backends/';
-  const platforms = {
-    linux: { file: () => pool(4, 'linux,x64', linux + 'docker.sh', 'IMAGE=testpilot/runner-linux'),
-      hint: 'Linux containers on a Linux server, ready in seconds.' + restart },
-    windows: { file: () => pool(4, 'windows,x64', linux + 'qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"'),
-      hint: 'Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac.' + restart },
-    macos: { file: () => pool(2, 'macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin'),
-      hint: 'macOS virtual machines on a Mac with Apple silicon, two at a time.' + restart },
-    apple: { cap: '.github/workflows/test.yml',
-      kinds: { iPhone: 'iOS Simulator,name=iPhone 17', iPad: 'iOS Simulator,name=iPad Pro 13-inch (M5)', Watch: 'watchOS Simulator,name=Apple Watch Series 12 (46mm)', TV: 'tvOS Simulator,name=Apple TV 4K (4th generation)', Vision: 'visionOS Simulator,name=Apple Vision Pro' },
-      file: to => `runs-on: [self-hosted, macos]\nsteps:\n  - uses: actions/checkout@v5\n  - run: xcodebuild test -scheme App -destination "$DEVICE"\n    env:\n      DEVICE: <mark>platform=${to}</mark>`,
-      hint: 'Simulators inside your macOS machines, with no extra pool. Change the marked line to pick the device.' },
-    android: { kinds: { Phone: 'phone', Tablet: 'tablet', Watch: 'watch', TV: 'tv', Car: 'car' },
-      file: to => pool(2, `android,${to}`, linux + 'qemu.sh', `DISK=/var/lib/testpilot/images/${to}.qcow2\nSSH_KEY=/etc/testpilot/vm_key`),
-      hint: 'Android emulators inside virtual machines on a Linux server.' + restart },
+  const files = {
+    linux: () => pool(4, 'linux,x64', linux + 'docker.sh', 'IMAGE=testpilot/runner-linux'),
+    windows: () => pool(4, 'windows,x64', linux + 'qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"'),
+    macos: () => pool(2, 'macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin'),
+    apple: to => `runs-on: [self-hosted, macos]\nsteps:\n  - uses: actions/checkout@v5\n  - run: xcodebuild test -scheme App -destination "$DEVICE"\n    env:\n      DEVICE: <mark>platform=${to}</mark>`,
+    android: to => pool(2, `android,${to}`, linux + 'qemu.sh', `DISK=/var/lib/testpilot/images/${to}.qcow2\nSSH_KEY=/etc/testpilot/vm_key`),
   };
-  const $ = id => document.getElementById(id);
-  const show = (os, kind) => {
-    const p = platforms[os], names = Object.keys(p.kinds || {});
-    kind = kind || names[0];
-    $('kinds').hidden = !names.length;
-    $('kinds').innerHTML = names.map(n => `<button type="button" class="kind" aria-pressed="${n === kind}">${n}</button>`).join('');
-    document.querySelectorAll('.kind').forEach(b => b.onclick = () => {
-      show(os, b.textContent);
-      document.querySelector('.kind[aria-pressed="true"]').focus();
-    });
-    $('swapcap').textContent = p.cap || 'pools/runners.env';
-    $('swapfile').innerHTML = p.file(p.kinds && p.kinds[kind]);
-    $('swaphint').textContent = p.hint;
+  const all = s => document.querySelectorAll('#platforms ' + s);
+  const show = os => {
+    all('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.os === os));
+    all('.kinds, .hint').forEach(e => e.hidden = e.dataset.os !== os);
+    const kind = document.querySelector(`.kinds[data-os="${os}"] [aria-pressed="true"]`);
+    document.getElementById('swapcap').textContent = os === 'apple' ? '.github/workflows/test.yml' : 'pools/runners.env';
+    document.getElementById('swapfile').innerHTML = files[os](kind && kind.dataset.kind);
   };
-  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
-    show(t.dataset.os);
+  all('.tab').forEach(t => t.onclick = () => show(t.dataset.os));
+  all('.kind').forEach(k => k.onclick = () => {
+    k.parentElement.querySelectorAll('.kind').forEach(x => x.setAttribute('aria-pressed', x === k));
+    show(k.parentElement.dataset.os);
   });
   show('linux');
 }
