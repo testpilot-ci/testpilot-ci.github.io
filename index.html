@@ -110,10 +110,15 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
   <div class="wrap split">
     <div>
       <h2>Keep your CI. Bring the machines.</h2>
-      <p class="lead">Testpilot is not another CI. Your workflows, logs and checks stay where they are, and run on machines you own or rent.</p>
+      <p class="lead">Testpilot is not another CI. Your workflows, logs and checks stay on GitHub, Forgejo or your own git service.</p>
     </div>
-    <div class="card code">
-      <div class="cap">.github/workflows/test.yml<button class="copy" type="button">Copy</button></div>
+    <div id="workflow">
+      <div class="tabs" role="tablist" aria-label="Git service">
+        <button type="button" class="tab" translate="no" role="tab" aria-selected="true" data-git="github">GitHub</button>
+        <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-git="forgejo">Forgejo</button>
+      </div>
+      <div class="card code" data-git="github">
+        <div class="cap">.github/workflows/test.yml<button class="copy" type="button">Copy</button></div>
 <pre>jobs:
   test:
     strategy:
@@ -123,15 +128,26 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
     steps:
       - uses: actions/checkout@v5
       - run: make test</pre>
+      </div>
+      <div class="card code" data-git="forgejo" hidden>
+        <div class="cap">.forgejo/workflows/test.yml<button class="copy" type="button">Copy</button></div>
+<pre>on: push
+jobs:
+  test:
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test</pre>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band" id="how">
   <div class="wrap">
-    <h2>One loop, repeated.</h2>
+    <h2>One loop.</h2>
     <div class="loop">
-      <div class="st"><b>1</b><h3>Ask</h3><p>GitHub or Forgejo for a runner good for one job.</p></div>
+      <div class="st"><b>1</b><h3>Ask</h3><p>your git service for a runner good for one job.</p></div>
       <div class="st"><b>2</b><h3>Boot</h3><p>a clean container or virtual machine.</p></div>
       <div class="st"><b>3</b><h3>Run</h3><p>the job the runner picks up.</p></div>
       <div class="st"><b>4</b><h3>Destroy</h3><p>the machine, and begin again.</p></div>
@@ -144,7 +160,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
     <h2>Built for agents.</h2>
     <div class="grid3">
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#fff"/><path d="M32 14 V32 H45" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M32 9 V11 M55 32 H53 M32 55 V53 M9 32 H11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg><b class="big">Every hour</b><p>Agents land changes around the clock, and each one runs the whole suite on every system.</p></div>
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 32 C25 18, 4 17, 4 32 C4 47, 25 46, 32 32 C39 18, 60 17, 60 32 C60 47, 39 46, 32 32 Z" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/></svg><b class="big">No meter</b><p>Self-hosted jobs aren't billed by the minute, and they keep running when hosted minutes run out.</p></div>
+      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><rect x="5" y="8" width="54" height="13" rx="6.5"/><rect x="5" y="25.5" width="54" height="13" rx="6.5"/><rect x="5" y="43" width="54" height="13" rx="6.5"/></g><g fill="#000"><circle cx="15" cy="14.5" r="3"/><circle cx="15" cy="32" r="3"/><circle cx="15" cy="49.5" r="3"/></g></svg><b class="big">Side by side</b><p>One line sets how many jobs run at once, so agents don't wait for each other.</p></div>
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="7" fill="#fff"/><path d="M6 21 H58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M16 31 L23 37 L16 43 M28 44 H40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg><b class="big">Self-taught</b><p>The docs ship inside the program, so an agent can set up a host from <code>testpilot help</code> alone.</p></div>
     </div>
   </div>
@@ -153,7 +169,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 <section class="band" id="cost">
   <div class="wrap">
     <h2>Your machine. Unlimited minutes.</h2>
-    <p class="lead">Testpilot is free. Buy or rent a machine, and run as much as it can handle for as long as you have it.</p>
+    <p class="lead">Testpilot is free. Run as much as your machine can handle, for as long as you have it.</p>
     <svg class="art" viewBox="0 -26 480 284" aria-hidden="true"><g transform="rotate(-14 240 118)" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"><path d="M233 60L236 12Q240 4 244 12L247 60Z" stroke="none"/><path d="M160 60Q152 50 164 50L240 56L316 50Q328 50 320 60L240 76Z" stroke="none"/><path d="M240 112L26 58C6 54 2 74 20 80L240 170L460 80C478 74 474 54 454 58Z" stroke="none"/><path d="M212 150L194 186M268 150L286 186" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/><g stroke="none"><rect x="183" y="170" width="20" height="42" rx="10"/><rect x="277" y="170" width="20" height="42" rx="10"/></g><path d="M216 84C216 48 264 48 264 84Z"/><path d="M240 58V84M222 70H258" fill="none" stroke-width="4"/><circle cx="240" cy="118" r="50" stroke-width="7"/><circle cx="240" cy="118" r="36" fill="#000" stroke="none"/><g transform="translate(240 118) rotate(-28)"><path d="M0 -9C-40 -17 -82 -14 -96 0C-82 14 -40 17 0 9C40 17 82 14 96 0C82 -14 40 -17 0 -9Z"/></g><circle cx="240" cy="118" r="13" stroke-width="5"/></g></svg>
   </div>
 </section>
@@ -161,6 +177,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 <section class="band" id="platforms">
   <div class="wrap">
     <h2>Pick your platform.</h2>
+    <p class="lead">The marked lines are all that changes.</p>
     <div class="swap">
       <div class="tabs" role="tablist" aria-label="Platform">
         <button type="button" class="tab" translate="no" role="tab" aria-selected="true" data-os="linux">Linux</button>
@@ -184,11 +201,11 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
         <button type="button" class="kind" aria-pressed="false" data-kind="car">Car</button>
       </div>
       <div class="card code"><div class="cap"><span id="swapcap"></span><button class="copy" type="button">Copy</button></div><pre id="swapfile"></pre></div>
-      <p class="hint" data-os="linux">Linux containers on a Linux server, ready in seconds. Change the marked lines and restart the pool.</p>
-      <p class="hint" data-os="windows" hidden>Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac. Change the marked lines and restart the pool.</p>
-      <p class="hint" data-os="macos" hidden>macOS virtual machines on a Mac with Apple silicon, two at a time. Change the marked lines and restart the pool.</p>
-      <p class="hint" data-os="apple" hidden>Simulators inside your macOS machines, with no extra pool. Change the marked line to pick the device.</p>
-      <p class="hint" data-os="android" hidden>Android emulators inside virtual machines on a Linux server. Change the marked lines and restart the pool.</p>
+      <p class="hint" data-os="linux">Linux containers on a Linux server, ready in seconds.</p>
+      <p class="hint" data-os="windows" hidden>Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac.</p>
+      <p class="hint" data-os="macos" hidden>macOS virtual machines on a Mac with Apple silicon, two at a time.</p>
+      <p class="hint" data-os="apple" hidden>Simulators inside your macOS machines, with no extra pool.</p>
+      <p class="hint" data-os="android" hidden>Android emulators inside virtual machines on a Linux server.</p>
     </div>
   </div>
 </section>
@@ -197,7 +214,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
   <div class="wrap">
     <div class="safehead"><h2>Safe by default.</h2><svg class="chute" viewBox="0 0 240 260" aria-hidden="true"><path d="M20 100 C20 40, 70 10, 120 10 C170 10, 220 40, 220 100 C204 90, 188 90, 172 100 C156 90, 136 90, 120 100 C104 90, 84 90, 68 100 C52 90, 36 90, 20 100 Z" fill="#fff"/><path d="M68 100 C66 60, 88 22, 120 10 M172 100 C174 60, 152 22, 120 10 M120 100 V10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M22 100 L104 196 M68 100 L110 194 M172 100 L130 194 M218 100 L136 196" fill="none" stroke="#5a5a5a" stroke-width="3" stroke-linecap="round"/><g><g transform="translate(85,180) scale(0.0713) translate(-112,-107)"><path fill="#fff" d="M603.00 150.00C570.24 150.00 540.52 154.11 508.63 161.29C487.82 219.41 480.67 287.67 480.67 349.26C480.67 376.41 481.84 403.43 483.63 430.51C523.36 427.64 563.15 425.68 603.00 425.68C642.85 425.68 682.64 427.64 722.37 430.51C724.16 403.43 725.33 376.41 725.33 349.26C725.33 287.67 718.18 219.41 697.37 161.29C665.48 154.11 635.76 150.00 603.00 150.00ZM603.00 474.00C543.67 474.00 482.76 476.06 423.29 482.02C391.30 485.23 357.01 488.69 326.71 499.79C291.54 512.67 271.51 529.57 246.09 556.19C252.98 533.03 258.59 516.56 274.58 497.73C312.88 452.63 384.52 441.71 440.19 434.69C438.20 405.13 436.83 376.05 436.83 346.40C436.83 286.33 445.14 233.32 461.09 175.56C420.13 192.37 384.44 210.76 349.78 238.75C244.78 323.58 208.43 439.56 197.53 569.43C188.30 574.25 175.95 579.81 168.15 586.56C162.01 591.88 157.98 596.78 154.82 604.33C148.57 619.26 150.00 654.15 150.00 671.29C150.00 692.12 148.69 744.91 155.64 762.27C160.02 773.22 165.43 778.49 175.11 784.88C183.64 790.51 194.78 793.29 202.44 798.29C206.84 801.16 206.29 801.13 208.76 805.42C210.56 808.53 220.84 865.34 222.85 874.42C233.39 922.06 258.89 1045.93 322.63 1045.93C343.43 1045.93 354.27 1031.59 354.27 1011.70C354.27 995.69 345.82 979.89 340.32 965.09C336.20 954.01 332.63 942.69 329.49 931.30C320.82 899.85 316.13 868.72 312.30 836.42C337.91 846.00 358.06 851.63 385.74 851.63C452.18 851.63 510.03 817.83 553.07 769.03C566.36 753.96 580.30 732.49 603.00 732.49C625.70 732.49 639.64 753.96 652.93 769.03C695.97 817.83 753.82 851.63 820.26 851.63C847.94 851.63 868.09 846.00 893.70 836.42C889.87 868.72 885.18 899.85 876.51 931.30C873.37 942.69 869.80 954.01 865.68 965.09C860.18 979.89 851.73 995.69 851.73 1011.70C851.73 1031.59 862.57 1045.93 883.37 1045.93C947.11 1045.93 972.61 922.06 983.15 874.42C985.16 865.34 995.44 808.53 997.24 805.42C999.71 801.13 999.16 801.16 1003.56 798.29C1011.22 793.29 1022.36 790.51 1030.89 784.88C1040.57 778.49 1045.98 773.22 1050.36 762.27C1057.31 744.91 1056.00 692.12 1056.00 671.29C1056.00 654.15 1057.43 619.26 1051.18 604.33C1048.02 596.78 1043.99 591.88 1037.85 586.56C1030.05 579.81 1017.70 574.25 1008.47 569.43C997.57 439.56 961.22 323.58 856.22 238.75C821.56 210.76 785.87 192.37 744.91 175.56C760.86 233.32 769.17 286.33 769.17 346.40C769.17 376.05 767.80 405.13 765.81 434.69C821.48 441.71 893.12 452.63 931.42 497.73C947.41 516.56 953.02 533.03 959.91 556.19C934.49 529.57 914.46 512.67 879.29 499.79C848.99 488.69 814.70 485.23 782.71 482.02C723.24 476.06 662.33 474.00 603.00 474.00ZM440.17 554.51C446.10 554.51 452.02 554.50 457.95 554.50C505.23 554.50 555.24 552.95 555.24 615.77C555.24 674.19 503.58 737.27 454.14 764.11C432.18 776.03 407.39 782.99 382.34 782.99C364.94 782.99 347.12 779.74 331.55 771.75C291.84 751.37 284.81 713.35 284.81 672.41C284.81 619.73 302.04 574.29 357.81 560.37C380.47 554.71 416.32 554.51 440.17 554.51ZM765.83 554.51C789.68 554.51 825.53 554.71 848.19 560.37C903.96 574.29 921.19 619.73 921.19 672.41C921.19 713.35 914.16 751.37 874.45 771.75C858.88 779.74 841.06 782.99 823.66 782.99C798.61 782.99 773.82 776.03 751.86 764.11C702.42 737.27 650.76 674.19 650.76 615.77C650.76 552.95 700.77 554.50 748.05 554.50C753.98 554.50 759.90 554.51 765.83 554.51Z"/></g></g></svg></div>
     <div class="grid3">
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M60 6 L4 26 L20 36 Z" fill="#fff"/><path d="M60 6 L20 36 L24 58 L34 42 Z" fill="#fff"/><path d="M60 6 L20 36 L24 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg><h3>A clean machine for every job</h3><p>Each job runs on a new container or virtual machine, which is deleted when the job ends.</p></div>
+      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M30 32 H58 M48 32 V43 M57 32 V40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="32" r="16" fill="#fff"/><circle cx="20" cy="32" r="5.5" fill="#000"/></svg><h3>Keys stay put</h3><p>Jobs never see the key that connects Testpilot to your git service.</p></div>
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28 V20 a12 12 0 0 1 24 0 V28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="10" y="26" width="44" height="32" rx="8" fill="#fff"/><path d="M10 36 H54" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="32" cy="44" r="4.5" fill="#000"/><path d="M32 46 V51" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg><h3>No open ports</h3><p>Testpilot only calls out, so it works behind any firewall or home router.</p></div>
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="44" height="52" rx="6" fill="#fff"/><path d="M18 6 V58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M26 20 H46 M26 29 H46 M26 38 H40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="M40 58 V48 L45 52 L50 48 V58" fill="#000"/></svg><h3>A record of every run</h3><p>Each run is logged with its machine, image, job and timings.</p></div>
     </div>
@@ -206,7 +223,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 
 <section class="band closing">
   <div class="wrap">
-    <h2>Put your machines to work.</h2>
+    <h2>Ready for takeoff.</h2>
     <div class="ctas" style="margin-top:0">
       <a class="btn solid" href="docs.html#setup">Get started</a>
     </div>
@@ -256,6 +273,12 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
     show(k.parentElement.dataset.os);
   });
   show('linux');
+
+  const git = document.querySelectorAll('#workflow .tab');
+  git.forEach(t => t.onclick = () => {
+    git.forEach(x => x.setAttribute('aria-selected', x === t));
+    document.querySelectorAll('#workflow .card').forEach(c => c.hidden = c.dataset.git !== t.dataset.git);
+  });
 }
 </script>
 </body>
