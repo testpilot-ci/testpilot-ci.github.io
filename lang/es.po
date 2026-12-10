@@ -268,17 +268,8 @@ msgstr "Únete a quienes hablan de Testpilot."
 msgid "Earn your wings."
 msgstr "Gánate las alas."
 
-msgid "Put the badge on anything you test with Testpilot."
-msgstr "Pon la insignia en todo lo que pruebes con Testpilot."
+msgid "Your badge follows your tests, and only counts jobs that ran on Testpilot."
+msgstr "Tu insignia sigue tus pruebas y solo cuenta las tareas que se ejecutaron en Testpilot."
 
-msgid "Color"
-msgstr "Color"
-
-msgid "Green"
-msgstr "Verde"
-
-msgid "Yellow"
-msgstr "Amarillo"
-
-msgid "Red"
-msgstr "Rojo"
+msgid "Repository and workflow"
+msgstr "Repositorio y flujo de trabajo"
