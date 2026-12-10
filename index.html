@@ -31,7 +31,7 @@ body>nav.top{background:rgba(0,0,0,.28);border-color:transparent}
 body>nav.top .links :is(a,.lang){color:var(--soft)}
 body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 13svh);text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
-#sky{position:absolute;inset:0;width:100%;height:100%}
+.sky{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(#0000,#000)}
 .hero{isolation:isolate}
 /* Blended this way, black text on a white button lets the sky through. */
@@ -63,11 +63,11 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink);color:#000}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.stack{display:grid;justify-items:start;padding:0 64px 60px 0;margin-bottom:24px}
-.stack button{grid-area:1/1;z-index:var(--i);padding:0;border:0;background:none;cursor:pointer;translate:calc(var(--i)*32px) calc(var(--i)*30px);transition:translate .3s,filter .3s}
+.stack{display:grid;justify-items:start;margin-bottom:20px}
+.stack button{grid-area:1/1;z-index:var(--i);padding:0;border:0;background:none;cursor:pointer;translate:calc((2 - var(--i))*56px);transition:translate .3s,filter .3s}
 .stack button[aria-pressed="false"]{filter:brightness(.55)}
 .stack button:hover{filter:none}
-.stack img{display:block;height:48px}
+.stack img{display:block;height:30px;border:1px solid var(--line2);border-radius:5px}
 @media(prefers-reduced-motion:reduce){.stack button{transition:none}}
 #badge pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
 .kinds[hidden]{display:none}
@@ -81,8 +81,10 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .f p code{white-space:nowrap}
 .f p a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#555}
 .f p{margin-top:8px;color:var(--mute);font-size:15px}
-.closing{position:relative;overflow:hidden}
-.closing .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+.closing{position:relative;overflow:hidden;isolation:isolate;min-height:max(100svh,620px);padding-top:26svh;border-top:0;text-align:center;background:linear-gradient(#124db3,#a8d6f7 64%,#fff)}
+.closing::after{content:"";position:absolute;inset:0;background:linear-gradient(#000,#0000 24%,#0000 90%,#000)}
+.closing .wrap{position:relative;z-index:1;display:grid;justify-items:center;gap:32px}
+.closing h2{font-size:clamp(36px,6vw,88px);letter-spacing:-.04em;line-height:1}
 @media(max-width:600px){.hero h1{font-size:clamp(28px,12.5vw,46px)}.hero .btn{height:48px;padding:0 24px;font-size:17px}.swap pre{font-size:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}.tab{flex:1 1 auto;height:44px;padding:0 4px;font-size:13.5px}.kinds{gap:6px}.kind{flex:1 1 auto;height:44px;padding:0 10px}.art{max-width:280px}.split,.grid3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr);gap:24px}.loop::before{left:15px;right:auto;top:12px;bottom:12px;width:1px;height:auto;background:linear-gradient(180deg,#fff,#222)}.st{padding:0 0 0 52px}.st b{position:absolute;left:0;top:0}.st h3{margin-top:4px}}
 @media(max-width:360px){.tab{font-size:12px;padding:0 2px}.kinds{gap:5px}.kind{font-size:13px;padding:0 5px}}
 </style>
@@ -104,7 +106,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 </nav>
 
 <header class="hero">
-  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas class="sky" id="night" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Any machine, as a CI runner.</h1>
     <div class="ctas">
@@ -258,11 +260,10 @@ jobs:
 </section>
 
 <section class="band closing">
+  <canvas class="sky" id="day" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2>Ready for takeoff.</h2>
-    <div class="ctas" style="margin-top:0">
-      <a class="btn solid" href="docs.html#setup">Get started</a>
-    </div>
+    <a class="btn solid" href="docs.html#setup">Get started</a>
   </div>
 </section>
 
@@ -316,8 +317,8 @@ jobs:
   });
   show('linux');
 
-  // The badges lie in a stack. Picking one brings it to the front and puts
-  // its color in the code.
+  // The badges overlap in a row, the picked one in front on the left. Its
+  // color goes in the code.
   const badges = [...document.querySelectorAll('.stack button')];
   const code = document.querySelector('#badge pre');
   const pick = b => {
