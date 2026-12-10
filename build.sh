@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Builds the site into OUT. BINS is a folder holding one testpilot binary per
 # release. The newest release becomes docs.html, and every older release
-# whose help text differs from the one after it gets a page of its own, so
-# the version menu lists only the releases that changed the docs.
+# whose help text differs from the one after it gets a page of its own.
+# Releases with the same help text share a page and a line in the version
+# menu, such as v0.1.0 to v0.1.1.
 #
 #   ./build.sh _site bins
 set -euo pipefail
@@ -64,6 +65,7 @@ docs() { # binary version
 }
 
 versions=() kept=() last=
+declare -A name
 for b in "$bins"/*; do
   v=$("$b" version | awk '{print $2}')
   docs "$b" "$v"
@@ -73,6 +75,9 @@ mapfile -t versions < <(printf '%s\n' "${versions[@]}" | sort -V)
 for v in "${versions[@]}"; do
   h=$(cat "$tmp/$v.toc" "$tmp/$v.docs" | sha256sum)
   [ "$h" != "$last" ] && kept+=("$v") && last=$h
+  first=${kept[-1]}
+  name[$first]=v$first
+  [ "$v" != "$first" ] && name[$first]="v$first to v$v"
 done
 latest=${versions[-1]}
 older=("${kept[@]:0:${#kept[@]}-1}")
@@ -82,13 +87,14 @@ menu() { # selected version
   local o="<option value=\"docs.html\"$([ "$1" = "$latest" ] && echo ' selected')>Latest, v$latest</option>"
   for ((i = ${#older[@]} - 1; i >= 0; i--)); do
     v=${older[i]}
-    o+="<option value=\"docs-v$v.html\"$([ "$1" = "$v" ] && echo ' selected')>v$v</option>"
+    o+="<option value=\"docs-v$v.html\"$([ "$1" = "$v" ] && echo ' selected')>${name[$v]}</option>"
   done
   printf '<label class="ver">Version <select onchange="location.href=this.value">%s</select></label>' "$o"
 }
 
 fill() { # file version robots
-  local label="Testpilot v$2"
+  local label="Testpilot ${name[$2]:-v$2}"
+  [ "$2" = "$latest" ] && label="Testpilot v$2"
   [ "$2" = dev ] && label="the latest Testpilot"
   TOC=$(cat "$tmp/$2.toc") DOCS=$(cat "$tmp/$2.docs") MENU=$(menu "$2") VERSION=$label ROBOTS=$3 SITE=$site \
     perl -0pi -e 's/\{\{(TOC|DOCS|MENU|VERSION|ROBOTS|SITE)\}\}/$ENV{$1}/g' "$1"
