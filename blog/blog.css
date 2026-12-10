@@ -24,7 +24,7 @@ article strong{color:var(--ink);font-weight:600}
 article blockquote{margin:28px 0 0;padding-inline-start:22px;border-inline-start:2px solid #fff}
 article blockquote p{color:var(--ink);font-size:20px}
 article .card{position:relative;margin-top:24px}
-article .copy{position:absolute;top:10px;inset-inline-end:10px;background:var(--panel)}
+article .card .copy{position:absolute;top:10px;inset-inline-end:10px;background:var(--panel)}
 article .scroll{margin-top:24px}
 article th{padding:0 16px 10px 0;border-bottom:1px solid #555;font-weight:500;font-size:14px;text-align:start;color:var(--mute)}
 article td{font-variant-numeric:tabular-nums}
@@ -32,6 +32,16 @@ figure{margin:32px 0 0;padding:22px 24px;border:1px solid var(--line2);border-ra
 figure svg,figure img{display:block;width:100%;height:auto}
 figcaption{margin-top:14px;color:var(--mute);font-size:14.5px;line-height:1.5}
 .footnote{margin-top:56px;font-size:15px}
+.share{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.share small{flex-basis:100%;margin-bottom:4px;font-size:13px;color:var(--mute)}
+.share a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--soft);transition:color .15s,background .15s}
+.share a:hover{color:#fff;background:#1c1c1c}
+.share .copy{margin-left:6px}
+aside .share{margin-top:24px;margin-left:-7px}
+aside .share small{margin-left:7px}
+aside .share .copy{margin:8px 0 0 7px}
+article>.share{margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+article>.share small{flex-basis:auto;margin:0 10px 0 0;font-size:15px;color:var(--soft)}
 /* The list of posts. */
 .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;margin-top:40px}
 .post{display:block;text-decoration:none}
@@ -42,4 +52,4 @@ figcaption{margin-top:14px;color:var(--mute);font-size:14.5px;line-height:1.5}
 .post p{margin-top:8px;color:var(--soft)}
 .post:first-child{grid-column:1/-1}
 .post:first-child h2{max-width:none;font-size:clamp(30px,4vw,48px)}
-@media(max-width:800px){.log{grid-template-columns:minmax(0,1fr)}aside{position:static;display:flex;flex-wrap:wrap;gap:10px 32px;padding:0}aside p+p{margin:0}aside nav{display:none}.posts{grid-template-columns:minmax(0,1fr)}figure{padding:16px}article .copy{display:none}.push{margin-left:auto}}
+@media(max-width:800px){.log{grid-template-columns:minmax(0,1fr)}aside{position:static;display:flex;flex-wrap:wrap;gap:10px 32px;padding:0}aside p+p{margin:0}aside nav{display:none}.posts{grid-template-columns:minmax(0,1fr)}figure{padding:16px}article .card .copy{display:none}aside .share{display:none}.push{margin-left:auto}}

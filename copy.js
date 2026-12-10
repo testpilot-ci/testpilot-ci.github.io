@@ -4,6 +4,9 @@
   menu.addEventListener('click', e => e.target.closest('a') && menu.matches(':popover-open') && menu.hidePopover());
 }
 
+// Links to other sites open in a new tab.
+for (const a of document.links) if (a.protocol.startsWith('http') && a.host !== location.host) a.target = '_blank';
+
 // Copy buttons on code blocks.
 {
   document.addEventListener('click', async e => {
@@ -11,7 +14,7 @@
     if (!b) return;
     b.dataset.label ??= b.textContent;
     try {
-      await navigator.clipboard.writeText(b.closest('.code').querySelector('pre').innerText);
+      await navigator.clipboard.writeText(b.dataset.copy ?? b.closest('.code').querySelector('pre').innerText);
       b.textContent = '✓';
     } catch {
       b.textContent = '✕';
