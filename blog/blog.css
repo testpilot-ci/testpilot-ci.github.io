@@ -40,7 +40,7 @@ figcaption{margin-top:14px;color:var(--mute);font-size:14.5px;line-height:1.5}
 aside .share{margin-top:24px;margin-left:-7px}
 aside .share small{margin-left:7px}
 aside .share .copy{margin:8px 0 0 7px}
-article>.share{margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+article>.share{display:none;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 article>.share small{flex-basis:auto;margin:0 10px 0 0;font-size:15px;color:var(--soft)}
 /* The list of posts. */
 .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;margin-top:40px}
@@ -52,4 +52,4 @@ article>.share small{flex-basis:auto;margin:0 10px 0 0;font-size:15px;color:var(
 .post p{margin-top:8px;color:var(--soft)}
 .post:first-child{grid-column:1/-1}
 .post:first-child h2{max-width:none;font-size:clamp(30px,4vw,48px)}
-@media(max-width:800px){.log{grid-template-columns:minmax(0,1fr)}aside{position:static;display:flex;flex-wrap:wrap;gap:10px 32px;padding:0}aside p+p{margin:0}aside nav{display:none}.posts{grid-template-columns:minmax(0,1fr)}figure{padding:16px}article .card .copy{display:none}aside .share{display:none}.push{margin-left:auto}}
+@media(max-width:800px){.log{grid-template-columns:minmax(0,1fr)}aside{position:static;display:flex;flex-wrap:wrap;gap:10px 32px;padding:0}aside p+p{margin:0}aside nav{display:none}.posts{grid-template-columns:minmax(0,1fr)}figure{padding:16px}article .card .copy{display:none}aside .share{display:none}article>.share{display:flex}.push{margin-left:auto}}
