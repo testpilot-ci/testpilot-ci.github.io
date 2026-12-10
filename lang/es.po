@@ -273,3 +273,18 @@ msgstr "Tu insignia sigue tus pruebas y solo cuenta las tareas que se ejecutaron
 
 msgid "Repository and workflow"
 msgstr "Repositorio y flujo de trabajo"
+
+msgid "The badge and the app"
+msgstr "La insignia y la app"
+
+msgid "A README badge tells Google Cloud, which hosts it, which repository it is for. GitHub usually fetches it for your readers, so we see GitHub and not them."
+msgstr "La insignia de un README indica a Google Cloud, donde se aloja, de qué repositorio es. Normalmente GitHub la pide por tus lectores, así que vemos a GitHub y no a ellos."
+
+msgid "If you install the Testpilot app, GitHub tells us about your jobs, such as their names and whether they passed, so that we can show the result. All we keep is a log of errors, for 30 days, and we cannot see your code."
+msgstr "Si instalas la app de Testpilot, GitHub nos informa de tus tareas, como sus nombres y si pasaron, para que podamos mostrar el resultado. Solo guardamos un registro de errores, durante 30 días, y no podemos ver tu código."
+
+msgid "Badge"
+msgstr "Insignia"
+
+msgid "Agents"
+msgstr "Agentes"
