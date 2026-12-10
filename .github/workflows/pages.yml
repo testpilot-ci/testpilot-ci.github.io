@@ -28,6 +28,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: tool/go.mod
+          check-latest: true
       - name: Build testpilot for every release
         env:
           GH_TOKEN: ${{ github.token }}

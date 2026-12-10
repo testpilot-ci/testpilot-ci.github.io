@@ -291,16 +291,16 @@ jobs:
   // One pool file for every system. Only the marked lines change. Apple
   // devices and browsers run inside other machines, so they show a workflow
   // instead.
-  const pool = (size, labels, run, image) =>
-    `POOL=runners\nSIZE=<mark>${size}</mark>\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>\nRUNNER_TTL=30m`;
+  const pool = (size, cpus, memory, labels, run, image) =>
+    `POOL=runners\nSIZE=<mark>${size}</mark>\nCPUS=<mark>${cpus}</mark>\nMEMORY=<mark>${memory}</mark>\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>`;
   const linux = '/opt/testpilot/backends/';
   const files = {
-    linux: () => pool(4, 'linux,x64', linux + 'docker.sh', 'IMAGE=testpilot/runner-linux'),
-    windows: () => pool(4, 'windows,x64', linux + 'qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"'),
-    macos: () => pool(2, 'macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin\nTART_ARGS=--net-softnet'),
+    linux: () => pool(2, 2, '4GB', 'linux,x64', linux + 'docker.sh', 'IMAGE=testpilot/runner-linux'),
+    windows: () => pool(1, 4, '8GB', 'windows,x64', linux + 'qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"'),
+    macos: () => pool(1, 4, '8GB', 'macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin\nTART_ARGS=--net-softnet'),
     apple: to => `runs-on: [self-hosted, macos]\nsteps:\n  - uses: actions/checkout@v7\n  - run: xcodebuild test -scheme App -destination "$DEVICE"\n    env:\n      DEVICE: <mark>platform=${to}</mark>`,
     browser: () => `runs-on: [self-hosted, linux]\nsteps:\n  - run: <mark>chromium --headless --screenshot=page.png https://example.com</mark>`,
-    android: to => pool(2, `android,${to}`, linux + 'qemu.sh', `DISK=/var/lib/testpilot/images/${to}.qcow2\nSSH_KEY=/etc/testpilot/vm_key`),
+    android: to => pool(1, 4, '8GB', `android,${to}`, linux + 'qemu.sh', `DISK=/var/lib/testpilot/images/${to}.qcow2\nSSH_KEY=/etc/testpilot/vm_key`),
   };
   const all = s => document.querySelectorAll('#platforms ' + s);
   const show = os => {
