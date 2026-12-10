@@ -137,7 +137,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
         os: [linux, windows, macos]
     runs-on: [self-hosted, ${{ matrix.os }}]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: make test</pre>
       </div>
       <div class="card code" data-git="gitlab" hidden>
@@ -176,7 +176,7 @@ jobs:
   <div class="wrap">
     <h2>Built for agents.</h2>
     <div class="grid3">
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#fff"/><path d="M32 14 V32 H45" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M32 9 V11 M55 32 H53 M32 55 V53 M9 32 H11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg><b class="big">Every hour</b><p>Agents land changes around the clock, and each one runs the whole suite on every system.</p></div>
+      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#fff"/><path d="M20 33 L29 42 L45 24" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></svg><b class="big">Before they push</b><p><code>testpilot try</code> runs an agent's work in a fresh machine, with nothing to commit.</p></div>
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><rect x="5" y="8" width="54" height="13" rx="6.5"/><rect x="5" y="25.5" width="54" height="13" rx="6.5"/><rect x="5" y="43" width="54" height="13" rx="6.5"/></g><g fill="#000"><circle cx="15" cy="14.5" r="3"/><circle cx="15" cy="32" r="3"/><circle cx="15" cy="49.5" r="3"/></g></svg><b class="big">Side by side</b><p>One line sets how many jobs run at once, so agents don't wait for each other.</p></div>
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="7" fill="#fff"/><path d="M6 21 H58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M16 31 L23 37 L16 43 M28 44 H40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg><b class="big">Self-taught</b><p>The docs ship inside the program, so an agent can set up a host from <code>testpilot help</code> alone.</p></div>
     </div>
@@ -298,7 +298,7 @@ jobs:
     linux: () => pool(4, 'linux,x64', linux + 'docker.sh', 'IMAGE=testpilot/runner-linux'),
     windows: () => pool(4, 'windows,x64', linux + 'qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"'),
     macos: () => pool(2, 'macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin\nTART_ARGS=--net-softnet'),
-    apple: to => `runs-on: [self-hosted, macos]\nsteps:\n  - uses: actions/checkout@v5\n  - run: xcodebuild test -scheme App -destination "$DEVICE"\n    env:\n      DEVICE: <mark>platform=${to}</mark>`,
+    apple: to => `runs-on: [self-hosted, macos]\nsteps:\n  - uses: actions/checkout@v7\n  - run: xcodebuild test -scheme App -destination "$DEVICE"\n    env:\n      DEVICE: <mark>platform=${to}</mark>`,
     browser: () => `runs-on: [self-hosted, linux]\nsteps:\n  - run: <mark>chromium --headless --screenshot=page.png https://example.com</mark>`,
     android: to => pool(2, `android,${to}`, linux + 'qemu.sh', `DISK=/var/lib/testpilot/images/${to}.qcow2\nSSH_KEY=/etc/testpilot/vm_key`),
   };
