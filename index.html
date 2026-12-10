@@ -76,7 +76,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .f p{margin-top:8px;color:var(--mute);font-size:15px}
 .closing{position:relative;overflow:hidden}
 .closing .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
-@media(max-width:600px){.hero h1{font-size:clamp(28px,12.5vw,46px)}.hero .btn{height:48px;padding:0 24px;font-size:17px}.swap pre{font-size:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;gap:0}.tab{flex:1 1 auto;height:44px;padding:0 4px;font-size:13.5px}.kinds{gap:6px}.kind{flex:1 1 auto;height:44px;padding:0 10px}.art{max-width:280px}.split,.grid3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr);gap:24px}.loop::before{left:15px;right:auto;top:12px;bottom:12px;width:1px;height:auto;background:linear-gradient(180deg,#fff,#222)}.st{padding:0 0 0 52px}.st b{position:absolute;left:0;top:0}.st h3{margin-top:4px}}
+@media(max-width:600px){.hero h1{font-size:clamp(28px,12.5vw,46px)}.hero .btn{height:48px;padding:0 24px;font-size:17px}.swap pre{font-size:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}.tab{flex:1 1 auto;height:44px;padding:0 4px;font-size:13.5px}.kinds{gap:6px}.kind{flex:1 1 auto;height:44px;padding:0 10px}.art{max-width:280px}.split,.grid3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr);gap:24px}.loop::before{left:15px;right:auto;top:12px;bottom:12px;width:1px;height:auto;background:linear-gradient(180deg,#fff,#222)}.st{padding:0 0 0 52px}.st b{position:absolute;left:0;top:0}.st h3{margin-top:4px}}
 @media(max-width:360px){.tab{font-size:12px;padding:0 2px}.kinds{gap:5px}.kind{font-size:13px;padding:0 5px}}
 </style>
 </head>
@@ -185,6 +185,7 @@ jobs:
         <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-os="macos">macOS</button>
         <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-os="apple">Apple</button>
         <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-os="android">Android</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-os="browser">Browser</button>
       </div>
       <div class="kinds" data-os="apple" role="group" aria-label="Device" hidden>
         <button type="button" class="kind" aria-pressed="true" data-kind="iOS Simulator,name=iPhone 17">iPhone</button>
@@ -206,6 +207,7 @@ jobs:
       <p class="hint" data-os="macos" hidden>macOS virtual machines on a Mac with Apple silicon, two at a time.</p>
       <p class="hint" data-os="apple" hidden>Simulators inside your macOS machines, with no extra pool.</p>
       <p class="hint" data-os="android" hidden>Android emulators inside virtual machines on a Linux server.</p>
+      <p class="hint" data-os="browser" hidden>A fresh Chrome for every job, in the Linux image with more tools. Good for agents, screenshots and Playwright.</p>
     </div>
   </div>
 </section>
@@ -248,7 +250,8 @@ jobs:
 <script>
 {
   // One pool file for every system. Only the marked lines change. Apple
-  // devices run inside the macOS machines, so they show a workflow instead.
+  // devices and browsers run inside other machines, so they show a workflow
+  // instead.
   const pool = (size, labels, run, image) =>
     `POOL=runners\nSIZE=<mark>${size}</mark>\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>\nRUNNER_TTL=30m`;
   const linux = '/opt/testpilot/backends/';
@@ -257,6 +260,7 @@ jobs:
     windows: () => pool(4, 'windows,x64', linux + 'qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"'),
     macos: () => pool(2, 'macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin'),
     apple: to => `runs-on: [self-hosted, macos]\nsteps:\n  - uses: actions/checkout@v5\n  - run: xcodebuild test -scheme App -destination "$DEVICE"\n    env:\n      DEVICE: <mark>platform=${to}</mark>`,
+    browser: () => `runs-on: [self-hosted, linux]\nsteps:\n  - run: <mark>chromium --headless --screenshot=page.png https://example.com</mark>`,
     android: to => pool(2, `android,${to}`, linux + 'qemu.sh', `DISK=/var/lib/testpilot/images/${to}.qcow2\nSSH_KEY=/etc/testpilot/vm_key`),
   };
   const all = s => document.querySelectorAll('#platforms ' + s);
@@ -264,7 +268,7 @@ jobs:
     all('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.os === os));
     all('.kinds, .hint').forEach(e => e.hidden = e.dataset.os !== os);
     const kind = document.querySelector(`.kinds[data-os="${os}"] [aria-pressed="true"]`);
-    document.getElementById('swapcap').textContent = os === 'apple' ? '.github/workflows/test.yml' : 'pools/runners.env';
+    document.getElementById('swapcap').textContent = ['apple', 'browser'].includes(os) ? '.github/workflows/test.yml' : 'pools/runners.env';
     document.getElementById('swapfile').innerHTML = files[os](kind && kind.dataset.kind);
   };
   all('.tab').forEach(t => t.onclick = () => show(t.dataset.os));
