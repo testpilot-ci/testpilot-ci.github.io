@@ -40,7 +40,8 @@ jobs:
             version=${tag#v}; [ "$tag" = main ] && version=dev
             (cd tool && go build -ldflags "-X main.version=$version" -o "../bins/$tag" .)
           done
-      - run: ./build.sh _site bins
+      - run: git -C tool checkout -q origin/main
+      - run: ./build.sh _site bins tool/brand
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
