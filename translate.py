@@ -5,8 +5,8 @@
 
 Each lang/CODE.po holds the English text of the site, with a translation
 below each piece. It becomes the pages in _site/CODE. Text with no
-translation stays in English. The docs are translated in Testpilot itself. _site/template.pot lists all the text
-there is to translate.
+translation stays in English. The docs are translated in Testpilot itself.
+_site/template.pot lists all the text there is to translate.
 """
 import json
 import re

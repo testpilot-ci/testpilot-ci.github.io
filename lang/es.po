@@ -4,8 +4,8 @@ msgstr "Language: es\nX-Language-Name: Español\nContent-Type: text/plain; chars
 msgid "Testpilot · Self-hosted CI runners on any machine"
 msgstr "Testpilot · Runners de CI propios en cualquier máquina"
 
-msgid "Turn any machine into a CI runner for GitHub Actions, Forgejo or your own git service. Every job starts clean on Linux, Windows or macOS. Free and open source."
-msgstr "Convierte cualquier máquina en un runner de CI para GitHub Actions, Forgejo o tu propio servicio git. Cada tarea empieza limpia en Linux, Windows o macOS. Gratis y de código abierto."
+msgid "Turn any machine into a CI runner for GitHub Actions, GitLab, Forgejo or your own git service. Every job starts clean on Linux, Windows or macOS. Free and open source."
+msgstr "Convierte cualquier máquina en un runner de CI para GitHub Actions, GitLab, Forgejo o tu propio servicio git. Cada tarea empieza limpia en Linux, Windows o macOS. Gratis y de código abierto."
 
 msgid "How it works"
 msgstr "Cómo funciona"
@@ -34,8 +34,8 @@ msgstr "Empezar"
 msgid "Keep your CI. Bring the machines."
 msgstr "Conserva tu CI. Trae las máquinas."
 
-msgid "Testpilot is not another CI. Your workflows, logs and checks stay on GitHub, Forgejo or your own git service."
-msgstr "Testpilot no es otro CI. Tus flujos de trabajo, registros y comprobaciones siguen en GitHub, Forgejo o tu propio servicio git."
+msgid "Testpilot is not another CI. Your workflows, logs and checks stay on GitHub, GitLab, Forgejo or your own git service."
+msgstr "Testpilot no es otro CI. Tus flujos de trabajo, registros y comprobaciones siguen en GitHub, GitLab, Forgejo o tu propio servicio git."
 
 msgid "Copy"
 msgstr "Copiar"
@@ -115,8 +115,8 @@ msgstr "Coche"
 msgid "Device"
 msgstr "Dispositivo"
 
-msgid "Linux containers on a Linux server, ready in seconds."
-msgstr "Contenedores Linux en un servidor Linux, listos en segundos."
+msgid "Linux containers or virtual machines on a Linux server, ready in seconds."
+msgstr "Contenedores o máquinas virtuales Linux en un servidor Linux, listos en segundos."
 
 msgid "Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
 msgstr "Máquinas virtuales Windows con KVM en un servidor Linux, con Hyper-V en un PC con Windows, o Windows para ARM en un Mac."
@@ -145,11 +145,11 @@ msgstr "Sin puertos abiertos"
 msgid "Testpilot only calls out, so it works behind any firewall or home router."
 msgstr "Testpilot solo hace conexiones de salida, así que funciona detrás de cualquier cortafuegos o router doméstico."
 
-msgid "A record of every run"
-msgstr "Un registro de cada ejecución"
+msgid "A black box"
+msgstr "Una caja negra"
 
-msgid "Each run is logged with its machine, image, job and timings."
-msgstr "Cada ejecución queda registrada con su máquina, imagen, tarea y tiempos."
+msgid "Every run is logged, <code>testpilot why</code> shows what went wrong, and the machines of failed jobs can be kept."
+msgstr "Cada ejecución se registra, <code>testpilot why</code> muestra qué salió mal, y se pueden conservar las máquinas de las tareas que fallan."
 
 msgid "Ready for takeoff."
 msgstr "Listo para despegar."
@@ -172,8 +172,8 @@ msgstr "Analítica"
 msgid "Testpilot docs"
 msgstr "Documentación de Testpilot"
 
-msgid "Set up Testpilot on your machines, connect GitHub, Forgejo or your own git service, build images for your jobs, and read the run logs."
-msgstr "Instala Testpilot en tus máquinas, conecta GitHub, Forgejo o tu propio servicio git, crea imágenes para tus tareas y lee los registros."
+msgid "Set up Testpilot on your machines, connect GitHub, GitLab, Forgejo or your own git service, build images for your jobs, and read the run logs."
+msgstr "Instala Testpilot en tus máquinas, conecta GitHub, GitLab, Forgejo o tu propio servicio git, crea imágenes para tus tareas y lee los registros."
 
 msgid "Documentation"
 msgstr "Documentación"
