@@ -28,7 +28,9 @@ nav.top{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.72);backdrop-fil
 nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .brand{display:flex;align-items:center;text-decoration:none;flex:none}
 .brand img{display:block;height:auto}
-.links{display:flex;gap:24px;margin-left:auto;font-size:14px}
+/* The links are a row on a wide screen and a menu on a phone. */
+.links{display:flex;position:static;width:auto;height:auto;gap:24px;margin:0 0 0 auto;padding:0;border:0;background:none;color:inherit;overflow:visible;font-size:14px}
+.burger{display:none;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
 .links a{text-decoration:none;color:var(--mute);white-space:nowrap;padding-block:8px}
 .links a:hover,.links a[aria-current]{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--line2);white-space:nowrap;transition:background .15s,border-color .15s}
@@ -59,4 +61,4 @@ footer .end{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
-@media(max-width:600px){.links a.opt{display:none}nav.top .wrap{gap:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}}
+@media(max-width:600px){.code .cap{gap:10px;padding-left:16px;font-size:11px;overflow-wrap:anywhere}.copy{flex:none}nav.top .wrap{gap:4px}.burger{display:grid}.gh{margin:0 0 0 auto}.links{display:none}.links:popover-open{display:grid;position:fixed;inset:60px 0 auto;width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:#000;border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}}

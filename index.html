@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="assets/testpilot-helmet-bottom-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 body>nav.top{background:rgba(0,0,0,.28);border-color:transparent}
@@ -33,7 +33,10 @@ body>nav.top .links a:hover{color:var(--ink)}
 .hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 13svh);text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
 #sky{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(#0000,#000)}
-.hero .wrap{position:relative;z-index:1}
+.hero{isolation:isolate}
+/* Blended this way, black text on a white button lets the sky through. */
+.hero .wrap{position:relative;z-index:1;mix-blend-mode:screen}
+.hero .btn{height:64px;padding:0 36px;font-size:22px;font-weight:700;letter-spacing:-.01em;background:#fff;border-color:#fff;color:#000}
 .hero h1{margin-inline:auto;font-size:clamp(42px,7.2vw,112px);letter-spacing:-.04em;line-height:1;max-width:12ch}
 .hero .ctas{justify-content:center}
 .hero+.band{border-top:0}
@@ -49,18 +52,20 @@ body>nav.top .links a:hover{color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:44px}
 .f{background:#000;padding:26px}
 .safehead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.chute{width:clamp(110px,14vw,170px);height:auto;flex:none;margin-bottom:-28px;animation:float 6s ease-in-out infinite alternate}
-@keyframes float{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(6px) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){.chute{animation:none}}
+.chute{width:clamp(110px,14vw,170px);height:auto;flex:none;margin-bottom:-28px;transform:rotate(10deg)}
 #cost{text-align:center}
 #cost h2{margin-inline:auto;max-width:none}
 #cost .lead{margin-inline:auto;max-width:30em;text-wrap:balance}
-.art{display:block;width:100%;max-width:980px;height:auto;margin:clamp(48px,6vw,80px) auto 0}
+.art{display:block;width:100%;max-width:400px;height:auto;margin:clamp(48px,6vw,80px) auto 0}
 .swap{margin-top:40px}
 .tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;margin-bottom:16px}
 .tab{height:36px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink);color:#000}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.kinds[hidden]{display:none}
+.kind{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
+.kind:hover,.kind[aria-pressed="true"]{color:var(--ink);border-color:#777}
 .swap pre{padding:18px 22px;color:#6b6b6b}
 .swap pre mark{background:#1d1d1d;color:#fff;border-radius:4px;padding:1px 4px;margin:0 -4px}
 .hint{margin-top:14px;color:var(--mute);font-size:15px;max-width:70ch}
@@ -71,20 +76,22 @@ body>nav.top .links a:hover{color:var(--ink)}
 .f p{margin-top:8px;color:var(--mute);font-size:15px}
 .closing{position:relative;overflow:hidden}
 .closing .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
-@media(max-width:600px){.art{stroke-width:5}.split,.grid3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr);gap:24px}.loop::before{left:15px;right:auto;top:12px;bottom:12px;width:1px;height:auto;background:linear-gradient(180deg,#fff,#222)}.st{padding:0 0 0 52px}.st b{position:absolute;left:0;top:0}.st h3{margin-top:4px}}
+@media(max-width:600px){.hero h1{font-size:clamp(28px,12.5vw,46px)}.hero .btn{height:48px;padding:0 24px;font-size:17px}.swap pre{font-size:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;gap:0}.tab{flex:1 1 auto;height:44px;padding:0 4px;font-size:13.5px}.kinds{gap:6px}.kind{flex:1 1 auto;height:44px;padding:0 10px}.art{max-width:280px}.split,.grid3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr);gap:24px}.loop::before{left:15px;right:auto;top:12px;bottom:12px;width:1px;height:auto;background:linear-gradient(180deg,#fff,#222)}.st{padding:0 0 0 52px}.st b{position:absolute;left:0;top:0}.st h3{margin-top:4px}}
+@media(max-width:360px){.tab{font-size:12px;padding:0 2px}.kinds{gap:5px}.kind{font-size:13px;padding:0 5px}}
 </style>
 </head>
 <body>
 
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Testpilot home"><img src="assets/testpilot-helmet-right-white.svg" alt="Testpilot" width="107" height="40"></a>
-    <div class="links">
-      <a class="opt" href="#how">How it works</a>
-      <a class="opt" href="#platforms">Platforms</a>
+    <a class="brand" href="index.html" aria-label="Testpilot home"><img src="assets/testpilot-helmet-right-white.svg" alt="Testpilot" width="115" height="40"></a>
+    <div class="links" id="menu" popover>
+      <a href="#how">How it works</a>
+      <a href="#platforms">Platforms</a>
       <a href="docs.html">Docs</a>
     </div>
     <a class="gh" href="https://github.com/testpilot-ci/testpilot" aria-label="Testpilot on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+    <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
 
@@ -146,27 +153,23 @@ body>nav.top .links a:hover{color:var(--ink)}
   <div class="wrap">
     <h2>Your machine. Unlimited minutes.</h2>
     <p class="lead">Testpilot is free. Buy or rent a machine, and run as much as it can handle for as long as you have it.</p>
-    <svg class="art" viewBox="0 0 1000 410" fill="#000" stroke="#f2f2f2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-     <path d="M4 402H996"/>
-     <rect x="22" y="102" width="150" height="300" rx="14"/><path d="M22 162H172M22 222H172M22 282H172M46 132H96M46 192H96M46 252H96M72 366H122M72 346H122M72 326H122"/><path d="M146 132h.01M146 192h.01M146 252h.01" stroke-width="10"/>
-     <rect x="246" y="28" width="394" height="286" rx="18"/><path d="M246 278H640M418 314L410 402M468 314L476 402M366 402H520"/>
-     <rect x="186" y="222" width="132" height="180" rx="16"/><path d="M242 386H262"/>
-     <path d="M600 384V234a16 16 0 0 1 16 -16H846a16 16 0 0 1 16 16V384Z"/><path d="M572 384H890l-6 12a12 12 0 0 1 -10 6H588a12 12 0 0 1 -10 -6Z"/>
-     <rect x="902" y="246" width="80" height="156" rx="16"/><path d="M934 388H950"/>
-    </svg>
+    <svg class="art" viewBox="0 -26 480 284" aria-hidden="true"><g transform="rotate(-14 240 118)" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"><path d="M233 60L236 12Q240 4 244 12L247 60Z" stroke="none"/><path d="M160 60Q152 50 164 50L240 56L316 50Q328 50 320 60L240 76Z" stroke="none"/><path d="M240 112L26 58C6 54 2 74 20 80L240 170L460 80C478 74 474 54 454 58Z" stroke="none"/><path d="M212 150L194 186M268 150L286 186" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/><g stroke="none"><rect x="183" y="170" width="20" height="42" rx="10"/><rect x="277" y="170" width="20" height="42" rx="10"/></g><path d="M216 84C216 48 264 48 264 84Z"/><path d="M240 58V84M222 70H258" fill="none" stroke-width="4"/><circle cx="240" cy="118" r="50" stroke-width="7"/><circle cx="240" cy="118" r="36" fill="#000" stroke="none"/><g transform="translate(240 118) rotate(-28)"><path d="M0 -9C-40 -17 -82 -14 -96 0C-82 14 -40 17 0 9C40 17 82 14 96 0C82 -14 40 -17 0 -9Z"/></g><circle cx="240" cy="118" r="13" stroke-width="5"/></g></svg>
   </div>
 </section>
 
 <section class="band" id="platforms">
   <div class="wrap">
-    <h2>Linux, Windows and macOS.</h2>
+    <h2>Pick your platform.</h2>
     <div class="swap">
-      <div class="tabs" role="tablist" aria-label="Operating system">
+      <div class="tabs" role="tablist" aria-label="Platform">
         <button type="button" class="tab" role="tab" aria-selected="true" data-os="linux">Linux</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-os="windows">Windows</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-os="macos">macOS</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-os="apple">Apple</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-os="android">Android</button>
       </div>
-      <div class="card code"><div class="cap">pools/runners.env<button class="copy" type="button">Copy</button></div><pre id="swapfile"></pre></div>
+      <div class="kinds" id="kinds" role="group" aria-label="Device"></div>
+      <div class="card code"><div class="cap"><span id="swapcap"></span><button class="copy" type="button">Copy</button></div><pre id="swapfile"></pre></div>
       <p class="hint" id="swaphint"></p>
     </div>
   </div>
@@ -174,7 +177,7 @@ body>nav.top .links a:hover{color:var(--ink)}
 
 <section class="band">
   <div class="wrap">
-    <div class="safehead"><h2>Safe by default.</h2><svg class="chute" viewBox="0 0 240 260" aria-hidden="true"><path d="M20 100 C20 40, 70 10, 120 10 C170 10, 220 40, 220 100 C204 90, 188 90, 172 100 C156 90, 136 90, 120 100 C104 90, 84 90, 68 100 C52 90, 36 90, 20 100 Z" fill="#fff"/><path d="M68 100 C66 60, 88 22, 120 10 M172 100 C174 60, 152 22, 120 10 M120 100 V10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M22 100 L104 196 M68 100 L110 194 M172 100 L130 194 M218 100 L136 196" fill="none" stroke="#5a5a5a" stroke-width="3" stroke-linecap="round"/><g class="sway"><g transform="translate(85,180) scale(0.0713) translate(-112,-107)"><path fill="#fff" d="M603.00 150.00C570.24 150.00 540.52 154.11 508.63 161.29C487.82 219.41 480.67 287.67 480.67 349.26C480.67 376.41 481.84 403.43 483.63 430.51C523.36 427.64 563.15 425.68 603.00 425.68C642.85 425.68 682.64 427.64 722.37 430.51C724.16 403.43 725.33 376.41 725.33 349.26C725.33 287.67 718.18 219.41 697.37 161.29C665.48 154.11 635.76 150.00 603.00 150.00ZM603.00 474.00C543.67 474.00 482.76 476.06 423.29 482.02C391.30 485.23 357.01 488.69 326.71 499.79C291.54 512.67 271.51 529.57 246.09 556.19C252.98 533.03 258.59 516.56 274.58 497.73C312.88 452.63 384.52 441.71 440.19 434.69C438.20 405.13 436.83 376.05 436.83 346.40C436.83 286.33 445.14 233.32 461.09 175.56C420.13 192.37 384.44 210.76 349.78 238.75C244.78 323.58 208.43 439.56 197.53 569.43C188.30 574.25 175.95 579.81 168.15 586.56C162.01 591.88 157.98 596.78 154.82 604.33C148.57 619.26 150.00 654.15 150.00 671.29C150.00 692.12 148.69 744.91 155.64 762.27C160.02 773.22 165.43 778.49 175.11 784.88C183.64 790.51 194.78 793.29 202.44 798.29C206.84 801.16 206.29 801.13 208.76 805.42C210.56 808.53 220.84 865.34 222.85 874.42C233.39 922.06 258.89 1045.93 322.63 1045.93C343.43 1045.93 354.27 1031.59 354.27 1011.70C354.27 995.69 345.82 979.89 340.32 965.09C336.20 954.01 332.63 942.69 329.49 931.30C320.82 899.85 316.13 868.72 312.30 836.42C337.91 846.00 358.06 851.63 385.74 851.63C452.18 851.63 510.03 817.83 553.07 769.03C566.36 753.96 580.30 732.49 603.00 732.49C625.70 732.49 639.64 753.96 652.93 769.03C695.97 817.83 753.82 851.63 820.26 851.63C847.94 851.63 868.09 846.00 893.70 836.42C889.87 868.72 885.18 899.85 876.51 931.30C873.37 942.69 869.80 954.01 865.68 965.09C860.18 979.89 851.73 995.69 851.73 1011.70C851.73 1031.59 862.57 1045.93 883.37 1045.93C947.11 1045.93 972.61 922.06 983.15 874.42C985.16 865.34 995.44 808.53 997.24 805.42C999.71 801.13 999.16 801.16 1003.56 798.29C1011.22 793.29 1022.36 790.51 1030.89 784.88C1040.57 778.49 1045.98 773.22 1050.36 762.27C1057.31 744.91 1056.00 692.12 1056.00 671.29C1056.00 654.15 1057.43 619.26 1051.18 604.33C1048.02 596.78 1043.99 591.88 1037.85 586.56C1030.05 579.81 1017.70 574.25 1008.47 569.43C997.57 439.56 961.22 323.58 856.22 238.75C821.56 210.76 785.87 192.37 744.91 175.56C760.86 233.32 769.17 286.33 769.17 346.40C769.17 376.05 767.80 405.13 765.81 434.69C821.48 441.71 893.12 452.63 931.42 497.73C947.41 516.56 953.02 533.03 959.91 556.19C934.49 529.57 914.46 512.67 879.29 499.79C848.99 488.69 814.70 485.23 782.71 482.02C723.24 476.06 662.33 474.00 603.00 474.00ZM440.17 554.51C446.10 554.51 452.02 554.50 457.95 554.50C505.23 554.50 555.24 552.95 555.24 615.77C555.24 674.19 503.58 737.27 454.14 764.11C432.18 776.03 407.39 782.99 382.34 782.99C364.94 782.99 347.12 779.74 331.55 771.75C291.84 751.37 284.81 713.35 284.81 672.41C284.81 619.73 302.04 574.29 357.81 560.37C380.47 554.71 416.32 554.51 440.17 554.51ZM765.83 554.51C789.68 554.51 825.53 554.71 848.19 560.37C903.96 574.29 921.19 619.73 921.19 672.41C921.19 713.35 914.16 751.37 874.45 771.75C858.88 779.74 841.06 782.99 823.66 782.99C798.61 782.99 773.82 776.03 751.86 764.11C702.42 737.27 650.76 674.19 650.76 615.77C650.76 552.95 700.77 554.50 748.05 554.50C753.98 554.50 759.90 554.51 765.83 554.51Z"/></g></g></svg></div>
+    <div class="safehead"><h2>Safe by default.</h2><svg class="chute" viewBox="0 0 240 260" aria-hidden="true"><path d="M20 100 C20 40, 70 10, 120 10 C170 10, 220 40, 220 100 C204 90, 188 90, 172 100 C156 90, 136 90, 120 100 C104 90, 84 90, 68 100 C52 90, 36 90, 20 100 Z" fill="#fff"/><path d="M68 100 C66 60, 88 22, 120 10 M172 100 C174 60, 152 22, 120 10 M120 100 V10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M22 100 L104 196 M68 100 L110 194 M172 100 L130 194 M218 100 L136 196" fill="none" stroke="#5a5a5a" stroke-width="3" stroke-linecap="round"/><g><g transform="translate(85,180) scale(0.0713) translate(-112,-107)"><path fill="#fff" d="M603.00 150.00C570.24 150.00 540.52 154.11 508.63 161.29C487.82 219.41 480.67 287.67 480.67 349.26C480.67 376.41 481.84 403.43 483.63 430.51C523.36 427.64 563.15 425.68 603.00 425.68C642.85 425.68 682.64 427.64 722.37 430.51C724.16 403.43 725.33 376.41 725.33 349.26C725.33 287.67 718.18 219.41 697.37 161.29C665.48 154.11 635.76 150.00 603.00 150.00ZM603.00 474.00C543.67 474.00 482.76 476.06 423.29 482.02C391.30 485.23 357.01 488.69 326.71 499.79C291.54 512.67 271.51 529.57 246.09 556.19C252.98 533.03 258.59 516.56 274.58 497.73C312.88 452.63 384.52 441.71 440.19 434.69C438.20 405.13 436.83 376.05 436.83 346.40C436.83 286.33 445.14 233.32 461.09 175.56C420.13 192.37 384.44 210.76 349.78 238.75C244.78 323.58 208.43 439.56 197.53 569.43C188.30 574.25 175.95 579.81 168.15 586.56C162.01 591.88 157.98 596.78 154.82 604.33C148.57 619.26 150.00 654.15 150.00 671.29C150.00 692.12 148.69 744.91 155.64 762.27C160.02 773.22 165.43 778.49 175.11 784.88C183.64 790.51 194.78 793.29 202.44 798.29C206.84 801.16 206.29 801.13 208.76 805.42C210.56 808.53 220.84 865.34 222.85 874.42C233.39 922.06 258.89 1045.93 322.63 1045.93C343.43 1045.93 354.27 1031.59 354.27 1011.70C354.27 995.69 345.82 979.89 340.32 965.09C336.20 954.01 332.63 942.69 329.49 931.30C320.82 899.85 316.13 868.72 312.30 836.42C337.91 846.00 358.06 851.63 385.74 851.63C452.18 851.63 510.03 817.83 553.07 769.03C566.36 753.96 580.30 732.49 603.00 732.49C625.70 732.49 639.64 753.96 652.93 769.03C695.97 817.83 753.82 851.63 820.26 851.63C847.94 851.63 868.09 846.00 893.70 836.42C889.87 868.72 885.18 899.85 876.51 931.30C873.37 942.69 869.80 954.01 865.68 965.09C860.18 979.89 851.73 995.69 851.73 1011.70C851.73 1031.59 862.57 1045.93 883.37 1045.93C947.11 1045.93 972.61 922.06 983.15 874.42C985.16 865.34 995.44 808.53 997.24 805.42C999.71 801.13 999.16 801.16 1003.56 798.29C1011.22 793.29 1022.36 790.51 1030.89 784.88C1040.57 778.49 1045.98 773.22 1050.36 762.27C1057.31 744.91 1056.00 692.12 1056.00 671.29C1056.00 654.15 1057.43 619.26 1051.18 604.33C1048.02 596.78 1043.99 591.88 1037.85 586.56C1030.05 579.81 1017.70 574.25 1008.47 569.43C997.57 439.56 961.22 323.58 856.22 238.75C821.56 210.76 785.87 192.37 744.91 175.56C760.86 233.32 769.17 286.33 769.17 346.40C769.17 376.05 767.80 405.13 765.81 434.69C821.48 441.71 893.12 452.63 931.42 497.73C947.41 516.56 953.02 533.03 959.91 556.19C934.49 529.57 914.46 512.67 879.29 499.79C848.99 488.69 814.70 485.23 782.71 482.02C723.24 476.06 662.33 474.00 603.00 474.00ZM440.17 554.51C446.10 554.51 452.02 554.50 457.95 554.50C505.23 554.50 555.24 552.95 555.24 615.77C555.24 674.19 503.58 737.27 454.14 764.11C432.18 776.03 407.39 782.99 382.34 782.99C364.94 782.99 347.12 779.74 331.55 771.75C291.84 751.37 284.81 713.35 284.81 672.41C284.81 619.73 302.04 574.29 357.81 560.37C380.47 554.71 416.32 554.51 440.17 554.51ZM765.83 554.51C789.68 554.51 825.53 554.71 848.19 560.37C903.96 574.29 921.19 619.73 921.19 672.41C921.19 713.35 914.16 751.37 874.45 771.75C858.88 779.74 841.06 782.99 823.66 782.99C798.61 782.99 773.82 776.03 751.86 764.11C702.42 737.27 650.76 674.19 650.76 615.77C650.76 552.95 700.77 554.50 748.05 554.50C753.98 554.50 759.90 554.51 765.83 554.51Z"/></g></g></svg></div>
     <div class="grid3">
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M60 6 L4 26 L20 36 Z" fill="#fff"/><path d="M60 6 L20 36 L24 58 L34 42 Z" fill="#fff"/><path d="M60 6 L20 36 L24 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg><h3>A clean machine for every job</h3><p>Each job runs on a new container or virtual machine, which is deleted when the job ends.</p></div>
       <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28 V20 a12 12 0 0 1 24 0 V28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="10" y="26" width="44" height="32" rx="8" fill="#fff"/><path d="M10 36 H54" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="32" cy="44" r="4.5" fill="#000"/><path d="M32 46 V51" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg><h3>No open ports</h3><p>Testpilot only calls out to GitHub, so it works behind any firewall or home router.</p></div>
@@ -206,17 +209,40 @@ body>nav.top .links a:hover{color:var(--ink)}
 <script src="sky.js"></script>
 <script>
 {
-  // One pool file, three systems. Only the marked lines change.
-  const pools = {
-    linux: ['linux,x64', '/opt/testpilot/backends/docker.sh', 'IMAGE=testpilot/runner-linux', 'Linux containers on a Linux server, ready in seconds.'],
-    windows: ['windows,x64', '/opt/testpilot/backends/qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"', 'Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac.'],
-    macos: ['macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin', 'macOS virtual machines on a Mac with Apple silicon, two at a time.'],
+  // One pool file for every system. Only the marked lines change. Apple
+  // devices run inside the macOS machines, so they show a workflow instead.
+  const pool = (size, labels, run, image) =>
+    `POOL=runners\nSIZE=<mark>${size}</mark>\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>\nRUNNER_TTL=30m`;
+  const restart = ' Change the marked lines and restart the pool.';
+  const linux = '/opt/testpilot/backends/';
+  const platforms = {
+    linux: { file: () => pool(4, 'linux,x64', linux + 'docker.sh', 'IMAGE=testpilot/runner-linux'),
+      hint: 'Linux containers on a Linux server, ready in seconds.' + restart },
+    windows: { file: () => pool(4, 'windows,x64', linux + 'qemu.sh', 'DISK=/var/lib/testpilot/images/windows.qcow2\nSSH_KEY=/etc/testpilot/vm_key\nGUEST_USER=Administrator\nGUEST_CMD="powershell -NoProfile -ExecutionPolicy Bypass -File C:/testpilot/start-runner.ps1"'),
+      hint: 'Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac.' + restart },
+    macos: { file: () => pool(2, 'macos,arm64', '/usr/local/opt/testpilot/backends/tart.sh', 'IMAGE=testpilot-macos\nSSH_KEY=/usr/local/etc/testpilot/vm_key\nGUEST_USER=admin'),
+      hint: 'macOS virtual machines on a Mac with Apple silicon, two at a time.' + restart },
+    apple: { cap: '.github/workflows/test.yml',
+      kinds: { iPhone: 'iOS Simulator,name=iPhone 17', iPad: 'iOS Simulator,name=iPad Pro 13-inch (M5)', Watch: 'watchOS Simulator,name=Apple Watch Series 12 (46mm)', TV: 'tvOS Simulator,name=Apple TV 4K (4th generation)', Vision: 'visionOS Simulator,name=Apple Vision Pro' },
+      file: to => `runs-on: [self-hosted, macos]\nsteps:\n  - uses: actions/checkout@v5\n  - run: xcodebuild test -scheme App -destination "$DEVICE"\n    env:\n      DEVICE: <mark>platform=${to}</mark>`,
+      hint: 'Simulators inside your macOS machines, with no extra pool. Change the marked line to pick the device.' },
+    android: { kinds: { Phone: 'phone', Tablet: 'tablet', Watch: 'watch', TV: 'tv', Car: 'car' },
+      file: to => pool(2, `android,${to}`, linux + 'qemu.sh', `DISK=/var/lib/testpilot/images/${to}.qcow2\nSSH_KEY=/etc/testpilot/vm_key`),
+      hint: 'Android emulators inside virtual machines on a Linux server.' + restart },
   };
-  const file = document.getElementById('swapfile'), hint = document.getElementById('swaphint');
-  const show = os => {
-    const [labels, run, image, about] = pools[os];
-    file.innerHTML = `POOL=runners\nSIZE=<mark>${os === 'macos' ? 2 : 4}</mark>\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>\nRUNNER_TTL=30m`;
-    hint.textContent = about + ' Change the marked lines and restart the pool.';
+  const $ = id => document.getElementById(id);
+  const show = (os, kind) => {
+    const p = platforms[os], names = Object.keys(p.kinds || {});
+    kind = kind || names[0];
+    $('kinds').hidden = !names.length;
+    $('kinds').innerHTML = names.map(n => `<button type="button" class="kind" aria-pressed="${n === kind}">${n}</button>`).join('');
+    document.querySelectorAll('.kind').forEach(b => b.onclick = () => {
+      show(os, b.textContent);
+      document.querySelector('.kind[aria-pressed="true"]').focus();
+    });
+    $('swapcap').textContent = p.cap || 'pools/runners.env';
+    $('swapfile').innerHTML = p.file(p.kinds && p.kinds[kind]);
+    $('swaphint').textContent = p.hint;
   };
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
