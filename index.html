@@ -29,8 +29,8 @@
 <link rel="stylesheet" href="style.css">
 <style>
 body>nav.top{background:rgba(0,0,0,.28);border-color:transparent}
-body>nav.top .links :is(a,.lang){color:var(--soft)}
-body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
+body>nav.top .links a{color:var(--soft)}
+body>nav.top .links a:hover{color:var(--ink)}
 .hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 13svh);text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
 .sky{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(#0000,#000)}
@@ -38,6 +38,10 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 /* Blended this way, black text on a white button lets the sky through. */
 .hero .wrap{position:relative;z-index:1;mix-blend-mode:screen}
 .hero .btn{height:64px;padding:0 36px;font-size:22px;font-weight:700;letter-spacing:-.01em;background:#fff;border-color:#fff;color:#000}
+.btn{gap:.5em}
+.btn svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.btn:hover svg{transform:translate(.15em,-.15em)}
+@media(prefers-reduced-motion:reduce){.btn svg{transition:none}}
 .hero h1{margin-inline:auto;font-size:clamp(42px,7.2vw,112px);letter-spacing:-.04em;line-height:1;max-width:12ch}
 .hero .ctas{justify-content:center}
 .hero+.band{border-top:0}
@@ -64,11 +68,27 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink);color:#000}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.mine{display:block;width:auto;height:40px;margin-bottom:24px;border:1px solid var(--line2);border-radius:7px}
-.repo{flex:1;height:44px;padding:0;border:0;background:none;color:var(--ink);font:14px var(--mono);outline:0}
-.repo::placeholder{color:var(--mute)}
-#badge .cap:focus-within{border-color:#777}
-#badge pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
+.maker{max-width:520px;margin-top:36px}
+.maker div{display:flex;gap:8px;margin-top:10px;padding:5px;border:1px solid var(--line2);border-radius:999px}
+.maker div:focus-within{border-color:#777}
+.maker input{flex:1;padding:0 0 0 20px;border:0;background:none;color:var(--ink);font:16px var(--sans);outline:0}
+.maker input::placeholder{color:var(--mute)}
+.maker .btn{cursor:pointer;font-family:inherit}
+.maker p:not(.label){display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--soft);font-size:15px}
+.maker p[hidden]{display:none!important}
+.maker img{border:1px solid var(--line2);border-radius:5px}
+.label{color:var(--mute);font-size:15px}
+/* The badges are a hand of cards, which opens as it comes into view. */
+.fan{position:relative;height:clamp(180px,17vw,210px);margin:8px 0 36px 32px}
+.fan img{position:absolute;left:0;bottom:0;width:auto;height:clamp(44px,4.4vw,52px);border:1px solid #444;border-radius:9px;transform-origin:0 100%;transition:transform .9s cubic-bezier(.2,.9,.25,1.1)}
+.fan.open img:nth-child(1){transform:rotate(-42deg)}
+.fan.open img:nth-child(2){transform:rotate(-28deg)}
+.fan.open img:nth-child(3){transform:rotate(-14deg)}
+.row{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 20px}
+.row svg{flex:none;fill:none;stroke:#3fb950;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row img{flex:none;padding:3px;background:#000;border:1px solid var(--line2);border-radius:6px}
+.row span{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.fan img{transition:none}}
 .kinds[hidden]{display:none}
 .kind{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
 .kind:hover,.kind[aria-pressed="true"]{color:var(--ink);border-color:#777}
@@ -84,7 +104,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .closing::after{content:"";position:absolute;inset:0;background:linear-gradient(#000,#0000 24%,#0000 90%,#000)}
 .closing .wrap{position:relative;z-index:1;display:grid;justify-items:center;gap:32px}
 .closing h2{font-size:clamp(36px,6vw,88px);letter-spacing:-.04em;line-height:1}
-@media(max-width:600px){.repo{font-size:16px}.hero h1{font-size:clamp(28px,12.5vw,46px)}.hero .btn{height:48px;padding:0 24px;font-size:17px}.swap pre{font-size:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}.tab{flex:1 1 auto;height:44px;padding:0 4px;font-size:13.5px}.kinds{gap:6px}.kind{flex:1 1 auto;height:44px;padding:0 10px}.art{max-width:280px}.split,.grid3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr);gap:24px}.loop::before{left:15px;right:auto;top:12px;bottom:12px;width:1px;height:auto;background:linear-gradient(180deg,#fff,#222)}.st{padding:0 0 0 52px}.st b{position:absolute;left:0;top:0}.st h3{margin-top:4px}}
+@media(max-width:600px){.hero h1{font-size:clamp(28px,12.5vw,46px)}.hero .btn{height:48px;padding:0 24px;font-size:17px}.swap pre{font-size:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}.tab{flex:1 1 auto;height:44px;padding:0 4px;font-size:13.5px}.kinds{gap:6px}.kind{flex:1 1 auto;height:44px;padding:0 10px}.art{max-width:280px}.split,.grid3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr);gap:24px}.loop::before{left:15px;right:auto;top:12px;bottom:12px;width:1px;height:auto;background:linear-gradient(180deg,#fff,#222)}.st{padding:0 0 0 52px}.st b{position:absolute;left:0;top:0}.st h3{margin-top:4px}}
 @media(max-width:360px){.tab{font-size:12px;padding:0 2px}.kinds{gap:5px}.kind{font-size:13px;padding:0 5px}}
 </style>
 </head>
@@ -97,8 +117,8 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
       <a href="#how">How it works</a>
       <a href="#platforms">Platforms</a>
       <a href="docs.html">Docs</a>
-      {{LANGUAGES}}
     </div>
+    {{LANGUAGES}}
     <a class="gh" href="https://github.com/testpilot-ci/testpilot" aria-label="Testpilot on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
@@ -109,7 +129,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
   <div class="wrap">
     <h1>Any machine, as a CI runner.</h1>
     <div class="ctas">
-      <a class="btn solid" href="docs.html#setup">Get started</a>
+      <a class="btn solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
     </div>
   </div>
 </header>
@@ -243,13 +263,20 @@ jobs:
     <div>
       <h2>Earn your wings.</h2>
       <p class="lead">Your badge follows your tests, and only counts jobs that ran on Testpilot.</p>
+      <form class="maker">
+        <p class="label">Paste a link to your GitHub project</p>
+        <div><input aria-label="Paste a link to your GitHub project" placeholder="https://github.com/you/your-app" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn solid">Copy badge</button></div>
+        <p class="found" hidden><img alt="" height="26"><span>Now paste it into your README.</span></p>
+        <p class="lost" hidden>GitHub has no public project with a workflow there.</p>
+      </form>
     </div>
-    <div class="swap">
-      <img class="mine" src="assets/badge-green.svg" alt="" width="87" height="20">
-      <div class="card code">
-        <div class="cap"><input class="repo" aria-label="Repository and workflow" placeholder="owner/repo/test.yml" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="copy" type="button">Copy</button></div>
-<pre>[![Testpilot](https://badge.testpilot.ci/owner/repo/test.yml)]({{SITE}})</pre>
+    <div>
+      <p class="label">In your README</p>
+      <div class="fan" aria-hidden="true">
+        <img src="assets/badge-gray.svg" alt="" width="87" height="20"><img src="assets/badge-red.svg" alt="" width="87" height="20"><img src="assets/badge-yellow.svg" alt="" width="87" height="20"><img src="assets/badge-green.svg" alt="" width="87" height="20">
       </div>
+      <p class="label">On every pull request</p>
+      <div class="card row"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 4.75 6 11.75 2.75 8.5"/></svg><img src="assets/testpilot-helmet-mark.svg" alt="" width="28" height="28"><div><b translate="no">testpilot / test</b> <span>Passed 4 jobs on Testpilot</span></div></div>
     </div>
   </div>
 </section>
@@ -258,7 +285,7 @@ jobs:
   <canvas class="sky" id="day" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2>Ready for takeoff.</h2>
-    <a class="btn solid" href="docs.html#setup">Get started</a>
+    <a class="btn solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
   </div>
 </section>
 
@@ -273,7 +300,6 @@ jobs:
       <a href="docs.html">Docs</a>
       <a href="privacy.html">Privacy</a>
       <a href="https://github.com/testpilot-ci/testpilot">GitHub</a>
-      {{LANGUAGES}}
     </div>
   </div>
 </footer>
@@ -312,13 +338,53 @@ jobs:
   });
   show('linux');
 
-  // The badge's code names the workflow that is typed, or pasted as a link.
-  const repo = document.querySelector('.repo'), code = document.querySelector('#badge pre');
-  const parts = ['owner', 'repo', 'test.yml'], line = code.textContent;
-  repo.oninput = () => {
-    const typed = repo.value.replace(/[?#].*$|^.*github\.com\/|actions\/workflows\/|[^\w.\/-]/g, '').split('/');
-    code.textContent = line.replace(parts.join('/'), parts.map((x, i) => typed[i] || x).join('/'));
+  // The badge's code is made from the project's link. A link to a workflow says
+  // which one to follow, and otherwise GitHub is asked which there are.
+  const maker = document.querySelector('.maker'), input = maker.querySelector('input'), copy = maker.querySelector('button');
+  const link = /^(?:https?:\/\/)?(?:www\.)?(?:github\.com\/)?([\w-]+)\/([\w.-]+?)(?:\.git)?(?:\/(?:actions\/workflows|blob\/[^/]+\/\.github\/workflows)\/([\w.-]+\.ya?ml))?(?:[/?#].*)?$/;
+  let badge;
+  input.oninput = async () => {
+    const typed = input.value, [, owner, repo, named] = typed.trim().match(link) ?? [];
+    const say = (found, lost) => {
+      maker.querySelector('.found').hidden = !found;
+      maker.querySelector('.lost').hidden = !lost;
+    };
+    badge = undefined;
+    say();
+    if (!owner) return;
+    await new Promise(done => setTimeout(done, 400));
+    if (typed !== input.value) return;
+    let file = named ?? 'test.yml';
+    if (!named) try {
+      const answer = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/workflows?per_page=100`);
+      if (answer.ok || answer.status === 404) {
+        const { workflows = [] } = await answer.json();
+        const files = workflows.filter(w => w.path.startsWith('.github/')).map(w => w.path.split('/').pop());
+        file = files.find(f => /^tests?\./.test(f)) ?? files.find(f => /test|ci\b/i.test(f)) ?? files[0];
+      }
+    } catch {}
+    if (typed !== input.value) return;
+    if (!file) return say(false, true);
+    badge = `https://badge.testpilot.ci/${owner}/${repo}/${file}`;
+    maker.querySelector('img').src = badge;
+    say(true);
   };
+  maker.onsubmit = async e => {
+    e.preventDefault();
+    if (!badge) return input.focus();
+    const label = copy.textContent;
+    try {
+      await navigator.clipboard.writeText(`[![Testpilot](${badge})]({{SITE}})`);
+      copy.textContent = '✓';
+    } catch {
+      copy.textContent = '✕';
+    }
+    copy.disabled = true;
+    setTimeout(() => { copy.textContent = label; copy.disabled = false; }, 1600);
+  };
+
+  const fan = document.querySelector('.fan');
+  new IntersectionObserver(([e]) => fan.classList.toggle('open', e.isIntersecting), { threshold: .6 }).observe(fan);
 
   const git = document.querySelectorAll('#workflow .tab');
   git.forEach(t => t.onclick = () => {

@@ -181,8 +181,8 @@ msgstr "Documentación"
 msgid "Run <code>testpilot help</code> to read these in your terminal."
 msgstr "Ejecuta <code>testpilot help</code> para leerla en tu terminal."
 
-msgid "Version"
-msgstr "Versión"
+msgid "Latest"
+msgstr "Última"
 
 msgid "Overview"
 msgstr "Resumen"
@@ -271,14 +271,35 @@ msgstr "Gánate las alas."
 msgid "Your badge follows your tests, and only counts jobs that ran on Testpilot."
 msgstr "Tu insignia sigue tus pruebas y solo cuenta las tareas que se ejecutaron en Testpilot."
 
-msgid "Repository and workflow"
-msgstr "Repositorio y flujo de trabajo"
+msgid "Paste a link to your GitHub project"
+msgstr "Pega un enlace a tu proyecto de GitHub"
+
+msgid "Copy badge"
+msgstr "Copiar insignia"
+
+msgid "<img alt=\"\" height=\"26\"><span>Now paste it into your README.</span>"
+msgstr "<img alt=\"\" height=\"26\"><span>Ahora pégala en tu README.</span>"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "GitHub has no public project with a workflow there."
+msgstr "GitHub no tiene ahí un proyecto público con un flujo de trabajo."
+
+msgid "In your README"
+msgstr "En tu README"
+
+msgid "On every pull request"
+msgstr "En cada pull request"
+
+msgid "Passed 4 jobs on Testpilot"
+msgstr "4 tareas pasaron en Testpilot"
 
 msgid "The badge and the app"
 msgstr "La insignia y la app"
 
-msgid "A README badge tells Google Cloud, which hosts it, which repository it is for. GitHub usually fetches it for your readers, so we see GitHub and not them."
-msgstr "La insignia de un README indica a Google Cloud, donde se aloja, de qué repositorio es. Normalmente GitHub la pide por tus lectores, así que vemos a GitHub y no a ellos."
+msgid "A README badge tells Google Cloud, which hosts it, which repository it is for. GitHub usually fetches it for your readers, so we see GitHub and not them. To make one, your browser asks GitHub about the project you paste."
+msgstr "La insignia de un README indica a Google Cloud, donde se aloja, de qué repositorio es. Normalmente GitHub la pide por tus lectores, así que vemos a GitHub y no a ellos. Para crear una, tu navegador pregunta a GitHub por el proyecto que pegas."
 
 msgid "If you install the Testpilot app, GitHub tells us about your jobs, such as their names and whether they passed, so that we can show the result. We cannot see your code."
 msgstr "Si instalas la app de Testpilot, GitHub nos informa de tus tareas, como sus nombres y si pasaron, para que podamos mostrar el resultado. No podemos ver tu código."
