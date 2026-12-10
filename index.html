@@ -63,6 +63,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink);color:#000}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#badge pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
 .kinds[hidden]{display:none}
 .kind{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
 .kind:hover,.kind[aria-pressed="true"]{color:var(--ink);border-color:#777}
@@ -230,6 +231,26 @@ jobs:
   </div>
 </section>
 
+<section class="band" id="badge">
+  <div class="wrap split">
+    <div>
+      <h2>Earn your wings.</h2>
+      <p class="lead">Put the badge on anything you test with Testpilot.</p>
+    </div>
+    <div class="swap">
+      <div class="kinds" role="group" aria-label="Color">
+        <button type="button" class="kind" aria-pressed="true" data-color="green">Green</button>
+        <button type="button" class="kind" aria-pressed="false" data-color="yellow">Yellow</button>
+        <button type="button" class="kind" aria-pressed="false" data-color="red">Red</button>
+      </div>
+      <div class="card code">
+        <div class="cap"><img src="assets/badge-green.svg" alt="Tested with Testpilot" height="28"><button class="copy" type="button">Copy</button></div>
+<pre>[![Tested with Testpilot]({{SITE}}/assets/badge-green.svg)]({{SITE}})</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band closing">
   <div class="wrap">
     <h2>Ready for takeoff.</h2>
@@ -285,6 +306,16 @@ jobs:
     show(k.parentElement.dataset.os);
   });
   show('linux');
+
+  // The badge's picture and its code both name a color.
+  const colors = document.querySelectorAll('#badge .kind');
+  const img = document.querySelector('#badge img'), code = document.querySelector('#badge pre');
+  colors.forEach(k => k.onclick = () => {
+    colors.forEach(x => x.setAttribute('aria-pressed', x === k));
+    const pick = s => s.replace(/badge-\w+/, 'badge-' + k.dataset.color);
+    img.src = pick(img.src);
+    code.textContent = pick(code.textContent);
+  });
 
   const git = document.querySelectorAll('#workflow .tab');
   git.forEach(t => t.onclick = () => {
