@@ -74,3 +74,5 @@ footer a:hover{color:var(--ink)}
 .consent a{color:var(--mute);text-underline-offset:3px}
 .consent div{display:flex;gap:10px;margin-top:16px}
 .consent .btn{flex:1;justify-content:center;background:none;color:var(--ink);font-family:inherit;cursor:pointer}
+#workflow .tabs{margin-bottom:14px}
+#workflow .card[hidden]{display:none}
