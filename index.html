@@ -81,7 +81,7 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .fan.open img:nth-child(2){transform:rotate(-28deg)}
 .fan.open img:nth-child(3){transform:rotate(-14deg)}
 .row{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 20px}
-.row i{color:#3fb950;font-style:normal;font-weight:700}
+.row svg{flex:none;fill:none;stroke:#3fb950;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .row img{flex:none;padding:3px;background:#000;border:1px solid var(--line2);border-radius:6px}
 .row span{color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.fan img{transition:none}}
@@ -272,7 +272,7 @@ jobs:
         <img src="assets/badge-gray.svg" alt="" width="87" height="20"><img src="assets/badge-red.svg" alt="" width="87" height="20"><img src="assets/badge-yellow.svg" alt="" width="87" height="20"><img src="assets/badge-green.svg" alt="" width="87" height="20">
       </div>
       <p class="label">On every pull request</p>
-      <div class="card row"><i>✓</i><img src="assets/testpilot-helmet-mark.svg" alt="" width="28" height="28"><div><b translate="no">testpilot / test</b> <span>Passed 4 jobs on Testpilot</span></div></div>
+      <div class="card row"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 4.75 6 11.75 2.75 8.5"/></svg><img src="assets/testpilot-helmet-mark.svg" alt="" width="28" height="28"><div><b translate="no">testpilot / test</b> <span>Passed 4 jobs on Testpilot</span></div></div>
     </div>
   </div>
 </section>
