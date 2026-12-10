@@ -64,6 +64,15 @@ body>nav.top .links :is(a,.lang):hover{color:var(--ink)}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink);color:#000}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.maker{max-width:520px;margin-top:36px}
+.maker div{display:flex;gap:8px;margin-top:10px;padding:5px;border:1px solid var(--line2);border-radius:999px}
+.maker div:focus-within{border-color:#777}
+.maker input{flex:1;padding:0 0 0 20px;border:0;background:none;color:var(--ink);font:16px var(--sans);outline:0}
+.maker input::placeholder{color:var(--mute)}
+.maker .btn{cursor:pointer;font-family:inherit}
+.maker p:not(.label){display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--soft);font-size:15px}
+.maker p[hidden]{display:none!important}
+.maker img{border:1px solid var(--line2);border-radius:5px}
 .label{color:var(--mute);font-size:15px}
 /* The badges are a hand of cards, which opens as it comes into view. */
 .fan{position:relative;height:clamp(180px,17vw,210px);margin:8px 0 36px 32px}
@@ -250,7 +259,12 @@ jobs:
     <div>
       <h2>Earn your wings.</h2>
       <p class="lead">Your badge follows your tests, and only counts jobs that ran on Testpilot.</p>
-      <div class="ctas"><a class="btn solid" href="docs.html#badge">Add it to your README</a></div>
+      <form class="maker">
+        <p class="label">Paste a link to your GitHub project</p>
+        <div><input aria-label="Paste a link to your GitHub project" placeholder="https://github.com/you/your-app" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn solid">Copy badge</button></div>
+        <p class="found" hidden><img alt="" height="26"><span>Now paste it into your README.</span></p>
+        <p class="lost" hidden>GitHub has no public project with a workflow there.</p>
+      </form>
     </div>
     <div>
       <p class="label">In your README</p>
@@ -320,6 +334,51 @@ jobs:
     show(k.parentElement.dataset.os);
   });
   show('linux');
+
+  // The badge's code is made from the project's link. A link to a workflow says
+  // which one to follow, and otherwise GitHub is asked which there are.
+  const maker = document.querySelector('.maker'), input = maker.querySelector('input'), copy = maker.querySelector('button');
+  const link = /^(?:https?:\/\/)?(?:www\.)?(?:github\.com\/)?([\w-]+)\/([\w.-]+?)(?:\.git)?(?:\/(?:actions\/workflows|blob\/[^/]+\/\.github\/workflows)\/([\w.-]+\.ya?ml))?(?:[/?#].*)?$/;
+  let badge;
+  input.oninput = async () => {
+    const typed = input.value, [, owner, repo, named] = typed.trim().match(link) ?? [];
+    const say = (found, lost) => {
+      maker.querySelector('.found').hidden = !found;
+      maker.querySelector('.lost').hidden = !lost;
+    };
+    badge = undefined;
+    say();
+    if (!owner) return;
+    await new Promise(done => setTimeout(done, 400));
+    if (typed !== input.value) return;
+    let file = named ?? 'test.yml';
+    if (!named) try {
+      const answer = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/workflows?per_page=100`);
+      if (answer.ok || answer.status === 404) {
+        const { workflows = [] } = await answer.json();
+        const files = workflows.filter(w => w.path.startsWith('.github/')).map(w => w.path.split('/').pop());
+        file = files.find(f => /^tests?\./.test(f)) ?? files.find(f => /test|ci\b/i.test(f)) ?? files[0];
+      }
+    } catch {}
+    if (typed !== input.value) return;
+    if (!file) return say(false, true);
+    badge = `https://badge.testpilot.ci/${owner}/${repo}/${file}`;
+    maker.querySelector('img').src = badge;
+    say(true);
+  };
+  maker.onsubmit = async e => {
+    e.preventDefault();
+    if (!badge) return input.focus();
+    const label = copy.textContent;
+    try {
+      await navigator.clipboard.writeText(`[![Testpilot](${badge})]({{SITE}})`);
+      copy.textContent = '✓';
+    } catch {
+      copy.textContent = '✕';
+    }
+    copy.disabled = true;
+    setTimeout(() => { copy.textContent = label; copy.disabled = false; }, 1600);
+  };
 
   const fan = document.querySelector('.fan');
   new IntersectionObserver(([e]) => fan.classList.toggle('open', e.isIntersecting), { threshold: .6 }).observe(fan);
