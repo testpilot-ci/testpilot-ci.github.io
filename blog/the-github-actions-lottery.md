@@ -5,7 +5,11 @@ author: Alex Gaetano Padula
 draft: true
 ---
 
-> Your story goes here, about the day GitHub Actions became the bottleneck.
+I work with coding agents most of the day. They write code quickly, and they push often, so they also use a lot of CI. My GitHub Actions minutes went fast, and the runners felt slow.
+
+Then it got worse. I needed to test on many platforms and devices, and hosted runners only cover some of them. I had hardware that could do the work, so I wrote Testpilot to run CI jobs on it.
+
+Feeling slow is not evidence, so I measured it. I built the Linux kernel, Postgres and Go on GitHub’s runners and on a machine I rented from Google, and I wrote to the disk. One thing I found is that GitHub’s runner is not one machine. The same label gets you a different chip, and sometimes a different cloud.
 
 ## The same label, a different machine
 
