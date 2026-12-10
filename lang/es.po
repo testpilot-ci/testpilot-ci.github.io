@@ -70,11 +70,11 @@ msgstr "la máquina y volver a empezar."
 msgid "Built for agents."
 msgstr "Hecho para agentes."
 
-msgid "Every hour"
-msgstr "A toda hora"
+msgid "Before they push"
+msgstr "Antes de subir nada"
 
-msgid "Agents land changes around the clock, and each one runs the whole suite on every system."
-msgstr "Los agentes suben cambios día y noche, y cada cambio ejecuta todas las pruebas en todos los sistemas."
+msgid "<code>testpilot try</code> runs an agent's work in a fresh machine, with nothing to commit."
+msgstr "<code>testpilot try</code> ejecuta el trabajo de un agente en una máquina nueva, sin hacer ningún commit."
 
 msgid "Side by side"
 msgstr "En paralelo"
