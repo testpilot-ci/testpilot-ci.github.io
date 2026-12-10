@@ -9,12 +9,13 @@
   document.addEventListener('click', async e => {
     const b = e.target.closest('.copy');
     if (!b) return;
+    b.dataset.label ??= b.textContent;
     try {
       await navigator.clipboard.writeText(b.closest('.code').querySelector('pre').innerText);
-      b.textContent = 'Copied';
+      b.textContent = '✓';
     } catch {
-      b.textContent = 'Select and copy';
+      b.textContent = '✕';
     }
-    setTimeout(() => (b.textContent = 'Copy'), 1600);
+    setTimeout(() => (b.textContent = b.dataset.label), 1600);
   });
 }

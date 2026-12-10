@@ -11,15 +11,15 @@ out=$1 bins=$2
 site=${SITE_URL:-https://testpilot.ci}
 tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
 
-# render turns help text into HTML. Indented blocks become code, numbered
-# blocks become lists, short lines on their own become headings, and the
-# rest becomes paragraphs.
+# render turns help text into HTML. Indented blocks become code, or tables
+# if they have columns. Numbered blocks become lists, short lines on their
+# own become headings, and the rest becomes paragraphs.
 render() {
   awk -v RS= '
     function esc(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }
     {
-      n = split($0, l, "\n"); indented = 1; columns = 0
-      for (i = 1; i <= n; i++) { if (l[i] !~ /^    /) indented = 0; if (l[i] ~ /[^ ]  +[^ ]/) columns = 1 }
+      n = split($0, l, "\n"); indented = 1; columns = (l[1] ~ /[^ ]  +[^ ]/)
+      for (i = 1; i <= n; i++) { if (l[i] !~ /^    /) indented = 0; if (l[i] !~ /^     |[^ ]  +[^ ]/) columns = 0 }
       if (indented && l[1] ~ /^    [0-9]+\. /) {
         printf "<ol>"; item = ""
         for (i = 1; i <= n; i++) {
@@ -28,8 +28,16 @@ render() {
           else item = item " " s
         }
         printf "<li>%s</li></ol>\n", esc(item)
-      } else if (indented && !columns && l[n] ~ /\.$/) {
-        s = $0; gsub(/\n */, " ", s); sub(/^ +/, "", s); printf "<p>%s</p>\n", esc(s)
+      } else if (indented && columns) {
+        row = ""
+        for (i = 1; i <= n; i++) {
+          s = l[i]; sub(/^    /, "", s)
+          if (s ~ /^ /) { sub(/^ +/, "", s); row = row " " esc(s); continue }
+          if (row != "") rows = rows row "</td></tr>"
+          m = split(s, c, /  +/); row = "<tr><td translate=\"no\"><code>" esc(c[1]) "</code>"
+          for (j = 2; j <= m; j++) row = row "</td><td>" esc(c[j])
+        }
+        printf "<div class=\"scroll\"><table>%s</td></tr></table></div>\n", rows row; rows = ""
       } else if (indented) {
         printf "<div class=\"card code\"><pre>"
         for (i = 1; i <= n; i++) { s = l[i]; sub(/^    /, "", s); printf "%s%s", (i > 1 ? "\n" : ""), esc(s) }
@@ -84,36 +92,39 @@ older=("${kept[@]:0:${#kept[@]}-1}")
 
 menu() { # selected version
   [ ${#older[@]} -eq 0 ] && return
-  local o="<option value=\"docs.html\"$([ "$1" = "$latest" ] && echo ' selected')>Latest, v$latest</option>"
+  local o="<option value=\"docs.html\"$([ "$1" = "$latest" ] && echo ' selected')>v$latest</option>"
   for ((i = ${#older[@]} - 1; i >= 0; i--)); do
     v=${older[i]}
     o+="<option value=\"docs-v$v.html\"$([ "$1" = "$v" ] && echo ' selected')>${name[$v]}</option>"
   done
-  printf '<label class="ver">Version <select onchange="location.href=this.value">%s</select></label>' "$o"
+  printf '<label class="ver"><span>Version</span> <select onchange="location.href=this.value">%s</select></label>' "$o"
 }
 
 fill() { # file version robots
-  local label="Testpilot ${name[$2]:-v$2}"
-  [ "$2" = "$latest" ] && label="Testpilot v$2"
-  [ "$2" = dev ] && label="the latest Testpilot"
-  TOC=$(cat "$tmp/$2.toc") DOCS=$(cat "$tmp/$2.docs") MENU=$(menu "$2") VERSION=$label ROBOTS=$3 SITE=$site \
-    perl -0pi -e 's/\{\{(TOC|DOCS|MENU|VERSION|ROBOTS|SITE)\}\}/$ENV{$1}/g' "$1"
+  TOC=$(cat "$tmp/$2.toc") DOCS=$(cat "$tmp/$2.docs") MENU=$(menu "$2") ROBOTS=$3 SITE=$site \
+    perl -0pi -e 's/\{\{(TOC|DOCS|MENU|ROBOTS|SITE)\}\}/$ENV{$1}/g' "$1"
 }
 
 rm -rf "$out" && mkdir -p "$out"
-cp -r index.html style.css copy.js sky.js robots.txt CNAME assets "$out/"
-SITE=$site perl -0pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html"
+cp -r index.html privacy.html style.css *.js robots.txt CNAME assets "$out/"
+SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/privacy.html"
 cp docs.html "$out/docs.html" && fill "$out/docs.html" "$latest" index,follow
 for v in "${older[@]}"; do
   cp docs.html "$out/docs-v$v.html" && fill "$out/docs-v$v.html" "$v" noindex,follow
 done
 
+CONSENT=$(cat consent.html) perl -pi -e 's/\{\{CONSENT\}\}/$ENV{CONSENT}/' "$out"/*.html
+
+# Every lang/CODE.po adds the site in another language.
+./translate.py "$out" "$site"
+
 today=$(date -u +%F)
 cat >"$out/sitemap.xml" <<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>$site/</loc><lastmod>$today</lastmod></url>
-  <url><loc>$site/docs.html</loc><lastmod>$today</lastmod></url>
+$(cd "$out" && for f in {,*/}{index,docs,privacy}.html; do
+    [ ! -f "$f" ] || echo "  <url><loc>$site/${f%index.html}</loc><lastmod>$today</lastmod></url>"
+  done)
 </urlset>
 XML
 printf 'Sitemap: %s/sitemap.xml\n' "$site" >>"$out/robots.txt"
