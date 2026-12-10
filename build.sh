@@ -20,7 +20,7 @@ render() {
     # around them, and links each help topic.
     function mark(s,   out, w, t) {
       s = esc(s)
-      while (match(s, /testpilot (setup github|[a-z]+( --[a-z]+)?)|[A-Za-z0-9_\/.-]+\.(env|sh|ps1|qcow2|vhdx|jsonl|nft|pem|md)(\.example)?|--[a-z]+-[a-z]+|[A-Z]+(_[A-Z]+)+/)) {
+      while (match(s, /testpilot (setup github|[a-z]+( --[a-z]+)?)|[A-Za-z0-9_\/.-]+\.(env|sh|ps1|qcow2|vhdx|jsonl|nft|pem|md)(\.example)?|--[a-z]+-[a-z]+|[A-Z]+(_[A-Z]+)+(=[a-z-]+)?|SERVICE_?|RUN|DISK|SIZE|IMAGE|KEEP|ARCH|LABELS|CPUS|MEMORY|SHARE|POOL|NAME=value|NOMBRE=valor|runs-on|owner\/repo|my-org|images\/guest|-PublicKey/)) {
         w = substr(s, RSTART, RLENGTH); t = substr(s, RSTART + RLENGTH)
         out = out substr(s, 1, RSTART - 1)
         if (w == "testpilot help" && match(t, /^ [a-z]+/)) {
@@ -48,10 +48,10 @@ render() {
         row = ""
         for (i = 1; i <= n; i++) {
           s = l[i]; sub(/^    /, "", s)
-          if (s ~ /^ /) { sub(/^ +/, "", s); row = row " " esc(s); continue }
+          if (s ~ /^ /) { sub(/^ +/, "", s); row = row " " mark(s); continue }
           if (row != "") rows = rows row "</td></tr>"
           m = split(s, c, /  +/); row = "<tr><td translate=\"no\"><code>" esc(c[1]) "</code>"
-          for (j = 2; j <= m; j++) row = row "</td><td>" esc(c[j])
+          for (j = 2; j <= m; j++) row = row "</td><td>" mark(c[j])
         }
         printf "<div class=\"scroll\"><table>%s</td></tr></table></div>\n", rows row; rows = ""
       } else if (indented) {
