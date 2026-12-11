@@ -2,6 +2,7 @@ title: Compiling the Linux kernel 3x faster than GitHub Actions
 description: GitHub’s runner took 7 minutes or 10, depending on which chip I got. A machine I rented took 3. Here is every run.
 date: 2026-12-10
 author: Alex Gaetano Padula
+website: https://alexpadula.com
 data: data/compiling-linux-3x-faster-than-github-actions.csv
 ---
 
