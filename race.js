@@ -27,7 +27,7 @@
     new IntersectionObserver((e, watch) => {
       if (!e[0].isIntersecting) return;
       watch.disconnect();
-      setTimeout(go, 300); // when the bars have faded in
+      go();
     }, {threshold: .6}).observe(race);
   }
 }
