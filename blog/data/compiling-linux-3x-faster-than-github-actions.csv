@@ -3,24 +3,47 @@ go,github,AMD EPYC 7763 64-Core Processor,4,2026-12-10T21:28:22+00:00,136.21,Tru
 go,github,AMD EPYC 9V74 80-Core Processor,4,2026-12-10T21:28:23+00:00,103.66,True
 linux,github,AMD EPYC 7763 64-Core Processor,4,2026-12-10T21:28:32+00:00,610.34,True
 postgres,github,Intel(R) Xeon(R) 6975P-C,4,2026-12-10T21:28:33+00:00,96.69,True
+linux,github,INTEL(R) XEON(R) PLATINUM 8573C,1,2026-12-10T21:28:33+00:00,1126.77,True
+linux,github,INTEL(R) XEON(R) PLATINUM 8573C,2,2026-12-10T21:28:34+00:00,909.05,True
 disk,github,Intel(R) Xeon(R) 6975P-C,4,2026-12-10T21:28:35+00:00,8.13,True
 disk,github,Intel(R) Xeon(R) 6975P-C,4,2026-12-10T21:28:35+00:00,8.77,True
 go,github,Intel(R) Xeon(R) 6975P-C,4,2026-12-10T21:28:39+00:00,89.85,True
 go,github,Intel(R) Xeon(R) 6975P-C,4,2026-12-10T21:28:43+00:00,88.61,True
 go,github,Intel(R) Xeon(R) 6975P-C,4,2026-12-10T21:28:43+00:00,87.95,True
+linux,github,AMD EPYC 9V74 80-Core Processor,3,2026-12-10T21:28:43+00:00,551.2,True
+linux,github,AMD EPYC 7763 64-Core Processor,2,2026-12-10T21:28:44+00:00,1205.39,True
+linux,github,Intel(R) Xeon(R) 6975P-C,1,2026-12-10T21:28:47+00:00,982.51,True
 linux,github,INTEL(R) XEON(R) PLATINUM 8573C,4,2026-12-10T21:28:52+00:00,531.81,True
+linux,github,Intel(R) Xeon(R) 6975P-C,2,2026-12-10T21:28:52+00:00,787.42,True
 linux,github,Intel(R) Xeon(R) 6975P-C,4,2026-12-10T21:28:56+00:00,416.22,True
+linux,github,Intel(R) Xeon(R) 6975P-C,3,2026-12-10T21:28:56+00:00,462.06,True
+linux,github,Intel(R) Xeon(R) 6975P-C,3,2026-12-10T21:28:58+00:00,467.04,True
+linux,github,Intel(R) Xeon(R) 6975P-C,1,2026-12-10T21:29:02+00:00,973.7,True
 disk,github,AMD EPYC 9V74 80-Core Processor,4,2026-12-10T21:29:19+00:00,33.44,True
 linux,github,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,2026-12-10T21:29:22+00:00,610.04,True
+go,testpilot-old-chip,AMD EPYC 7B13,4,2026-12-10T21:29:45+00:00,121.68,True
+disk,testpilot-slow-disk,AMD EPYC 9B45,4,2026-12-10T21:29:51+00:00,78.14,True
 disk,github,AMD EPYC 9V74 80-Core Processor,4,2026-12-10T21:30:33+00:00,33.98,True
 disk,github,AMD EPYC 7763 64-Core Processor,4,2026-12-10T21:30:34+00:00,33.38,True
 postgres,github,INTEL(R) XEON(R) PLATINUM 8573C,4,2026-12-10T21:30:39+00:00,127.52,True
 postgres,github,Intel(R) Xeon(R) 6975P-C,4,2026-12-10T21:31:01+00:00,106.18,True
 linux,github,INTEL(R) XEON(R) PLATINUM 8573C,4,2026-12-10T21:31:14+00:00,541.65,True
 postgres,github,AMD EPYC 7763 64-Core Processor,4,2026-12-10T21:31:14+00:00,130.92,True
+postgres,testpilot-slow-disk,AMD EPYC 9B45,4,2026-12-10T21:31:37+00:00,76.61,True
+linux,testpilot-old-chip,AMD EPYC 7B13,4,2026-12-10T21:32:29+00:00,577.51,True
+postgres,testpilot-slow-disk,AMD EPYC 9B45,4,2026-12-10T21:33:21+00:00,76.28,True
 postgres,github,AMD EPYC 9V74 80-Core Processor,4,2026-12-10T21:35:15+00:00,106.34,True
+linux,testpilot-slow-disk,AMD EPYC 9B45,4,2026-12-10T21:35:16+00:00,341.91,True
+go,testpilot-slow-disk,AMD EPYC 9B45,4,2026-12-10T21:41:26+00:00,80.3,True
+postgres,testpilot-old-chip,AMD EPYC 7B13,4,2026-12-10T21:42:42+00:00,123.67,True
+linux,testpilot-slow-disk,AMD EPYC 9B45,4,2026-12-10T21:43:26+00:00,343.18,True
+postgres,testpilot-old-chip,AMD EPYC 7B13,4,2026-12-10T21:45:18+00:00,123.73,True
+disk,testpilot-old-chip,AMD EPYC 7B13,4,2026-12-10T21:47:45+00:00,55.7,True
+postgres,testpilot-old-chip,AMD EPYC 7B13,4,2026-12-10T21:49:12+00:00,123.38,True
+linux,testpilot-slow-disk,AMD EPYC 9B45,4,2026-12-10T21:49:52+00:00,343.68,True
+postgres,testpilot-old-chip,AMD EPYC 7B13,4,2026-12-10T21:51:47+00:00,123.24,True
+go,testpilot-old-chip,AMD EPYC 7B13,4,2026-12-10T21:54:24+00:00,121.75,True
 disk,github,AMD EPYC 9V45 96-Core Processor,4,2026-12-10T22:06:59+00:00,34.02,True
-postgres,testpilot,AMD EPYC 9B45,4,2026-12-10T22:06:59+00:00,72.42,True
 disk,github,AMD EPYC 9V45 96-Core Processor,4,2026-12-10T22:07:00+00:00,34.23,True
 disk,github,AMD EPYC 9V74 80-Core Processor,4,2026-12-10T22:07:01+00:00,33.98,True
 postgres,github,AMD EPYC 7763 64-Core Processor,4,2026-12-10T22:07:06+00:00,134.07,True
@@ -101,3 +124,10 @@ linux,testpilot,AMD EPYC 9B45,4,2026-12-11T00:04:07+00:00,326.12,True
 postgres,testpilot,AMD EPYC 9B45,4,2026-12-11T00:10:01+00:00,72.68,True
 go,testpilot,AMD EPYC 9B45,4,2026-12-11T00:11:36+00:00,75.09,True
 linux,testpilot,AMD EPYC 9B45,8,2026-12-11T00:13:24+00:00,176.35,True
+linux,testpilot,AMD EPYC 9B45,4,2026-12-11T00:16:54+00:00,325.99,True
+linux,testpilot,AMD EPYC 9B45,4,2026-12-11T00:22:51+00:00,325.16,True
+postgres,testpilot,AMD EPYC 9B45,4,2026-12-11T00:28:41+00:00,72.56,True
+go,testpilot,AMD EPYC 9B45,4,2026-12-11T00:30:14+00:00,75.29,True
+linux,testpilot,AMD EPYC 9B45,4,2026-12-11T00:31:59+00:00,325.42,True
+go,testpilot,AMD EPYC 9B45,8,2026-12-11T00:37:55+00:00,49.83,True
+postgres,testpilot,AMD EPYC 9B45,4,2026-12-11T00:41:29+00:00,72.6,True
