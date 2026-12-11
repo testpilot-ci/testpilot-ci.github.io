@@ -441,3 +441,9 @@ msgstr "Blanco"
 
 msgid "Black"
 msgstr "Negro"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Oscuro"
