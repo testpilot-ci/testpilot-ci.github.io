@@ -34,11 +34,14 @@
 .center :is(h1,h2,.lead){margin-inline:auto}
 .center .ctas{justify-content:center}
 
-.hero{padding-top:clamp(56px,7vw,88px)}
+/* A ribbon behind the words, kept within the lines. */
+.hero .center{position:relative;isolation:isolate;padding-block:clamp(56px,7vw,88px)}
+.hero .center::before{content:"";position:absolute;z-index:-1;inset:0 1px;background:url(/assets/ribbon.webp) center/cover}
+[data-theme=dark] .hero .center::before{filter:saturate(3.2);opacity:.4}
 .hero h1{max-width:14ch}
-.hero .lead{max-width:34em}
+.hero .lead{max-width:34em;color:var(--soft)}
 /* The race, on squares like a year of commits. */
-.paper{position:relative;margin-top:clamp(56px,6vw,80px);border-block:1px solid var(--line);background:var(--panel);padding-block:clamp(40px,5vw,64px)}
+.paper{position:relative;border-block:1px solid var(--line);background:var(--panel);padding-block:clamp(40px,5vw,64px)}
 .paper::before{content:"";position:absolute;inset:0;background:var(--line);mask:url(/assets/squares.svg) top center}
 .paper .wrap{position:relative}
 .hero+.band{border-top:0}
