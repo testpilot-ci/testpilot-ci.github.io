@@ -11,6 +11,10 @@
 set -euo pipefail
 out=$1 bins=$2 brand=$3
 site=${SITE_URL:-https://testpilot.ci}
+# What is live. A page keeps what is between <!--when NAME--> and <!--/when-->
+# only once NAME is listed here, and what is between <!--unless NAME--> and
+# <!--/unless--> only until then.
+live=${LIVE-}
 tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
 
 # render turns help text into HTML. Indented blocks become code, or tables
@@ -109,6 +113,8 @@ for v in "${versions[@]}"; do
   [ "$v" != "$first" ] && name[$first]="v$first to v$v"
 done
 latest=${versions[-1]}
+# Each release is live too, as v090 for 0.9.0, so a page can wait for one.
+live+=$(printf ' v%s' "${versions[@]//./}")
 older=("${kept[@]:0:${#kept[@]}-1}")
 
 pick() { # page text selected version note
@@ -158,6 +164,12 @@ done
 # sees a page with old ones. The menu and the footer are the same on every page.
 NAV=$(cat nav.html) FOOTER=$(cat footer.html) HASH=$(cat style.css ./*.js | sha256sum | cut -c1-8) find "$out" -name '*.html' -exec \
   perl -pi -e 's/\{\{(NAV|FOOTER)\}\}/$ENV{$1}\n/; s/((?:href|src)="(?:style\.css|\w+\.js))"/$1?v=$ENV{HASH}"/g' {} +
+
+# The innermost parts are settled first, as one can be inside another.
+LIVE=" $live " find "$out" -name '*.html' -exec perl -0pi -e '
+  1 while s{<!--(when|unless) (\w+)-->((?:(?!<!--(?:when|unless) ).)*?)<!--/\1-->\n?}{
+    my ($kind, $name, $part) = ($1, $2, $3);
+    (index($ENV{LIVE}, " $name ") < 0 xor $kind eq "when") ? $part : ""}se' {} +
 
 find "$out" -name 'docs*.html' -exec sed -i '0,/<a href="docs.html"/s//& aria-current="page"/' {} +
 
