@@ -131,7 +131,7 @@ fill() { # file version robots name
 }
 
 rm -rf "$out" && mkdir -p "$out"
-cp -r index.html brand.html privacy.html style.css *.js robots.txt favicon.ico CNAME assets "$out/"
+cp -r index.html brand.html privacy.html style.css *.js robots.txt favicon.ico icon* apple-touch-icon.png manifest.webmanifest CNAME assets "$out/"
 SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/brand.html" "$out/privacy.html"
 cp -r "$brand" "$out/assets/brand"
 (cd "$out/assets/brand" && python3 -m zipfile -c testpilot-brand.zip *)
@@ -158,13 +158,14 @@ done
 CONSENT=$(cat consent.html) HASH=$(cat style.css ./*.js | sha256sum | cut -c1-8) find "$out" -name '*.html' -exec \
   perl -pi -e 's/\{\{CONSENT\}\}/$ENV{CONSENT}/; s/((?:href|src)="(?:style\.css|\w+\.js))"/$1?v=$ENV{HASH}"/g' {} +
 
+blog/build.py "$out" "$site"
 ./translate.py "$out" "$site"
 
 today=$(date -u +%F)
 cat >"$out/sitemap.xml" <<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-$(cd "$out" && for f in {,*/}{index,docs,brand,privacy}.html; do
+$(cd "$out" && for f in $(printf '%s\n' {,*/}{index,docs,brand,privacy}.html blog/*.html | sort -u); do
     [ ! -f "$f" ] || echo "  <url><loc>$site/${f%index.html}</loc><lastmod>$today</lastmod></url>"
   done)
 </urlset>

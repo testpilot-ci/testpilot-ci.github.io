@@ -21,19 +21,26 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","description":"Turn any machine into a CI runner for GitHub Actions, GitLab, Forgejo or your own git service. Every job starts clean on Linux, Windows or macOS. Free and open source.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="assets/testpilot-helmet-mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/testpilot-helmet-bottom-white.png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-body>nav.top{background:rgba(0,0,0,.28);border-color:transparent}
+body>nav.top{background:none;border-color:transparent}
+body>nav.top::after{content:none}
+/* Once you scroll, a pane of glass that banks as you fly. */
+body>nav.top::before{content:"";position:absolute;inset:-30px 0 -1px;z-index:-1;pointer-events:none;transform:skewY(var(--bank,0deg));background:linear-gradient(112deg,rgba(255,255,255,.07),transparent 28% 55%,rgba(255,255,255,.04) 63%,transparent 75%),rgba(0,0,0,.42);-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);box-shadow:inset 0 -1px rgba(255,255,255,.14);opacity:0;transition:opacity .35s}
+body.gone>nav.top::before{opacity:1}
+@media(scripting:none){body>nav.top::before{opacity:1}}
+body.day>nav.top :is(.links a,.gh,summary){color:#fff}
 body>nav.top .links a{color:var(--soft)}
 body>nav.top .links a:hover{color:var(--ink)}
-.hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 13svh);text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
+.hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 11svh);display:flex;flex-direction:column;text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
 .sky{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(#0000,#000)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,rgba(0,0,0,.75) 60%,#000)}
 .hero{isolation:isolate}
 /* Blended this way, black text on a white button lets the sky through. */
 .hero .wrap{position:relative;z-index:1;mix-blend-mode:screen}
@@ -45,6 +52,37 @@ body>nav.top .links a:hover{color:var(--ink)}
 .hero h1{margin-inline:auto;font-size:clamp(42px,7.2vw,112px);letter-spacing:-.04em;line-height:1;max-width:12ch}
 .hero .ctas{justify-content:center}
 .hero+.band{border-top:0}
+/* The first screen fades in, part by part. */
+@media(prefers-reduced-motion:no-preference){
+.hero :is(h1,.ctas,.top,.lane,.fine){animation:rise .7s calc(var(--n,0)*.07s) cubic-bezier(.2,.7,.2,1) both}
+.hero .ctas{--n:1}
+.hero .top{--n:2}
+.hero .lane{--n:3}
+.hero .lane+.lane{--n:4}
+.hero .fine{--n:5}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+/* appear.js brings these in. */
+.appear{transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.dark{opacity:0;transform:translateY(22px)}
+.loop::before{transition:opacity .8s}
+.loop:has(.dark)::before{opacity:0}
+/* race.js moves the bars and runs the clocks. */
+.hero .low{z-index:2;width:100%;margin-top:auto;padding-block:56px 40px;text-align:start;mix-blend-mode:normal}
+.race{--t:1;--glass:linear-gradient(rgba(255,255,255,.34),transparent 42%,rgba(0,0,0,.2));display:grid;gap:12px}
+.race .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-bottom:8px}
+.race h2{font-size:clamp(20px,2vw,24px)}
+.race .tag{font-style:normal;font-size:15px;font-weight:500;color:#fff;background:rgba(0,0,0,.45);border-radius:99px;padding:3px 14px;opacity:0}
+.race.won .tag{opacity:1;transition:opacity .5s}
+.lane{display:grid;grid-template-columns:84px minmax(0,1fr) 116px;gap:20px;align-items:center;font-size:16px}
+.lane i{height:30px;border-radius:6px;background:rgba(0,0,0,.45);overflow:hidden}
+.lane u{display:block;height:100%;background:var(--glass),linear-gradient(90deg,#1a1445,#5b2aa0 28%,#c23f86 56%,#f08a5d 78%,#ffd9a0 93%,#fff8ea);clip-path:inset(0 calc(100% - 100%*var(--t)) 0 0 round 6px);will-change:clip-path}
+.lane b{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lane+.lane{color:#c9c9c9}
+.lane+.lane u{background:var(--glass),#77777a;clip-path:inset(0 calc(100% - 33.3%*var(--t)) 0 0 round 6px)}
+@media(max-width:600px){.lane{grid-template-columns:1fr auto;gap:8px}.lane i{grid-row:2;grid-column:1/-1}}
+.fine{margin-top:16px;color:#bdbdbd;font-size:14px}
+.fine a{color:#fff;text-underline-offset:3px}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;position:relative}
@@ -100,7 +138,7 @@ body>nav.top .links a:hover{color:var(--ink)}
 .f p code{white-space:nowrap}
 .f p a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#555}
 .f p{margin-top:8px;color:var(--mute);font-size:15px}
-.closing{position:relative;overflow:hidden;isolation:isolate;min-height:max(100svh,620px);padding-top:26svh;border-top:0;text-align:center;background:linear-gradient(#124db3,#a8d6f7 64%,#fff)}
+.closing{position:relative;overflow:hidden;isolation:isolate;min-height:max(100svh,620px);padding-top:max(34svh,260px);border-top:0;text-align:center;background:linear-gradient(#124db3,#a8d6f7 64%,#fff)}
 .closing::after{content:"";position:absolute;inset:0;background:linear-gradient(#000,#0000 24%,#0000 90%,#000)}
 .closing .wrap{position:relative;z-index:1;display:grid;justify-items:center;gap:32px}
 .closing h2{font-size:clamp(36px,6vw,88px);letter-spacing:-.04em;line-height:1}
@@ -117,6 +155,7 @@ body>nav.top .links a:hover{color:var(--ink)}
       <a href="#how">How it works</a>
       <a href="#platforms">Platforms</a>
       <a href="docs.html">Docs</a>
+      <a href="blog/">Blog</a>
     </div>
     {{LANGUAGES}}
     <a class="gh" href="https://github.com/testpilot-ci/testpilot" aria-label="Testpilot on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
@@ -131,6 +170,14 @@ body>nav.top .links a:hover{color:var(--ink)}
     <div class="ctas">
       <a class="btn solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
     </div>
+  </div>
+  <div class="wrap low">
+    <div class="race won">
+      <div class="top"><h2>Compiling the Linux kernel.</h2><p class="tag">3x faster</p></div>
+      <div class="lane"><span translate="no">Testpilot</span><i><u></u></i><b>2:57</b></div>
+      <div class="lane"><span translate="no">GitHub</span><i><u></u></i><b>5:55 to go</b></div>
+    </div>
+    <p class="fine">A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href="blog/compiling-linux-3x-faster-than-github-actions.html">See every run</a></p>
   </div>
 </header>
 
@@ -308,6 +355,8 @@ jobs:
 {{CONSENT}}
 <script src="copy.js"></script>
 <script src="sky.js"></script>
+<script src="race.js"></script>
+<script src="appear.js"></script>
 <script>
 {
   // One pool file for every system. Only the marked lines change. Apple

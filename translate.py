@@ -94,7 +94,7 @@ for code, (words, _) in languages.items():
         html = translate(finish(html, page, code), lambda s: words.get(s, s))
         direction = ' dir="rtl"' if code in right_to_left else ""
         html = html.replace('<html lang="en">', f'<html lang="{code}"{direction}>')
-        html = re.sub(r'((?:href|src|value)=")(assets/|style\.css|\w+\.js|docs-v)', r"\1../\2", html)
+        html = re.sub(r'((?:href|src|value)=")(assets/|style\.css|\w+\.js|docs-v|blog/)', r"\1../\2", html)
         html = re.sub(rf'((?:rel="canonical" href|og:url" content)="{re.escape(site)}/)', rf"\1{code}/", html)
         (out / code / page).write_text(html)
     print(f"{code} has {sum(s in words for s in found)} of {len(found)} texts translated")

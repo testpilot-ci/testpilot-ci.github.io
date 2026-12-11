@@ -15,7 +15,16 @@
   // A browser that sends Global Privacy Control has already said no.
   const before = localStorage.getItem('analytics');
   if (before === 'yes') load();
-  else if (before !== 'no') box.hidden = !!navigator.globalPrivacyControl;
+  else if (before !== 'no' && !navigator.globalPrivacyControl) {
+    // The homepage's race is where the question goes, so it waits its turn.
+    const ask = () => {
+      if (document.querySelector('.race') && scrollY < innerHeight / 2) return;
+      removeEventListener('scroll', ask);
+      box.hidden = false;
+    };
+    addEventListener('scroll', ask, {passive: true});
+    ask();
+  }
 
   box.addEventListener('click', e => {
     const choice = e.target.dataset.choice;

@@ -432,3 +432,15 @@ msgstr "Deja el logo como está, sin estirarlo ni añadir colores o efectos."
 
 msgid "Don't use it as your own logo, or in a way that says we made or approved your work."
 msgstr "No lo uses como tu propio logo ni de forma que diga que hicimos o aprobamos tu trabajo."
+
+msgid "Compiling the Linux kernel."
+msgstr "Compilando el kernel de Linux."
+
+msgid "3x faster"
+msgstr "3 veces más rápido"
+
+msgid "5:55 to go"
+msgstr "faltan 5:55"
+
+msgid "A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">See every run</a>"
+msgstr "Una compilación desde cero en una máquina de Google con 8 núcleos, contra el runner gratuito de GitHub con 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">Ver todas las pruebas</a>"
