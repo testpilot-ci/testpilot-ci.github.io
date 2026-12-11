@@ -64,8 +64,8 @@ msgstr "Destruir"
 msgid "The machine is deleted, and the next one starts."
 msgstr "La máquina se elimina y arranca la siguiente."
 
-msgid "Built for agents"
-msgstr "Hecho para agentes"
+msgid "Built for the agentic era"
+msgstr "Hecho para la era de los agentes"
 
 msgid "Before they push"
 msgstr "Antes de subir nada"
