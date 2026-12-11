@@ -1,11 +1,11 @@
 msgid ""
 msgstr "Language: es\nX-Language-Name: Español\nContent-Type: text/plain; charset=UTF-8\n"
 
-msgid "Testpilot · Super fast CI runners on any machine you can reach and the cloud, for any git service"
-msgstr "Testpilot · Runners de CI superrápidos en cualquier máquina a tu alcance y en la nube, para cualquier servicio git"
+msgid "Testpilot | Super fast CI runners on any machine or cloud"
+msgstr "Testpilot | Runners de CI rápidos en tu máquina o la nube"
 
-msgid "Turn any machine into a self-hosted CI runner for GitHub Actions, GitLab, Forgejo or your own git service. Every job starts clean on Linux, Windows or macOS. Free and open source."
-msgstr "Convierte cualquier máquina en un runner de CI para GitHub Actions, GitLab, Forgejo o tu propio servicio git. Cada tarea empieza limpia en Linux, Windows o macOS. Gratis y de código abierto."
+msgid "Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
+msgstr "Runners de CI propios para GitHub Actions, GitLab, Forgejo o cualquier servicio git, en tus máquinas o en la nube. Gratis y de código abierto."
 
 msgid "How it works"
 msgstr "Cómo funciona"

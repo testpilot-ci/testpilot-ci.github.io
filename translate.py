@@ -77,6 +77,8 @@ def finish(html, page, here):
             options += f'<a href="{up}{folder}{page}" lang="{code}" translate="no"{now} onclick="this.hash=location.hash">{name}</a>'
             url = f"{site}/{folder}{'' if page == 'index.html' else page}"
             links += f'<link rel="alternate" hreflang="{code}" href="{url}">\n'
+            if code == "en":
+                links += f'<link rel="alternate" hreflang="x-default" href="{url}">\n'
         globe = '<svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M15.4 8A7.4 7.4 0 1 1 .6 8a7.4 7.4 0 0 1 14.8 0ZM.6 8h14.8M8 .6c4 4.500 4 10.300 0 14.800C4 10.900 4 5.100 8 .6Z"/></svg>'
         menu = f'<details class="pick lang"><summary aria-label="Language">{globe}</summary><div><nav>{options}</nav></div></details>'
     return html.replace("{{LANGUAGES}}", menu).replace("</head>", links + "</head>", 1)
