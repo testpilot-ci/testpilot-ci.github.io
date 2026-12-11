@@ -62,6 +62,11 @@ body>nav.top .links a:hover{color:var(--ink)}
 .hero .fine{--n:5}
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+/* appear.js brings these in. */
+.appear{transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.dark{opacity:0;transform:translateY(22px)}
+.loop::before{transition:opacity .8s}
+.loop:has(.dark)::before{opacity:0}
 /* race.js moves the bars and runs the clocks. */
 .hero .low{z-index:2;width:100%;margin-top:auto;padding-block:56px 40px;text-align:start;mix-blend-mode:normal}
 .race{--t:1;display:grid;gap:12px}
@@ -351,6 +356,7 @@ jobs:
 <script src="copy.js"></script>
 <script src="sky.js"></script>
 <script src="race.js"></script>
+<script src="appear.js"></script>
 <script>
 {
   // One pool file for every system. Only the marked lines change. Apple
