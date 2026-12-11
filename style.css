@@ -101,6 +101,7 @@ footer .tools{display:flex;gap:8px;flex:none;margin-inline-start:auto}
 .sel svg{position:absolute;inset-inline-start:10px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .sel .chev{inset-inline:auto 8px;width:12px;height:12px;color:var(--mute)}
 .sel select{appearance:none;height:100%;padding-inline:34px 28px;border:0;border-radius:inherit;background:none;color:inherit;font:500 14px var(--sans);cursor:pointer}
+.sel option{background:var(--panel);color:var(--ink)}
 .sel .moon,[data-theme=dark] .sel .sun{display:none}
 [data-theme=dark] .sel .moon{display:block}
 footer a{text-decoration:none}
