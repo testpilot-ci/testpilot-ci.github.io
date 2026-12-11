@@ -38,9 +38,9 @@ body.gone>nav.top::before{opacity:1}
 body.day>nav.top :is(.links a,.gh,summary){color:#fff}
 body>nav.top .links a{color:var(--soft)}
 body>nav.top .links a:hover{color:var(--ink)}
-.hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 13svh);text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
+.hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 11svh);display:flex;flex-direction:column;text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
 .sky{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(#0000,#000)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,rgba(0,0,0,.75) 60%,#000)}
 .hero{isolation:isolate}
 /* Blended this way, black text on a white button lets the sky through. */
 .hero .wrap{position:relative;z-index:1;mix-blend-mode:screen}
@@ -52,6 +52,32 @@ body>nav.top .links a:hover{color:var(--ink)}
 .hero h1{margin-inline:auto;font-size:clamp(42px,7.2vw,112px);letter-spacing:-.04em;line-height:1;max-width:12ch}
 .hero .ctas{justify-content:center}
 .hero+.band{border-top:0}
+/* The first screen fades in, part by part. */
+@media(prefers-reduced-motion:no-preference){
+.hero :is(h1,.ctas,.top,.lane,.fine){animation:rise .7s calc(var(--n,0)*.11s) cubic-bezier(.2,.7,.2,1) both}
+.hero .ctas{--n:1}
+.hero .top{--n:2}
+.hero .lane{--n:3}
+.hero .lane+.lane{--n:4}
+.hero .fine{--n:5}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+/* race.js moves the bars and runs the clocks. */
+.hero .low{z-index:2;width:100%;margin-top:auto;padding-block:56px 40px;text-align:start;mix-blend-mode:normal}
+.race{--t:1;display:grid;gap:12px}
+.race .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-bottom:8px}
+.race h2{font-size:clamp(20px,2vw,24px)}
+.race .tag{font-style:normal;font-size:15px;font-weight:500;color:#fff;background:rgba(0,0,0,.45);border-radius:99px;padding:3px 14px;opacity:0}
+.race.won .tag{opacity:1;transition:opacity .5s}
+.lane{display:grid;grid-template-columns:84px minmax(0,1fr) 116px;gap:20px;align-items:center;font-size:16px}
+.lane i{height:30px;border-radius:6px;background:rgba(0,0,0,.45);overflow:hidden}
+.lane u{display:block;height:100%;background:linear-gradient(90deg,#711e72,#df7d52 70%,#f1e7d4);clip-path:inset(0 calc(100% - 100%*var(--t)) 0 0 round 6px);will-change:clip-path}
+.lane b{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lane+.lane{color:#c9c9c9}
+.lane+.lane u{background:#9a9a9a;clip-path:inset(0 calc(100% - 33.3%*var(--t)) 0 0 round 6px)}
+@media(max-width:600px){.lane{grid-template-columns:1fr auto;gap:8px}.lane i{grid-row:2;grid-column:1/-1}}
+.fine{margin-top:16px;color:#bdbdbd;font-size:14px}
+.fine a{color:#fff;text-underline-offset:3px}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;position:relative}
@@ -139,6 +165,14 @@ body>nav.top .links a:hover{color:var(--ink)}
     <div class="ctas">
       <a class="btn solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
     </div>
+  </div>
+  <div class="wrap low">
+    <div class="race won">
+      <div class="top"><h2>Compiling the Linux kernel.</h2><p class="tag">3x faster</p></div>
+      <div class="lane"><span translate="no">Testpilot</span><i><u></u></i><b>2:57</b></div>
+      <div class="lane"><span translate="no">GitHub</span><i><u></u></i><b>5:55 to go</b></div>
+    </div>
+    <p class="fine">A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href="blog/compiling-linux-3x-faster-than-github-actions.html">See every run</a></p>
   </div>
 </header>
 
@@ -316,6 +350,7 @@ jobs:
 {{CONSENT}}
 <script src="copy.js"></script>
 <script src="sky.js"></script>
+<script src="race.js"></script>
 <script>
 {
   // One pool file for every system. Only the marked lines change. Apple

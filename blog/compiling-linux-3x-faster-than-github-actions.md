@@ -69,7 +69,7 @@ That’s only while it’s building. Left on all month, the same machine costs o
 
 With 4 cores, GitHub’s numbers are from 15 runs of each test and mine are from 5. The chart of cores has 2 runs of mine at each other number, and 5 at 8 cores. A core here is what clouds call a vCPU, which on my machine is half of a real one.
 
-Both ran Ubuntu 24.04 and GCC 13.3. I built Linux 6.12.1 with its default settings, PostgreSQL 17.2 with its tests, and Go 1.23.4. I timed only that, not the download or the wait for a runner. Mine was Testpilot 0.8.0 on a `c4d-standard-8-lssd` from Google.
+Both ran Ubuntu 24.04 and GCC 13.3. I built Linux 6.12.1 with its default settings, PostgreSQL 17.2 with its tests, and Go 1.23.4. Every build was clean, with nothing cached from an earlier one. I timed only that, not the download or the wait for a runner. Mine was Testpilot 0.8.0 on a `c4d-standard-8-lssd` from Google.
 
 Some differences I couldn’t remove. Testpilot ran its jobs in containers, and GitHub uses virtual machines. My machine did one job at a time, so in the 4-core tests its other cores sat idle. GitHub’s disk is set up to be faster and less safe in a crash, which helps GitHub.
 
