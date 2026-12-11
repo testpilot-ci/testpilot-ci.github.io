@@ -103,6 +103,10 @@ for code, (words, _) in languages.items():
     print(f"{code} has {sum(s in words for s in found)} of {len(found)} texts translated")
 
 for path in out.glob("*.html"):
+    if path.name == "404.html":
+        # It answers for every language, so it offers no other.
+        path.write_text(path.read_text().replace("{{LANGUAGES}}", ""))
+        continue
     page = path.name if path.name in pages else "docs.html"
     path.write_text(finish(path.read_text(), page, "en"))
 
