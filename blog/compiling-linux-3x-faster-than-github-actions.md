@@ -1,8 +1,8 @@
-title: The GitHub Actions lottery
-description: The same GitHub runner built the Linux kernel in 7 minutes or in 10, depending on which chip we got. A rented machine did it in 3.
+title: Compiling the Linux kernel 3x faster than GitHub Actions
+description: GitHub’s runner took 7 minutes or 10, depending on which chip I got. A machine I rented took 3. Here is every run.
 date: 2026-12-10
 author: Alex Gaetano Padula
-data: data/the-github-actions-lottery.csv
+data: data/compiling-linux-3x-faster-than-github-actions.csv
 draft: true
 ---
 
@@ -12,7 +12,7 @@ Feeling slow isn't evidence, so I measured it. I made Testpilot, so read this wi
 
 **The short version**
 
-- A rented 8-core machine built the Linux kernel **3x faster** than GitHub’s runner, for **about a fifth of the cost** of GitHub’s paid one.
+- A rented 8-core machine compiled the Linux kernel **3x faster** than GitHub’s runner, for **about a fifth of the cost** of GitHub’s paid one.
 - With the same 4 cores it was still 1.2x to 1.6x faster.
 - GitHub’s runner isn’t one machine. The same job took from 7 to 10 minutes, depending on which chip I got.
 
@@ -34,7 +34,7 @@ Here is the fair fight, with 4 cores and 16 GB of memory on both.
 
 Some of this is a newer chip. The rest I can’t explain from these tests alone.
 
-## The lottery
+## Not one machine
 
 When you ask GitHub for a runner, you ask for a label such as `ubuntu-24.04`. The label doesn’t say which chip you get. I wrote it down each time, and building the kernel found five.
 
@@ -66,7 +66,7 @@ That’s only while it’s building. Left on all month, the same machine costs o
 
 ## How I tested
 
-GitHub’s numbers are from 15 runs of each test, and mine are from 2 to 5 at each number of cores. Both ran Ubuntu 24.04 and GCC 13.3. I built Linux 6.12.1, PostgreSQL 17.2 with its tests, and Go 1.23.4, and timed only the build. Mine ran on an AMD EPYC 9B45, a `c4d-standard-8-lssd` from Google.
+GitHub’s numbers are from 15 runs of each test, and mine are from 2 to 5 at each number of cores. Both ran Ubuntu 24.04 and GCC 13.3. I built Linux 6.12.1 with its default settings, PostgreSQL 17.2 with its tests, and Go 1.23.4, and timed only the build. Mine ran on an AMD EPYC 9B45, a `c4d-standard-8-lssd` from Google.
 
 There are differences I couldn’t remove. Testpilot ran jobs in containers and GitHub uses virtual machines. My 4-core tests had the rest of an 8-core machine sitting idle. GitHub sets up its disk to be faster and less safe in a crash, which helps GitHub.
 
@@ -78,22 +78,22 @@ Nothing is averaged away. These are all 102 runs, with the fastest first.
 
 | Test | Chip | Seconds, every run |
 |---|---|---|
-| Linux kernel | AMD EPYC 7763 64 cores | 610.3, 631.1 |
-| Linux kernel | AMD EPYC 9V74 80 cores | 447.4 |
+| Linux kernel | AMD EPYC 7763 | 610.3, 631.1 |
+| Linux kernel | AMD EPYC 9V74 | 447.4 |
 | Linux kernel | Intel Xeon 6975P-C | 406.8, 409.6, 416.2, 416.6, 421.4 |
 | Linux kernel | Intel Xeon Platinum 8370C | 600.7, 610.0 |
 | Linux kernel | Intel Xeon Platinum 8573C | 460.8, 531.8, 541.6, 554.3, 571.5 |
-| Postgres | AMD EPYC 7763 64 cores | 130.9, 134.1, 134.2, 146.6 |
-| Postgres | AMD EPYC 9V45 96 cores | 103.7, 106.8 |
-| Postgres | AMD EPYC 9V74 80 cores | 106.3, 109.4, 128.7 |
+| Postgres | AMD EPYC 7763 | 130.9, 134.1, 134.2, 146.6 |
+| Postgres | AMD EPYC 9V45 | 103.7, 106.8 |
+| Postgres | AMD EPYC 9V74 | 106.3, 109.4, 128.7 |
 | Postgres | Intel Xeon 6975P-C | 96.7, 100.1, 102.9, 106.2, 106.3 |
 | Postgres | Intel Xeon Platinum 8573C | 127.5 |
-| Go | AMD EPYC 7763 64 cores | 131.3, 133.4, 134.5, 136.2 |
-| Go | AMD EPYC 9V74 80 cores | 103.7 |
+| Go | AMD EPYC 7763 | 131.3, 133.4, 134.5, 136.2 |
+| Go | AMD EPYC 9V74 | 103.7 |
 | Go | Intel Xeon 6975P-C | 85.7, 87.2, 87.5, 88.0, 88.6, 88.8, 88.8, 89.8, 89.8, 90.4 |
-| Disk | AMD EPYC 7763 64 cores | 33.4 |
-| Disk | AMD EPYC 9V45 96 cores | 34.0, 34.2 |
-| Disk | AMD EPYC 9V74 80 cores | 33.4, 34.0, 34.0, 34.2, 34.3 |
+| Disk | AMD EPYC 7763 | 33.4 |
+| Disk | AMD EPYC 9V45 | 34.0, 34.2 |
+| Disk | AMD EPYC 9V74 | 33.4, 34.0, 34.0, 34.2, 34.3 |
 | Disk | Intel Xeon 6975P-C | 8.1, 8.6, 8.7, 8.8, 8.9, 8.9, 9.6 |
 
 **Testpilot**
@@ -113,7 +113,7 @@ Nothing is averaged away. These are all 102 runs, with the fastest first.
 | Disk | 4 cores | 3.3, 3.3, 3.3, 3.3, 3.3 |
 | Disk | 8 cores | 3.3, 3.3, 3.3, 3.3, 3.3 |
 
-Get them as a [spreadsheet](data/the-github-actions-lottery.csv), or with [what the machine was doing each second](data/the-github-actions-lottery.jsonl). The logs are on GitHub too, for the [first](https://github.com/testpilot-ci/runway/actions/runs/48651628808) and [second](https://github.com/testpilot-ci/runway/actions/runs/48658808003) set of runs.
+Get them as a [spreadsheet](data/compiling-linux-3x-faster-than-github-actions.csv), or with [what the machine was doing each second](data/compiling-linux-3x-faster-than-github-actions.jsonl). The logs are on GitHub too, for the [first](https://github.com/testpilot-ci/runway/actions/runs/48651628808) and [second](https://github.com/testpilot-ci/runway/actions/runs/48658808003) set of runs.
 
 I left out my first runs on Testpilot. I’d set its machine up with a slow disk, so I stopped and started over on a new one. One other run was cut short when I restarted Testpilot by mistake.
 
