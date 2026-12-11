@@ -47,8 +47,6 @@ nav.top .start{background:var(--ink);color:var(--bg);border-color:#0000}
 nav.top .btn.start:hover{background:var(--soft)}
 .btn.solid:hover{background:color-mix(in srgb,var(--blue) 88%,var(--ink))}
 .btn:not(.solid):hover{background:var(--line2)}
-.theme{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--soft);cursor:pointer}
-.theme:hover{color:var(--ink)}
 .brand img{filter:invert(var(--light))}
 .gh{display:grid;place-items:center;width:32px;height:32px;color:var(--soft);transition:color .15s}
 .gh:hover{color:var(--ink)}
@@ -72,13 +70,11 @@ footer .legal{margin-top:20px;font-size:13px}
 footer .chat{justify-content:space-between;margin-bottom:28px;font-size:16px;color:var(--soft)}
 footer .discord{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel2);color:var(--ink);font-size:14px;font-weight:500}
 footer .discord:hover{background:var(--line2)}
-/* The menus for the language and the version of the docs. A list that does
+/* The menu for the version of the docs. A list that does
    not fit scrolls, and fades until its end is reached. */
 .pick{position:relative}
 .pick summary{display:flex;align-items:center;list-style:none;cursor:pointer}
 .pick summary::-webkit-details-marker{display:none}
-.lang summary{justify-content:center;width:32px;height:32px;color:var(--soft);transition:color .15s}
-.lang summary:hover,.lang[open] summary{color:var(--ink)}
 .pick>div{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:5;width:156px;overflow:hidden;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .pick>div::after{content:"";position:absolute;inset:auto 5px 0 0;height:72px;background:linear-gradient(#0000,var(--panel) 92%);pointer-events:none;transition:opacity .2s}
 .pick>div.end::after{opacity:0}
@@ -96,11 +92,22 @@ footer .discord:hover{background:var(--line2)}
 
 footer .end{display:flex;align-items:center;gap:22px;margin-left:auto;flex-wrap:wrap}
 @media(max-width:600px){footer .end{margin-left:0}}
+/* The language and light or dark, each a select with its sign inside. */
+footer .two{flex-wrap:nowrap;align-items:flex-start;gap:16px 40px}
+footer .tools{display:flex;gap:8px;flex:none;margin-inline-start:auto}
+@media(max-width:700px){footer .two{flex-wrap:wrap}footer .tools{margin-inline-start:0}}
+.sel{position:relative;display:inline-flex;align-items:center;height:32px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel2);color:var(--ink);transition:background .15s}
+.sel:hover{background:var(--line2)}
+.sel svg{position:absolute;inset-inline-start:10px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.sel .chev{inset-inline:auto 8px;width:12px;height:12px;color:var(--mute)}
+.sel select{appearance:none;height:100%;padding-inline:34px 28px;border:0;border-radius:inherit;background:none;color:inherit;font:500 14px var(--sans);cursor:pointer}
+.sel .moon,[data-theme=dark] .sel .sun{display:none}
+[data-theme=dark] .sel .moon{display:block}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
 @media(max-width:1144px){body::before{border:0}}
-@media(max-width:860px){nav.top .wrap{gap:8px}nav.top .theme{margin-inline-start:auto}.burger{display:grid}.links{display:none}.links:popover-open{display:grid;align-items:stretch;position:fixed;inset:68px 0 auto;width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}}
+@media(max-width:860px){nav.top .wrap{gap:8px}nav.top .gh{margin-inline-start:auto}.burger{display:grid}.links{display:none}.links:popover-open{display:grid;align-items:stretch;position:fixed;inset:68px 0 auto;width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}}
 @media(max-width:600px){.code .cap{font-size:11px;overflow-wrap:anywhere}.copy{flex:none}pre{font-size:12px}nav.top .start{display:none}table{font-size:14px}}
 
 /* The question about analytics. */
