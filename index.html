@@ -64,8 +64,8 @@ nav.top .links a:hover{background:var(--panel2)}
 .lane{display:grid;grid-template-columns:76px minmax(0,1fr) 92px;gap:16px;align-items:center;font-size:14px}
 .lane+.lane{margin-top:10px}
 .lane i{height:24px;border-radius:var(--r);background:var(--panel2);overflow:hidden}
-.lane u{display:block;height:100%;background:var(--green);width:calc(100%*var(--t))}
-.lane+.lane u{background:color-mix(in srgb,var(--ink) 38%,var(--bg));width:calc(33.3%*var(--t))}
+.lane u{display:block;height:100%;background:var(--blue);width:calc(100%*var(--t))}
+.lane+.lane u{background:var(--github);width:calc(33.3%*var(--t))}
 .lane b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fine{padding:14px 20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .fine a{color:var(--ink);text-underline-offset:3px}
@@ -98,7 +98,7 @@ nav.top .start:hover{background:var(--soft)}
 
 .maker{margin-top:28px}
 .maker div{display:flex;gap:4px;margin-top:8px;padding:4px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel)}
-.maker div:focus-within{border-color:var(--green)}
+.maker div:focus-within{border-color:var(--blue)}
 .maker input{flex:1;padding:0 12px;border:0;background:none;color:var(--ink);font:16px var(--sans);outline:0}
 .maker input::placeholder{color:var(--mute)}
 .maker p:not(.label){display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--soft);font-size:14px}
@@ -108,7 +108,7 @@ nav.top .start:hover{background:var(--soft)}
 .row{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;font-size:14px}
 .row+.label{margin-top:24px}
 .row b{font-weight:500}
-.row svg{flex:none;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row svg{flex:none;fill:none;stroke:var(--github);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .row img{flex:none}
 .row .mark{filter:brightness(0) invert(calc(1 - var(--light,0)))}
 .row span{color:var(--mute)}

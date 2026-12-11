@@ -1,8 +1,9 @@
 /* IDEA    plain and exact, at home next to GitHub
-   COLOUR  green, gold, black and white. The greys are black and white, mixed
+   COLOUR  blue, gold, black and white. The greys are black and white,
+           mixed. Green is GitHub's, and only for GitHub
    TYPE    Geist for text, Geist Mono for code
    SIZES   one corner, 6px, and two buttons, 32px and 43px, as on GitHub */
-:root{color-scheme:dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--green:#12b76a;--gold:#daa532;
+:root{color-scheme:dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--blue:#0f7cbf;--github:#0fbf3e;--gold:#daa532;
 --panel:color-mix(in srgb,var(--ink) 4%,var(--bg));--panel2:color-mix(in srgb,var(--ink) 8%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,var(--bg));--line2:color-mix(in srgb,var(--ink) 22%,var(--bg));--mute:color-mix(in srgb,var(--ink) 62%,var(--bg));--soft:color-mix(in srgb,var(--ink) 78%,var(--bg));--r:6px;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=auto]{color-scheme:light dark}
@@ -35,9 +36,9 @@ nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .links a{text-decoration:none;color:var(--mute);white-space:nowrap;padding-block:8px}
 .links a:hover,.links a[aria-current]{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--r);font:500 14px var(--sans);cursor:pointer;background:var(--panel2);color:var(--ink);text-decoration:none;border:1px solid var(--line2);white-space:nowrap;transition:background .15s,border-color .15s}
-.btn.solid{background:var(--green);color:#000;border-color:#0000}
+.btn.solid{background:var(--blue);color:#fff;border-color:#0000}
 .btn.big{height:43px;padding:0 20px;font-size:16px}
-.btn.solid:hover{background:color-mix(in srgb,var(--green) 88%,var(--ink))}
+.btn.solid:hover{background:color-mix(in srgb,var(--blue) 88%,var(--ink))}
 .btn:not(.solid):hover{background:var(--line)}
 .theme{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--soft);cursor:pointer}
 .theme:hover{color:var(--ink)}
@@ -46,7 +47,7 @@ nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 @media(prefers-color-scheme:light){:root[data-theme=auto]{--light:1}}
 .gh{display:grid;place-items:center;width:44px;height:44px;margin:0 -11px 0 -8px;color:var(--soft);transition:color .15s}
 .gh:hover{color:var(--ink)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
