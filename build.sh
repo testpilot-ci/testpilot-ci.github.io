@@ -154,6 +154,9 @@ for po in lang/*.po; do
   cp docs.html "$out/$code/docs.html" && fill "$out/$code/docs.html" "$latest" index,follow "$code"
 done
 
+# One page answers for every address that leads nowhere.
+cp 404.html "$out/"
+
 # The styles and scripts get a new address when they change, so that nobody
 # sees a page with old ones. The menu and the footer are the same on every page.
 NAV=$(cat nav.html) FOOTER=$(cat footer.html) HASH=$(cat style.css ./*.js | sha256sum | cut -c1-8) find "$out" -name '*.html' -exec \
