@@ -52,7 +52,7 @@ nav.top .links a:hover{background:var(--panel2)}
 .ctas{gap:8px;margin-top:28px}
 .hero .ctas{justify-content:center}
 /* The race, on squared paper. */
-.paper{margin-top:clamp(56px,6vw,80px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(var(--panel2) 1px,#0000 1px) 50% 0/16px 16px,linear-gradient(90deg,var(--panel2) 1px,#0000 1px) 50% 0/16px 16px,var(--panel);padding-block:clamp(28px,5vw,56px)}
+.paper{--grid:color-mix(in srgb,var(--line) 55%,var(--bg));margin-top:clamp(56px,6vw,80px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(var(--grid) 1px,#0000 1px) 50% 0/16px 16px,linear-gradient(90deg,var(--grid) 1px,#0000 1px) 50% 0/16px 16px,var(--panel);padding-block:clamp(28px,5vw,56px)}
 .hero+.band{border-top:0}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);text-align:start}
 .race{--t:1;max-width:820px;margin:auto}
@@ -93,7 +93,7 @@ nav.top .start:hover{background:var(--soft)}
 .code .cap{padding:8px 8px 8px 16px}
 .code pre,.swap pre{padding:16px;color:var(--soft)}
 .swap pre{color:var(--mute)}
-.swap pre mark{background:color-mix(in srgb,var(--gold) 28%,var(--bg));color:var(--ink);border-radius:var(--r);padding:1px 4px;margin:0 -4px}
+.swap pre mark{background:color-mix(in srgb,var(--blue) 24%,var(--bg));color:var(--ink);border-radius:var(--r);padding:1px 4px;margin:0 -4px}
 .hint{margin-top:12px;color:var(--mute);font-size:14px}
 
 .maker{margin-top:28px}

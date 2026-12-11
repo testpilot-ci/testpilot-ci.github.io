@@ -1,15 +1,16 @@
 /* IDEA    plain and exact, at home next to GitHub
-   COLOUR  blue, gold, black and white. The greys are black and white,
-           mixed. Green is GitHub's, and only for GitHub
+   COLOUR  blue, black and white, with one pale grey and one deep.
+           Green is GitHub's, and only for GitHub
    TYPE    Geist for text, Geist Mono for code
    SIZES   one corner, 6px, and two buttons, 32px and 43px, as on GitHub */
-:root{color-scheme:dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--blue:#0f7cbf;--github:#0fbf3e;--gold:#daa532;
---panel:color-mix(in srgb,var(--ink) 4%,var(--bg));--panel2:color-mix(in srgb,var(--ink) 8%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,var(--bg));--line2:color-mix(in srgb,var(--ink) 22%,var(--bg));--mute:color-mix(in srgb,var(--ink) 62%,var(--bg));--soft:color-mix(in srgb,var(--ink) 78%,var(--bg));--r:6px;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{color-scheme:dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--blue:#1a6aeb;--github:#0fbf3e;
+--pale:#e7eaf0;--deep:#273854;
+--panel2:light-dark(var(--pale),var(--deep));--panel:color-mix(in srgb,var(--panel2) 35%,var(--bg));--line:var(--panel2);--line2:color-mix(in srgb,var(--panel2) 85%,var(--ink));--soft:light-dark(var(--deep),var(--pale));--mute:color-mix(in srgb,var(--soft) 75%,var(--bg));--r:6px;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=auto]{color-scheme:light dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth;scrollbar-color:var(--mute) var(--bg)}
-::selection{background:var(--gold);color:#000}
+::selection{background:var(--blue);color:#fff}
 ::-webkit-scrollbar{width:10px;height:10px;background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--mute);border:2px solid var(--bg);border-radius:var(--r)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -39,7 +40,7 @@ nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .btn.solid{background:var(--blue);color:#fff;border-color:#0000}
 .btn.big{height:43px;padding:0 20px;font-size:16px}
 .btn.solid:hover{background:color-mix(in srgb,var(--blue) 88%,var(--ink))}
-.btn:not(.solid):hover{background:var(--line)}
+.btn:not(.solid):hover{background:var(--line2)}
 .theme{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--soft);cursor:pointer}
 .theme:hover{color:var(--ink)}
 :root[data-theme] .brand img{filter:invert(var(--light,0))}
@@ -54,7 +55,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .code pre{padding:18px 22px;color:var(--soft)}
 .code .cap{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:6px 10px 6px 22px;border-bottom:1px solid var(--line);font:12.5px var(--mono);color:var(--mute)}
 .copy{font:500 14px var(--sans);color:var(--ink);background:var(--panel2);border:1px solid var(--line2);border-radius:var(--r);height:32px;padding:0 12px;cursor:pointer}
-.copy:hover{background:var(--line)}
+.copy:hover{background:var(--line2)}
 
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -66,7 +67,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 footer .legal{margin-top:20px;font-size:13px}
 footer .chat{justify-content:space-between;margin-bottom:28px;font-size:16px;color:var(--soft)}
 footer .discord{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel2);color:var(--ink);font-size:14px;font-weight:500}
-footer .discord:hover{background:var(--line)}
+footer .discord:hover{background:var(--line2)}
 /* The menus for the language and the version of the docs. A list that does
    not fit scrolls, and fades to dark until its end is reached. */
 .pick{position:relative}
