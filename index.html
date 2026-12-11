@@ -30,10 +30,6 @@
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <style>
-/* A few sections stand out, in black or grey. */
-.black{color-scheme:dark;background:var(--bg);color:var(--ink)}
-.grey{background:var(--panel)}
-.grey .card{background:var(--bg)}
 .center{text-align:center}
 .center :is(h1,h2,.lead){margin-inline:auto}
 .center .ctas{justify-content:center}
@@ -185,7 +181,7 @@ jobs:
   </div>
 </section>
 
-<section class="band black" id="agents">
+<section class="band" id="agents">
   <div class="wrap center"><h2>Built for agents</h2></div>
   <div class="cols">
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.700"/></svg><h3>Before they push</h3><p><code>testpilot try</code> runs an agent's work in a fresh machine, with nothing to commit.</p></div>
@@ -201,7 +197,7 @@ jobs:
   </div>
 </section>
 
-<section class="band grey" id="platforms">
+<section class="band" id="platforms">
   <div class="wrap"><div class="center">
     <h2>Pick your platform</h2>
     <p class="lead">The marked lines are all that changes.</p></div>
@@ -239,7 +235,7 @@ jobs:
   </div>
 </section>
 
-<section class="band black" id="safe">
+<section class="band" id="safe">
   <div class="wrap center"><h2>Safe by default</h2></div>
   <div class="cols">
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 12 20 3.500M16 7.500l3 3"/></svg><h3>Keys stay put</h3><p>Jobs never see the key that connects Testpilot to your git service.</p></div>
