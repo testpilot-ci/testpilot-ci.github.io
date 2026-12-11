@@ -32,7 +32,7 @@ pre{margin:0;overflow-x:auto;line-height:1.7}
 nav.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;gap:20px;max-width:1280px;height:68px;padding-inline:clamp(16px,2vw,24px)}
 .brand{display:flex;align-items:center;text-decoration:none;flex:none}
-.brand img{display:block;height:auto}
+.brand img{display:block;height:auto;translate:0 -1.5px}
 /* The links are a row on a wide screen and a menu on a phone. */
 .links{display:flex;align-items:center;position:static;width:auto;height:auto;gap:4px;margin:0 auto 0 8px;padding:0;border:0;background:none;color:inherit;overflow:visible;font-size:14px}
 .burger{display:none;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
