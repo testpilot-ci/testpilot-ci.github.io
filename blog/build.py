@@ -125,7 +125,7 @@ for p in posts:
     if "website" in p:
         name = f'<a href="{esc(p["website"])}" rel="author">{name}</a>'
     side = f'<p><small>Date</small><time datetime="{p["date"]}">{long(p["day"])}</time></p>'
-    side += f'<p><small>Pilot</small><img class="face" src="{p["face"]}" alt="" width="22" height="22">{name}</p><p><small>Reading</small>{p["minutes"]} minute{"s" * (p["minutes"] != 1)}</p>'
+    side += f'<p><small>Author</small><img class="face" src="{p["face"]}" alt="" width="22" height="22">{name}</p><p><small>Reading</small>{p["minutes"]} minute{"s" * (p["minutes"] != 1)}</p>'
     for key, label, text in (("data", "Data", "Every result"), ("code", "Run it yourself", "Get the benchmark")):
         if key in p:
             side += f'<p><small>{label}</small><a href="{esc(p[key])}">{text}</a></p>'
