@@ -5,7 +5,8 @@
 
 A post is a Markdown file that starts with lines such as title: A title, up
 to a line of ---. It needs title, description and date. It can have author,
-image, data, code, updated, and draft: true, which DRAFTS=1 shows.
+website and avatar, which are the author's, image, data, code, updated, and
+draft: true, which DRAFTS=1 shows. Without an image or avatar, one is drawn.
 """
 import html
 import json
@@ -20,7 +21,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import markdown
-from PIL import Image
+from PIL import Image, ImageOps
 
 import art
 
@@ -47,6 +48,10 @@ def read(path):
     picture = Image.open(here / post["image"]).convert("RGB") if "image" in post else art.draw(path.stem)
     picture.save(blog / f"{path.stem}.jpg", quality=86, optimize=True)
     post["size"] = picture.size
+    post.setdefault("author", "Testpilot")
+    face = Image.open(here / post["avatar"]).convert("RGB") if "avatar" in post else art.draw(post["author"])
+    post["face"] = "by-" + re.sub(r"\W+", "-", post["author"].lower()) + ".jpg"
+    ImageOps.fit(face, (96, 96)).save(blog / post["face"], quality=88, optimize=True)
     art.share(picture, post["title"], out / "assets/brand/testpilot-helmet-right-white.png", here / "fonts/Geist.ttf").save(blog / f"{path.stem}-share.jpg", quality=88, optimize=True)
     return post
 
@@ -116,9 +121,11 @@ posts = [read(p) for p in here.glob("*.md") if os.environ.get("DRAFTS") or "\ndr
 posts.sort(key=lambda p: (p["day"], p["name"]), reverse=True)
 
 for p in posts:
-    author = p.get("author", "Testpilot")
+    author, name = p["author"], esc(p["author"])
+    if "website" in p:
+        name = f'<a href="{esc(p["website"])}" rel="author">{name}</a>'
     side = f'<p><small>Date</small><time datetime="{p["date"]}">{long(p["day"])}</time></p>'
-    side += f'<p><small>Pilot</small>{esc(author)}</p><p><small>Reading</small>{p["minutes"]} minute{"s" * (p["minutes"] != 1)}</p>'
+    side += f'<p><small>Pilot</small><img class="face" src="{p["face"]}" alt="" width="22" height="22">{name}</p><p><small>Reading</small>{p["minutes"]} minute{"s" * (p["minutes"] != 1)}</p>'
     for key, label, text in (("data", "Data", "Every result"), ("code", "Run it yourself", "Get the benchmark")):
         if key in p:
             side += f'<p><small>{label}</small><a href="{esc(p[key])}">{text}</a></p>'
@@ -135,7 +142,7 @@ for p in posts:
   </article>
 </main>"""
     updated = p.get("updated", p["date"])
-    who = {"@id": f"{site}/#org"} if author == "Testpilot" else {"@type": "Person", "name": author}
+    who = {"@id": f"{site}/#org"} if author == "Testpilot" else {"@type": "Person", "name": author} | ({"url": p["website"]} if "website" in p else {})
     data = [org, {"@type": "BlogPosting", "headline": p["title"], "description": p["description"], "image": [f"{site}/blog/{p['name']}-share.jpg", f"{site}/blog/{p['name']}.jpg"],
                   "datePublished": p["date"], "dateModified": updated, "author": who, "publisher": {"@id": f"{site}/#org"}, "mainEntityOfPage": p["url"], "timeRequired": f"PT{p['minutes']}M", "inLanguage": "en"},
             trail(("Blog", f"{site}/blog/"), (p["title"], p["url"]))]
