@@ -67,6 +67,9 @@ msgstr "La máquina se elimina y arranca la siguiente."
 msgid "Built for the agentic era"
 msgstr "Hecho para la era de los agentes"
 
+msgid "And the scale it requires."
+msgstr "Y la escala que exige."
+
 msgid "Before they push"
 msgstr "Antes de subir nada"
 
