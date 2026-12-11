@@ -428,7 +428,7 @@ msgid "Compiling the Linux kernel"
 msgstr "Compilando el kernel de Linux"
 
 msgid "3x faster"
-msgstr "3 veces más rápido"
+msgstr "3x más rápido"
 
 msgid "5:55 to go"
 msgstr "faltan 5:55"
