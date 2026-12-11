@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Testpilot">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -26,39 +26,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <style>
-.cover{position:relative;z-index:2;padding-block:clamp(56px,8vw,96px) clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
-
-
-.cover .wrap{position:relative}
-.docs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(32px,5vw,72px);padding-block:48px 96px}
-.toc{position:sticky;top:84px;align-self:start;display:grid;gap:2px;font-size:14px}
-.toc a{text-decoration:none;color:var(--mute);padding:7px 12px;border-left:1px solid var(--line)}
-.toc a:hover{color:var(--ink)}
-.toc a.on{color:var(--ink);border-left-color:#fff}
-article{max-width:720px}
-article section{padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid var(--line)}
-article section:last-child{border-bottom:0;margin-bottom:0}
-article h2{font-size:clamp(26px,3vw,32px)}
-article p,article li{color:var(--soft);font-size:16.5px;line-height:1.7}
-article p{margin-top:16px}
-article ol{margin:16px 0 0;padding-left:22px}
-article li+li{margin-top:10px}
-article .card{margin-top:22px}
-article h3{margin-top:32px}
-article .card{position:relative}
-article .card pre{padding:18px 22px;margin-right:84px;color:var(--soft)}
-article .copy{position:absolute;top:10px;right:10px;background:var(--panel);opacity:0;transition:opacity .15s}
+/* The topics on the left, the words, and what is on this page on the right. */
+body::before{display:none}
+html{scroll-padding-top:92px}
+.docs{display:grid;grid-template-columns:208px minmax(0,720px) 176px;justify-content:space-between;gap:clamp(32px,4vw,64px);max-width:1280px;margin:auto;padding-inline:clamp(16px,2vw,24px)}
+.toc,.here{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 68px);overflow-y:auto;scrollbar-width:none;padding-block:40px;font-size:14px;line-height:20px}
+.toc{margin-inline-start:-10px;display:grid;gap:2px;min-height:calc(100vh - 68px);align-content:start;padding-inline-end:16px;border-inline-end:1px solid var(--line)}
+:is(.toc,.here) a{display:block;text-decoration:none;color:var(--mute)}
+:is(.toc,.here) a:hover{color:var(--ink)}
+:is(.toc,.here) a.on{color:var(--link)}
+.toc a{padding:6px 10px;border-radius:var(--r);color:var(--soft)}
+.toc a:hover{background:var(--panel)}
+.toc a.on{background:var(--panel);font-weight:500}
+.here b{display:block;margin-bottom:8px;font-weight:500}
+.here a{padding-block:5px}
+.here.none{visibility:hidden}
+article{min-width:0;padding-block:40px 96px}
+article h1{font-size:clamp(32px,4vw,40px);letter-spacing:-.03em}
+article .lead{margin-top:8px}
+article section{margin-top:48px;padding-top:48px;border-top:1px solid var(--line)}
+article h2{font-size:28px}
+article h3{margin-top:40px}
+article h3 a{margin-inline-start:8px;color:var(--mute);text-decoration:none;opacity:0}
+article h3:hover a,article h3 a:focus-visible{opacity:1}
+article p,article li{color:var(--soft);line-height:1.65}
+article p{margin-top:12px}
+article :is(p,li) a{color:var(--link);text-decoration:none}
+article :is(p,li) a:hover{text-decoration:underline}
+article a code{color:inherit}
+article ol{margin:12px 0 0;padding-inline-start:22px}
+article li+li{margin-top:8px}
+article .card{position:relative;margin-top:16px}
+article .card pre{padding:16px;margin-inline-end:72px;font-size:13px;color:var(--ink)}
+article .copy{position:absolute;top:8px;inset-inline-end:8px;opacity:0;transition:opacity .15s}
 article .card:hover .copy,article .copy:focus-visible{opacity:1}
 @media(hover:none){article .copy{opacity:1}}
-article table{margin-top:22px;font-size:14.5px}
+article .scroll{margin-top:16px}
+article table{font-size:14px}
+article td{padding-block:11px}
 article :is(td,a) code{white-space:nowrap}
-.title{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px}
-.ver summary{gap:8px;height:38px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;font-size:15px;color:var(--ink)}
-.ver summary:hover{border-color:#777}
+article td:first-child code{padding:0;border:0;background:none}
+.title{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}
+.ver summary{gap:8px;height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel2);font-size:14px;font-weight:500}
+.ver summary:hover{background:var(--line2)}
 .ver summary path{fill:none;stroke:currentColor;stroke-width:1.5}
 .ver>div{inset-inline:0 auto}
-@media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:140px}.toc{top:60px;z-index:1;display:flex;align-self:auto;overflow-x:auto;gap:4px;border-bottom:1px solid var(--line);padding-block:10px;background:#000}.toc a{flex:none;border:0;white-space:nowrap;padding:8px 10px}.toc a.on{background:var(--panel2);border-radius:8px}}
+@media(max-width:1080px){.docs{grid-template-columns:184px minmax(0,1fr)}.here{display:none}}
+@media(max-width:800px){.docs{grid-template-columns:minmax(0,1fr);gap:0}html{scroll-padding-top:140px}.toc{z-index:4;display:flex;min-height:0;overflow-x:auto;margin-inline:calc(-1*clamp(16px,2vw,24px));padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:var(--bg)}.toc a{flex:none;white-space:nowrap}}
 @media(max-width:600px){article .card pre{margin:0;padding:14px 16px;font-size:12px}article .copy{display:none}article tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}article td{display:block;padding:3px 0;border:0}}
 </style>
 </head>
@@ -73,25 +89,24 @@ article :is(td,a) code{white-space:nowrap}
       <a href="docs.html" aria-current="page">Docs</a>
       <a href="blog/">Blog</a>
     </div>
+    <button class="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><circle cx="8" cy="8" r="6.300" fill="none" stroke="currentColor" stroke-width="1.300"/><path d="M8 1.700a6.300 6.300 0 0 1 0 12.600z" fill="currentColor"/></svg></button>
     {{LANGUAGES}}
     <a class="gh" href="https://github.com/testpilot-ci/testpilot" aria-label="Testpilot on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+    <a class="btn start" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
 
-<header class="cover">
-  <div class="wrap">
-    <div class="title"><h1>Documentation</h1>{{MENU}}</div>
-    <p class="lead">Run <code>testpilot help</code> to read these in your terminal.</p>
-  </div>
-</header>
-
-<div class="wrap docs">
+<div class="docs">
   <nav class="toc" id="toc" aria-label="Sections">{{TOC}}</nav>
 
   <article>
+    <div class="title"><h1>Documentation</h1>{{MENU}}</div>
+    <p class="lead">Run <code>testpilot help</code> to read these in your terminal.</p>
 {{DOCS}}
   </article>
+
+  <aside class="here"><b>On this page</b><nav></nav></aside>
 </div>
 
 <footer>
@@ -118,13 +133,29 @@ article :is(td,a) code{white-space:nowrap}
 {
   document.querySelectorAll('article .code').forEach(c => c.append(document.getElementById('copy').content.cloneNode(true)));
 
-  const links = [...document.querySelectorAll('#toc a')];
-  const spy = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) {
-      links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  // The lists at the sides follow the page as it scrolls.
+  const here = document.querySelector('.here'), sections = [...document.querySelectorAll('article section')];
+  const link = (h, text) => Object.assign(document.createElement('a'), {href: '#' + h.id, textContent: text});
+  const heads = [...document.querySelectorAll('article h3[id]')].map(h => ({id: h.id, name: h.textContent, h}));
+  heads.forEach(x => x.h.append(Object.assign(link(x.h, '#'), {ariaLabel: x.name})));
+  let now;
+  const follow = () => {
+    const end = innerHeight + scrollY > document.documentElement.scrollHeight - 4;
+    const passed = list => list.findLast(e => e.getBoundingClientRect().top < (end ? innerHeight : 140));
+    const s = passed(sections) ?? sections[0];
+    if (s !== now) {
+      now = s;
+      document.querySelectorAll('#toc a').forEach(a => a.classList.toggle('on', a.hash === '#' + s.id));
+      const toc = document.getElementById('toc'), on = toc.querySelector('.on');
+      if (toc.scrollWidth > toc.clientWidth) toc.scrollTo({left: on.offsetLeft - 16});
+      here.querySelector('nav').replaceChildren(...heads.filter(x => s.contains(x.h)).map(x => link(x.h, x.name)));
+      here.classList.toggle('none', !here.querySelector('a'));
     }
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  document.querySelectorAll('article section').forEach(s => spy.observe(s));
+    const h = passed([...s.querySelectorAll('h3[id]')]);
+    here.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + h?.id));
+  };
+  addEventListener('scroll', follow, {passive: true});
+  follow();
 }
 </script>
 </body>

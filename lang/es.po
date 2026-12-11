@@ -453,3 +453,24 @@ msgstr "Una insignia para tu proyecto"
 
 msgid "Start with one machine"
 msgstr "Empieza con una máquina"
+
+msgid "On this page"
+msgstr "En esta página"
+
+msgid "One blue and two greys, with white and black. Click one to copy it."
+msgstr "Un azul y dos grises, con blanco y negro. Haz clic en uno para copiarlo."
+
+msgid "Blue"
+msgstr "Azul"
+
+msgid "Light grey"
+msgstr "Gris claro"
+
+msgid "Dark grey"
+msgstr "Gris oscuro"
+
+msgid "White"
+msgstr "Blanco"
+
+msgid "Black"
+msgstr "Negro"

@@ -16,8 +16,9 @@ tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
 # render turns help text into HTML. Indented blocks become code, or tables
 # if they have columns. Numbered blocks become lists, short lines on their
 # own become headings, and the rest becomes paragraphs.
-render() {
-  awk -v RS= '
+render() { # id
+  awk -v RS= -v id="$1" '
+    function slug(s) { s = tolower(s); gsub(/[^a-z0-9]+/, "-", s); return s }
     # mark sets names of files, settings and commands apart from the words
     # around them, and links each help topic.
     function mark(s,   out, w, t) {
@@ -61,7 +62,7 @@ render() {
         for (i = 1; i <= n; i++) { s = l[i]; sub(/^    /, "", s); printf "%s%s", (i > 1 ? "\n" : ""), esc(s) }
         printf "</pre></div>\n"
       } else if (n == 1 && length($0) < 40 && $0 !~ /[.:]$/) {
-        printf "<h3>%s</h3>\n", esc($0)
+        printf "<h3 id=\"%s-%s\">%s</h3>\n", id, slug($0), esc($0)
       } else {
         s = $0; gsub(/\n/, " ", s); printf "<p>%s</p>\n", mark(s)
       }
@@ -69,7 +70,7 @@ render() {
 }
 
 section() { # id title
-  printf '<section id="%s"><h2>%s</h2>\n<!--help-->%s<!--/help-->\n</section>\n' "$1" "$2" "$(render)"
+  printf '<section id="%s"><h2>%s</h2>\n<!--help-->%s<!--/help-->\n</section>\n' "$1" "$2" "$(render "$1")"
 }
 
 # docs writes the table of contents and the docs of one binary to files.

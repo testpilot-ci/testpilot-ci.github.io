@@ -16,8 +16,7 @@
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Testpilot">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","description":"Turn any machine into a CI runner for GitHub Actions, GitLab, Forgejo or your own git service. Every job starts clean on Linux, Windows or macOS. Free and open source.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
 </script>
@@ -29,18 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <style>
-/* Thin lines mark the edges of the page, all the way down. */
-:root{--w:1144px}
-body::before{content:"";position:fixed;inset:0;z-index:-1;width:min(var(--w),100%);margin-inline:auto;border-inline:1px solid var(--line);pointer-events:none}
-.wrap{max-width:var(--w);padding-inline:clamp(16px,4vw,48px)}
-nav.top .wrap{max-width:1280px;height:68px;gap:20px;padding-inline:clamp(16px,2vw,24px)}
-nav.top .links{margin:0 auto 0 8px;gap:4px}
-nav.top .links a{padding:4px 8px;color:var(--ink);border-radius:var(--r)}
-nav.top .links a:hover{background:var(--panel2)}
-.lang,.gh{margin:0!important}
-.lang summary,.gh{width:32px;height:32px}
-.lang>div{inset-inline-end:0!important}
 .band{padding-block:clamp(64px,8vw,112px);background:none}
 .center{text-align:center}
 .center :is(h1,h2,.lead){margin-inline:auto}
@@ -50,13 +39,11 @@ nav.top .links a:hover{background:var(--panel2)}
 .hero{padding-top:clamp(56px,7vw,88px);text-align:center}
 .hero h1{margin-inline:auto;font-size:clamp(38px,5vw,56px);line-height:1.1;letter-spacing:-.035em;max-width:14ch}
 .hero .lead{margin-inline:auto;max-width:34em}
-.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;margin-inline-end:-2px}
-.btn.big svg{width:20px;height:20px}
 .ctas{gap:8px;margin-top:28px}
 .hero .ctas{justify-content:center}
 /* The race, on squares like a year of commits. */
 .paper{position:relative;margin-top:clamp(56px,6vw,80px);border-block:1px solid var(--line);background:var(--panel);padding-block:clamp(40px,5vw,64px)}
-.paper::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--line) 90%,var(--ink));mask:url(/assets/squares.svg) top center}
+.paper::before{content:"";position:absolute;inset:0;background:var(--line);mask:url(/assets/squares.svg) top center}
 .paper .wrap{position:relative}
 .hero+.band{border-top:0}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);text-align:start}
@@ -84,8 +71,6 @@ nav.top .links a:hover{background:var(--panel2)}
 .cols>div+div{border-inline-start:1px solid var(--line)}
 .cols p{margin-top:8px;color:var(--mute);font-size:16px;line-height:1.5}
 .cols code{white-space:nowrap}
-nav.top .start{background:var(--ink);color:var(--bg);border-color:#0000}
-nav.top .start:hover{background:var(--soft)}
 .cols b.no{display:block;margin-bottom:20px;font:500 14px var(--mono);color:var(--mute)}
 .ico{display:block;width:24px;height:24px;margin-bottom:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
@@ -118,9 +103,8 @@ nav.top .start:hover{background:var(--soft)}
 .row .mark{filter:brightness(0) invert(calc(1 - var(--light,0)))}
 .row span{color:var(--mute)}
 @media(max-width:900px){.split,.cols,.cols.four{grid-template-columns:minmax(0,1fr)}.cols>div+div{border-inline-start:0;border-top:1px solid var(--line)}.cols>div{padding-block:24px}}
-@media(max-width:600px){.swap pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav.top .start{display:none}nav.top .theme{margin-inline-start:auto}nav.top .wrap{gap:8px}}
+@media(max-width:600px){.swap pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}}
 </style>
-<script>document.documentElement.dataset.theme = localStorage.theme || 'auto'</script>
 </head>
 <body>
 
@@ -328,11 +312,6 @@ jobs:
 <script src="copy.js"></script>
 <script src="race.js"></script>
 <script>
-// Light or dark, as the computer is until someone picks one.
-document.querySelector('.theme').onclick = () => {
-  const root = document.documentElement, dark = getComputedStyle(root).getPropertyValue('--light').trim() !== '1';
-  root.dataset.theme = localStorage.theme = dark ? 'light' : 'dark';
-};
 {
   // One pool file for every system. Only the marked lines change. Apple
   // devices and browsers run inside other machines, so they show a workflow
