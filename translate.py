@@ -19,7 +19,7 @@ right_to_left = {"ar", "fa", "he", "ur"}
 
 # Code, drawings, the help and anything marked translate="no" are left alone.
 skip = re.compile(r'(<!--help-->.*?<!--/help-->|<(script|style|pre|svg)\b.*?</\2>|<(\w+)[^>]* translate="no".*?</\3>)', re.S)
-text = re.compile(r"(<(title|h[1-3]|p|li|td|a|b|button|span|option)\b[^>]*>)(.*?)(</\2>)", re.S)
+text = re.compile(r"(<(title|h[1-3]|p|li|td|a|b|button|span)\b[^>]*>)(.*?)(</\2>)", re.S)
 attribute = re.compile(r'((?:aria-label|(?:name="description"|property="og:(?:title|description)") content)=")([^"]*)(")')
 
 
@@ -73,15 +73,15 @@ def finish(html, page, here):
         options = ""
         for code, name in names.items():
             folder = "" if code == "en" else code + "/"
-            now = " selected" if code == here else ""
-            options += f'<option value="{up}{folder}{page}" lang="{code}"{now}>{name}</option>'
+            now = ' aria-current="true"' if code == here else ""
+            options += f'<a href="{up}{folder}{page}" lang="{code}"{now} onclick="this.hash=location.hash">{name}</a>'
             url = f"{site}/{folder}{'' if page == 'index.html' else page}"
             links += f'<link rel="alternate" hreflang="{code}" href="{url}">\n'
             if code == "en":
                 links += f'<link rel="alternate" hreflang="x-default" href="{url}">\n'
         sign = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>'
         chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.500 6 7.500 9 4.500"/></svg>'
-        menu = f'<label class="sel" translate="no">{sign}<select aria-label="Language" onchange="location=this.value+location.hash">{options}</select>{chev}</label>'
+        menu = f'<details class="pick sel" translate="no"><summary aria-label="Language">{sign}{names[here]}{chev}</summary><div><nav>{options}</nav></div></details>'
     return html.replace("{{LANGUAGES}}", menu).replace("</head>", links + "</head>", 1)
 
 

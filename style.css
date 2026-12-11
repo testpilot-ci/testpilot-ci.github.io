@@ -83,25 +83,26 @@ footer .discord:hover{background:var(--line2)}
 .pick nav::-webkit-scrollbar-track{margin:8px 0}
 .pick nav::-webkit-scrollbar-thumb{background:var(--mute);border:0;border-radius:var(--r)}
 @supports not selector(::-webkit-scrollbar){.pick nav{scrollbar-width:thin;scrollbar-color:var(--mute) transparent}}
-.pick nav a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--r);color:var(--soft);font-size:14px;line-height:20px;text-decoration:none}
-.pick nav a:hover{background:var(--panel2);color:var(--ink)}
-.pick nav a[aria-current]{color:var(--ink)}
-.pick nav a[aria-current]::after{content:"";width:6px;height:11px;margin:-4px 4px 0 auto;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pick nav :is(a,button){display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--r);color:var(--soft);font-size:14px;line-height:20px;text-decoration:none}
+.pick nav :is(a,button):hover{background:var(--panel2);color:var(--ink)}
+.pick nav [aria-current]{color:var(--ink)}
+.pick nav [aria-current]::after{content:"";width:6px;height:11px;margin:-4px 4px 0 auto;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pick nav b{margin-inline-start:auto;font-size:11px;color:var(--mute);font-weight:400}
 .pick nav a:has(b)::after{margin-inline-start:2px}
 
-footer .end{display:flex;align-items:center;gap:22px;margin-left:auto;flex-wrap:wrap}
-@media(max-width:600px){footer .end{margin-left:0}}
-/* The language and light or dark, each a select with its sign inside. */
+footer .wrap>.end{display:flex;align-items:center;gap:22px;margin-left:auto;flex-wrap:wrap}
+@media(max-width:600px){footer .wrap>.end{margin-left:0}}
+/* The language and light or dark, each a button with its sign inside that
+   opens a list above it. */
 footer .two{flex-wrap:nowrap;align-items:flex-start;gap:16px 40px}
 footer .tools{display:flex;gap:8px;flex:none;margin-inline-start:auto}
 @media(max-width:700px){footer .two{flex-wrap:wrap}footer .tools{margin-inline-start:0}}
-.sel{position:relative;display:inline-flex;align-items:center;height:32px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel2);color:var(--ink);transition:background .15s}
-.sel:hover{background:var(--line2)}
-.sel svg{position:absolute;inset-inline-start:10px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.sel .chev{inset-inline:auto 8px;width:12px;height:12px;color:var(--mute)}
-.sel select{appearance:none;height:100%;padding-inline:34px 28px;border:0;border-radius:inherit;background:none;color:inherit;font:500 14px var(--sans);cursor:pointer}
-.sel option{background:var(--panel);color:var(--ink)}
+.sel summary{gap:8px;height:32px;padding-inline:10px 8px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel2);color:var(--ink);font:500 14px var(--sans);transition:background .15s}
+.sel summary:hover,.sel[open] summary{background:var(--line2)}
+.sel svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sel .chev{width:12px;height:12px;color:var(--mute)}
+.sel>div{top:auto;bottom:calc(100% + 8px)}
+.sel nav button{border:0;background:none;font:14px/20px var(--sans);text-align:start;cursor:pointer}
 .sel .moon,[data-theme=dark] .sel .sun{display:none}
 [data-theme=dark] .sel .moon{display:block}
 footer a{text-decoration:none}
