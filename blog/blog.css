@@ -51,6 +51,17 @@ article>.share small{flex-basis:auto;margin:0 10px 0 0;font-size:15px;color:var(
 .try{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
 article .try p{flex-basis:100%;margin-bottom:8px;color:var(--ink);font-size:clamp(20px,2.2vw,24px);line-height:1.35}
 article .try .btn{text-decoration:none}
+.star svg{margin-inline-end:8px;overflow:visible}
+.star path{fill:#ffd23f;transform-box:fill-box;transform-origin:center}
+.star path+path{opacity:0}
+.star:is(:hover,:focus-visible){border-color:#ffd23f!important}
+@media(prefers-reduced-motion:no-preference){
+.star:is(:hover,:focus-visible) path{animation:twinkle 1s ease-in-out infinite}
+.star:is(:hover,:focus-visible) path+path{animation:spark 1s ease-in-out infinite}
+.star:is(:hover,:focus-visible) path:last-child{animation-delay:.45s}
+}
+@keyframes twinkle{50%{transform:scale(1.18) rotate(14deg);filter:drop-shadow(0 0 5px #ffd23f)}}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:rotate(45deg)}}
 /* The list of posts. */
 .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;margin-top:40px}
 .post{display:block;text-decoration:none}
