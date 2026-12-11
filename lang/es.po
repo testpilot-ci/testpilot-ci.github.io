@@ -25,8 +25,8 @@ msgstr "Testpilot en GitHub"
 msgid "Menu"
 msgstr "Menú"
 
-msgid "Any machine, as a CI runner"
-msgstr "Cualquier máquina, como runner de CI"
+msgid "Your CI, on your own machines"
+msgstr "Tu CI, en tus propias máquinas"
 
 msgid "Get started"
 msgstr "Empezar"
@@ -406,8 +406,8 @@ msgstr "Una compilación desde cero en una máquina de Google con 8 núcleos, co
 msgid "GitHub is a registered trademark of GitHub, Inc. Its name and brand colors are used only to identify it. Testpilot is not affiliated with GitHub or endorsed by it."
 msgstr "GitHub es una marca registrada de GitHub, Inc. Su nombre y los colores de su marca se usan solo para identificarlo. Testpilot no está afiliado a GitHub ni cuenta con su respaldo."
 
-msgid "Run GitHub Actions, GitLab and Forgejo jobs on machines you choose. Every job starts clean."
-msgstr "Ejecuta tareas de GitHub Actions, GitLab y Forgejo en las máquinas que elijas. Cada tarea empieza limpia."
+msgid "Run GitHub Actions, GitLab and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
+msgstr "Ejecuta tareas de GitHub Actions, GitLab y Forgejo en los ordenadores que ya tienes. Cada tarea empieza limpia, sin factura por minuto."
 
 msgid "View on GitHub"
 msgstr "Ver en GitHub"
