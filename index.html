@@ -26,21 +26,17 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <style>
-.band{padding-block:clamp(64px,8vw,112px);background:none}
 .center{text-align:center}
 .center :is(h1,h2,.lead){margin-inline:auto}
 .center .ctas{justify-content:center}
-.lead{font-size:18px;color:var(--mute);margin-top:16px;text-wrap:balance}
 
-.hero{padding-top:clamp(56px,7vw,88px);text-align:center}
-.hero h1{margin-inline:auto;font-size:clamp(38px,5vw,56px);line-height:1.1;letter-spacing:-.035em;max-width:14ch}
-.hero .lead{margin-inline:auto;max-width:34em}
-.ctas{gap:8px;margin-top:28px}
-.hero .ctas{justify-content:center}
+.hero{padding-top:clamp(56px,7vw,88px)}
+.hero h1{max-width:14ch}
+.hero .lead{max-width:34em}
 /* The race, on squares like a year of commits. */
 .paper{position:relative;margin-top:clamp(56px,6vw,80px);border-block:1px solid var(--line);background:var(--panel);padding-block:clamp(40px,5vw,64px)}
 .paper::before{content:"";position:absolute;inset:0;background:var(--line);mask:url(/assets/squares.svg) top center}
@@ -51,7 +47,7 @@
 .race .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
 .race h2{flex:1;min-width:0;font-size:16px;letter-spacing:0}
 .tag{white-space:nowrap;font:500 14px var(--sans);color:var(--ink);opacity:0}
-.race.won .tag{white-space:nowrap;opacity:1;transition:opacity .4s}
+.race.won .tag{opacity:1;transition:opacity .4s}
 .race .in{padding:22px 20px}
 .lane{display:grid;grid-template-columns:76px minmax(0,1fr) 92px;gap:16px;align-items:center;font-size:14px}
 .lane+.lane{margin-top:10px}
@@ -79,10 +75,7 @@
 .tab,.kind{height:32px;padding:0 12px;border-radius:var(--r);border:1px solid #0000;background:none;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
 :is(.tab,.kind):hover{color:var(--ink);background:var(--panel2)}
 .tab[aria-selected="true"],.kind[aria-pressed="true"]{color:var(--ink);background:var(--panel2);border-color:var(--line2)}
-.kinds[hidden]{display:none}
-.code .cap{padding:8px 8px 8px 16px}
-.code pre,.swap pre{padding:16px;color:var(--soft)}
-.swap pre{color:var(--mute)}
+.swap pre{padding:16px;color:var(--mute)}
 .swap pre mark{background:light-dark(color-mix(in srgb,var(--blue) 24%,#fff),color-mix(in srgb,var(--blue) 55%,#000));color:var(--ink);border-radius:var(--r);padding:1px 4px;margin:0 -4px}
 .hint{margin-top:12px;color:var(--mute);font-size:14px}
 
@@ -92,7 +85,6 @@
 .maker input{flex:1;padding:0 12px;border:0;background:none;color:var(--ink);font:16px var(--sans);outline:0}
 .maker input::placeholder{color:var(--mute)}
 .maker p:not(.label){display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--soft);font-size:14px}
-.maker p[hidden]{display:none!important}
 .maker img{border-radius:var(--r)}
 .label{color:var(--mute);font-size:14px}
 .row{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;font-size:14px}
@@ -100,7 +92,7 @@
 .row b{font-weight:500}
 .row svg{flex:none;fill:none;stroke:var(--github);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .row img{flex:none}
-.row .mark{filter:brightness(0) invert(calc(1 - var(--light,0)))}
+.row .mark{filter:brightness(0) invert(calc(1 - var(--light)))}
 .row span{color:var(--mute)}
 @media(max-width:900px){.split,.cols,.cols.four{grid-template-columns:minmax(0,1fr)}.cols>div+div{border-inline-start:0;border-top:1px solid var(--line)}.cols>div{padding-block:24px}}
 @media(max-width:600px){.swap pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}}
@@ -108,25 +100,9 @@
 </head>
 <body>
 
-<nav class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Testpilot home"><img src="assets/testpilot-helmet-right-white.svg" alt="Testpilot" width="127" height="36"></a>
-    <div class="links" id="menu" popover>
-      <a href="#how">How it works</a>
-      <a href="#platforms">Platforms</a>
-      <a href="docs.html">Docs</a>
-      <a href="blog/">Blog</a>
-    </div>
-    <button class="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><circle cx="8" cy="8" r="6.300" fill="none" stroke="currentColor" stroke-width="1.300"/><path d="M8 1.700a6.300 6.300 0 0 1 0 12.600z" fill="currentColor"/></svg></button>
-    {{LANGUAGES}}
-    <a class="gh" href="https://github.com/testpilot-ci/testpilot" aria-label="Testpilot on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
-    <a class="btn start" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
-    <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  </div>
-</nav>
-
+{{NAV}}
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap center">
     <h1>Any machine, as a CI runner</h1>
     <p class="lead">Run GitHub Actions, GitLab and Forgejo jobs on machines you choose. Every job starts clean.</p>
     <div class="ctas">
@@ -291,24 +267,7 @@ jobs:
   </div>
 </section>
 
-<footer>
-  <div class="wrap chat">
-    <span>Join others discussing Testpilot.</span>
-    <a class="discord" href="https://discord.gg/qZnNmYukcK"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
-  </div>
-  <div class="wrap">
-    <span translate="no">© 2026 Testpilot CI</span>
-    <div class="end">
-      <a href="docs.html">Docs</a>
-      <a href="brand.html">Brand</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="https://github.com/testpilot-ci/testpilot">GitHub</a>
-    </div>
-  </div>
-  <div class="wrap legal"><p>GitHub is a registered trademark of GitHub, Inc. Its name and brand colors are used only to identify it. Testpilot is not affiliated with GitHub or endorsed by it.</p></div>
-</footer>
-
-{{CONSENT}}
+{{FOOTER}}
 <script src="copy.js"></script>
 <script src="race.js"></script>
 <script>

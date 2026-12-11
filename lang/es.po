@@ -205,9 +205,6 @@ msgstr "Configuración"
 msgid "Sections"
 msgstr "Secciones"
 
-msgid "Home"
-msgstr "Inicio"
-
 msgid "Testpilot privacy"
 msgstr "Privacidad de Testpilot"
 
@@ -270,9 +267,6 @@ msgstr "Copiar insignia"
 
 msgid "<img alt=\"\" height=\"26\"><span>Now paste it into your README.</span>"
 msgstr "<img alt=\"\" height=\"26\"><span>Ahora pégala en tu README.</span>"
-
-msgid "Language"
-msgstr "Idioma"
 
 msgid "GitHub has no public project with a workflow there."
 msgstr "GitHub no tiene ahí un proyecto público con un flujo de trabajo."
@@ -357,39 +351,6 @@ msgstr "Avatar claro"
 
 msgid "Colors"
 msgstr "Colores"
-
-msgid "From the night at the top of our homepage to the morning at the bottom. Click one to copy it."
-msgstr "De la noche al principio de nuestra página de inicio a la mañana al final. Haz clic en uno para copiarlo."
-
-msgid "Space"
-msgstr "Espacio"
-
-msgid "Midnight"
-msgstr "Medianoche"
-
-msgid "Dusk"
-msgstr "Crepúsculo"
-
-msgid "Violet"
-msgstr "Violeta"
-
-msgid "City lights"
-msgstr "Luces de ciudad"
-
-msgid "Altitude"
-msgstr "Altitud"
-
-msgid "Sky"
-msgstr "Cielo"
-
-msgid "Horizon"
-msgstr "Horizonte"
-
-msgid "Cloud"
-msgstr "Nube"
-
-msgid "Sun"
-msgstr "Sol"
 
 msgid "Type"
 msgstr "Tipografía"

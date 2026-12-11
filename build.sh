@@ -155,9 +155,11 @@ for po in lang/*.po; do
 done
 
 # The styles and scripts get a new address when they change, so that nobody
-# sees a page with old ones.
-CONSENT=$(cat consent.html) HASH=$(cat style.css ./*.js | sha256sum | cut -c1-8) find "$out" -name '*.html' -exec \
-  perl -pi -e 's/\{\{CONSENT\}\}/$ENV{CONSENT}/; s/((?:href|src)="(?:style\.css|\w+\.js))"/$1?v=$ENV{HASH}"/g' {} +
+# sees a page with old ones. The menu and the footer are the same on every page.
+NAV=$(cat nav.html) FOOTER=$(cat footer.html) HASH=$(cat style.css ./*.js | sha256sum | cut -c1-8) find "$out" -name '*.html' -exec \
+  perl -pi -e 's/\{\{(NAV|FOOTER)\}\}/$ENV{$1}\n/; s/((?:href|src)="(?:style\.css|\w+\.js))"/$1?v=$ENV{HASH}"/g' {} +
+
+find "$out" -name 'docs*.html' -exec sed -i '0,/<a href="docs.html"/s//& aria-current="page"/' {} +
 
 blog/build.py "$out" "$site"
 ./translate.py "$out" "$site"
