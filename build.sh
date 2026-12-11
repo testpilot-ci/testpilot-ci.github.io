@@ -165,12 +165,11 @@ find "$out" -name 'docs*.html' -exec sed -i '0,/<a href="docs.html"/s//& aria-cu
 blog/build.py "$out" "$site"
 ./translate.py "$out" "$site"
 
-today=$(date -u +%F)
 cat >"$out/sitemap.xml" <<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 $(cd "$out" && for f in $(printf '%s\n' {,*/}{index,docs,brand,privacy,users}.html blog/*.html | sort -u); do
-    [ ! -f "$f" ] || echo "  <url><loc>$site/${f%index.html}</loc><lastmod>$today</lastmod></url>"
+    [ ! -f "$f" ] || echo "  <url><loc>$site/${f%index.html}</loc></url>"
   done)
 </urlset>
 XML
