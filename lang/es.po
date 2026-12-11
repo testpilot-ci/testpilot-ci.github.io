@@ -83,7 +83,7 @@ msgid "Docs included"
 msgstr "Documentación incluida"
 
 msgid "An agent can set up a host from <code>testpilot help</code> alone."
-msgstr "Un agente puede preparar un host solo con <code>testpilot help</code>."
+msgstr "Un agente puede preparar un anfitrión solo con <code>testpilot help</code>."
 
 msgid "Unlimited minutes"
 msgstr "Minutos ilimitados"
