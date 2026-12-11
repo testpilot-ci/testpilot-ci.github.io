@@ -87,7 +87,7 @@ def page(name, title, description, image, main, data, kind="website", extra=""):
 </script>
 """
     links = shell[shell.index('<meta name="theme-color"'):shell.index("<style>")]
-    nav = shell[shell.index("<body>"):shell.index("</nav>") + 6].replace('href="blog/"', 'href="blog/" aria-current="page"').replace("{{LANGUAGES}}", '<span class="push"></span>')
+    nav = shell[shell.index("<body>"):shell.index("</nav>") + 6].replace('href="blog/"', 'href="blog/" aria-current="page"').replace("{{LANGUAGES}}", "")
     tail = shell[shell.index("<footer>"):]
     links, nav, tail = (re.sub(r'((?:href|src)=")(?!https?:|/|#|\.\./)', r"\1../", s) for s in (links, nav, tail))
     style = (here / "blog.css").read_text()
@@ -124,22 +124,24 @@ for p in posts:
     author, name = p["author"], esc(p["author"])
     if "website" in p:
         name = f'<a href="{esc(p["website"])}" rel="author">{name}</a>'
-    side = f'<p><small>Date</small><time datetime="{p["date"]}">{long(p["day"])}</time></p>'
-    side += f'<p><small>Author</small><img class="face" src="{p["face"]}" alt="" width="22" height="22">{name}</p><p><small>Reading</small>{p["minutes"]} minute{"s" * (p["minutes"] != 1)}</p>'
-    for key, label, text in (("data", "Data", "Every result"), ("code", "Run it yourself", "Get the benchmark")):
-        if key in p:
-            side += f'<p><small>{label}</small><a href="{esc(p[key])}">{text}</a></p>'
+    side = "".join(f'<p><small>{label}</small><a href="{esc(p[key])}">{text}</a></p>' for key, label, text in (("data", "Data", "Every result"), ("code", "Run it yourself", "Get the benchmark")) if key in p)
     toc = "".join(f'<a href="#{t["id"]}">{t["name"]}</a>' for t in p["toc"])
     w, h = p["size"]
-    main = f"""<main class="wrap log">
-  <aside>{side}{share(p)}{f'<nav aria-label="Sections">{toc}</nav>' if toc else ""}</aside>
-  <article>
+    main = f"""<main class="wrap post">
+  <header>
+    <p class="when"><time datetime="{p["date"]}">{long(p["day"])}</time><span>{p["minutes"]} minute read</span></p>
     <h1>{esc(p["title"])}</h1>
     <p class="lead">{esc(p["description"])}</p>
-    <img class="lede" src="{p["name"]}.jpg" alt="" width="{w}" height="{h}" fetchpriority="high">
+    <p class="by"><img class="face" src="{p["face"]}" alt="" width="32" height="32">{name}</p>
+  </header>
+  <img class="lede" src="{p["name"]}.jpg" alt="" width="{w}" height="{h}" fetchpriority="high">
+  <div class="log">
+  <article>
 {p["body"]}
     {share(p)}
   </article>
+  <aside>{f'<nav aria-label="Sections"><b>On this page</b>{toc}</nav>' if toc else ""}{side}{share(p)}</aside>
+  </div>
 </main>"""
     updated = p.get("updated", p["date"])
     who = {"@id": f"{site}/#org"} if author == "Testpilot" else {"@type": "Person", "name": author} | ({"url": p["website"]} if "website" in p else {})
@@ -150,8 +152,8 @@ for p in posts:
     page(p["name"], p["title"], p["description"], f"{site}/blog/{p['name']}-share.jpg", main, data, "article", extra)
 
 lazy = ' loading="lazy"'
-cards = "".join(f'<a class="post" href="{p["name"]}.html"><img src="{p["name"]}.jpg" alt="" width="{p["size"][0]}" height="{p["size"][1]}"{lazy if i else ""}><time datetime="{p["date"]}">{long(p["day"])}</time><h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p></a>\n' for i, p in enumerate(posts))
-main = f'<main class="wrap list">\n  <h1>Blog</h1>\n  <div class="posts">\n{cards or "<p>The first post is on its way.</p>"}</div>\n</main>'
+cards = "".join(f'<a class="item" href="{p["name"]}.html"><img src="{p["name"]}.jpg" alt="" width="{p["size"][0]}" height="{p["size"][1]}"{lazy if i else ""}><div><time datetime="{p["date"]}">{long(p["day"])}</time><h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p><p class="by"><img class="face" src="{p["face"]}" alt="" width="24" height="24">{esc(p["author"])}</p></div></a>\n' for i, p in enumerate(posts))
+main = f'<main class="list">\n  <div class="wrap"><h1>Blog</h1></div>\n{cards or "<p class=wrap>The first post is on its way.</p>"}</main>'
 data = [org, {"@type": "Blog", "name": "Testpilot blog", "description": about, "url": f"{site}/blog/", "publisher": {"@id": f"{site}/#org"}, "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": p["date"]} for p in posts]}]
 page("index", "Testpilot blog", about, f"{site}/blog/{posts[0]['name']}-share.jpg" if posts else f"{site}/assets/og.png", main, data)
 

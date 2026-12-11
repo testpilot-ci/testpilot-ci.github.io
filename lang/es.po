@@ -25,8 +25,8 @@ msgstr "Testpilot en GitHub"
 msgid "Menu"
 msgstr "Menú"
 
-msgid "Any machine, as a CI runner."
-msgstr "Cualquier máquina, como runner de CI."
+msgid "Any machine, as a CI runner"
+msgstr "Cualquier máquina, como runner de CI"
 
 msgid "Get started"
 msgstr "Empezar"
@@ -40,35 +40,32 @@ msgstr "Testpilot no es otra CI. Tus flujos de trabajo, registros y comprobacion
 msgid "Copy"
 msgstr "Copiar"
 
-msgid "One loop."
-msgstr "Un solo ciclo."
-
 msgid "Ask"
 msgstr "Pedir"
 
-msgid "your git service for a runner good for one job."
-msgstr "a tu servicio git un runner para una sola tarea."
+msgid "Testpilot asks your git service for a runner that does one job."
+msgstr "Testpilot pide a tu servicio git un runner para una sola tarea."
 
 msgid "Boot"
 msgstr "Arrancar"
 
-msgid "a clean container or virtual machine."
-msgstr "un contenedor o una máquina virtual limpios."
+msgid "It starts a clean container or virtual machine."
+msgstr "Inicia un contenedor o una máquina virtual limpia."
 
 msgid "Run"
 msgstr "Ejecutar"
 
-msgid "the job the runner picks up."
-msgstr "la tarea que recibe el runner."
+msgid "The runner picks up your job and runs it."
+msgstr "El runner recoge tu tarea y la ejecuta."
 
 msgid "Destroy"
 msgstr "Destruir"
 
-msgid "the machine, and begin again."
-msgstr "la máquina y volver a empezar."
+msgid "It deletes the machine, then starts again."
+msgstr "Elimina la máquina y vuelve a empezar."
 
-msgid "Built for agents."
-msgstr "Hecho para agentes."
+msgid "Built for agents"
+msgstr "Hecho para agentes"
 
 msgid "Before they push"
 msgstr "Antes de subir nada"
@@ -82,8 +79,8 @@ msgstr "En paralelo"
 msgid "One line sets how many jobs run at once, so agents don't wait for each other."
 msgstr "Una línea define cuántas tareas se ejecutan a la vez, así los agentes no se esperan entre sí."
 
-msgid "Self-taught"
-msgstr "Autodidacta"
+msgid "Docs included"
+msgstr "Documentación incluida"
 
 msgid "The docs ship inside the program, so an agent can set up a host from <code>testpilot help</code> alone."
 msgstr "La documentación viene dentro del programa, así que a un agente le basta <code>testpilot help</code> para preparar una máquina."
@@ -94,8 +91,8 @@ msgstr "Tu máquina. Minutos ilimitados."
 msgid "Testpilot is free. Run as much as your machine can handle, for as long as you have it."
 msgstr "Testpilot es gratis. Ejecuta todo lo que aguante tu máquina, mientras la tengas."
 
-msgid "Pick your platform."
-msgstr "Elige tu plataforma."
+msgid "Pick your platform"
+msgstr "Elige tu plataforma"
 
 msgid "Platform"
 msgstr "Plataforma"
@@ -130,8 +127,8 @@ msgstr "Simuladores dentro de tus máquinas macOS, sin otro grupo."
 msgid "Android emulators inside virtual machines on a Linux server."
 msgstr "Emuladores de Android en máquinas virtuales de un servidor Linux."
 
-msgid "Safe by default."
-msgstr "Seguro por defecto."
+msgid "Safe by default"
+msgstr "Seguro por defecto"
 
 msgid "Keys stay put"
 msgstr "Tus claves no salen"
@@ -145,14 +142,11 @@ msgstr "Sin puertos abiertos"
 msgid "Testpilot only calls out, so it works behind any firewall or home router."
 msgstr "Testpilot solo hace conexiones de salida, así que funciona detrás de cualquier cortafuegos o router doméstico."
 
-msgid "A black box"
-msgstr "Una caja negra"
+msgid "Everything logged"
+msgstr "Todo queda registrado"
 
 msgid "Every run is logged, <code>testpilot why</code> shows what went wrong, and the machines of failed jobs can be kept."
 msgstr "Cada ejecución se registra, <code>testpilot why</code> muestra qué salió mal, y se pueden conservar las máquinas de las tareas que fallan."
-
-msgid "Ready for takeoff."
-msgstr "Listo para despegar."
 
 msgid "Privacy"
 msgstr "Privacidad"
@@ -211,9 +205,6 @@ msgstr "Configuración"
 msgid "Sections"
 msgstr "Secciones"
 
-msgid "Home"
-msgstr "Inicio"
-
 msgid "Testpilot privacy"
 msgstr "Privacidad de Testpilot"
 
@@ -265,9 +256,6 @@ msgstr "Un Chrome nuevo para cada tarea, en la imagen de Linux con más herramie
 msgid "Join others discussing Testpilot."
 msgstr "Únete a quienes hablan de Testpilot."
 
-msgid "Earn your wings."
-msgstr "Gánate las alas."
-
 msgid "Your badge follows your tests, and only counts jobs that ran on Testpilot."
 msgstr "Tu insignia sigue tus pruebas y solo cuenta las tareas que se ejecutaron en Testpilot."
 
@@ -279,9 +267,6 @@ msgstr "Copiar insignia"
 
 msgid "<img alt=\"\" height=\"26\"><span>Now paste it into your README.</span>"
 msgstr "<img alt=\"\" height=\"26\"><span>Ahora pégala en tu README.</span>"
-
-msgid "Language"
-msgstr "Idioma"
 
 msgid "GitHub has no public project with a workflow there."
 msgstr "GitHub no tiene ahí un proyecto público con un flujo de trabajo."
@@ -367,39 +352,6 @@ msgstr "Avatar claro"
 msgid "Colors"
 msgstr "Colores"
 
-msgid "From the night at the top of our homepage to the morning at the bottom. Click one to copy it."
-msgstr "De la noche al principio de nuestra página de inicio a la mañana al final. Haz clic en uno para copiarlo."
-
-msgid "Space"
-msgstr "Espacio"
-
-msgid "Midnight"
-msgstr "Medianoche"
-
-msgid "Dusk"
-msgstr "Crepúsculo"
-
-msgid "Violet"
-msgstr "Violeta"
-
-msgid "City lights"
-msgstr "Luces de ciudad"
-
-msgid "Altitude"
-msgstr "Altitud"
-
-msgid "Sky"
-msgstr "Cielo"
-
-msgid "Horizon"
-msgstr "Horizonte"
-
-msgid "Cloud"
-msgstr "Nube"
-
-msgid "Sun"
-msgstr "Sol"
-
 msgid "Type"
 msgstr "Tipografía"
 
@@ -433,11 +385,11 @@ msgstr "Deja el logo como está, sin estirarlo ni añadir colores o efectos."
 msgid "Don't use it as your own logo, or in a way that says we made or approved your work."
 msgstr "No lo uses como tu propio logo ni de forma que diga que hicimos o aprobamos tu trabajo."
 
-msgid "Compiling the Linux kernel."
-msgstr "Compilando el kernel de Linux."
+msgid "Compiling the Linux kernel"
+msgstr "Compilando el kernel de Linux"
 
 msgid "3x faster"
-msgstr "3 veces más rápido"
+msgstr "3x más rápido"
 
 msgid "5:55 to go"
 msgstr "faltan 5:55"
@@ -447,3 +399,39 @@ msgstr "Una compilación desde cero en una máquina de Google con 8 núcleos, co
 
 msgid "GitHub is a registered trademark of GitHub, Inc. Its name and brand colors are used only to identify it. Testpilot is not affiliated with GitHub or endorsed by it."
 msgstr "GitHub es una marca registrada de GitHub, Inc. Su nombre y los colores de su marca se usan solo para identificarlo. Testpilot no está afiliado a GitHub ni cuenta con su respaldo."
+
+msgid "Run GitHub Actions, GitLab and Forgejo jobs on machines you choose. Every job starts clean."
+msgstr "Ejecuta tareas de GitHub Actions, GitLab y Forgejo en las máquinas que elijas. Cada tarea empieza limpia."
+
+msgid "View on GitHub"
+msgstr "Ver en GitHub"
+
+msgid "Light or dark"
+msgstr "Claro u oscuro"
+
+msgid "A badge for your project"
+msgstr "Una insignia para tu proyecto"
+
+msgid "Start with one machine"
+msgstr "Empieza con una máquina"
+
+msgid "On this page"
+msgstr "En esta página"
+
+msgid "One blue and two greys, with white and black. Click one to copy it."
+msgstr "Un azul y dos grises, con blanco y negro. Haz clic en uno para copiarlo."
+
+msgid "Blue"
+msgstr "Azul"
+
+msgid "Light grey"
+msgstr "Gris claro"
+
+msgid "Dark grey"
+msgstr "Gris oscuro"
+
+msgid "White"
+msgstr "Blanco"
+
+msgid "Black"
+msgstr "Negro"

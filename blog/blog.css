@@ -1,77 +1,61 @@
-main{padding-block:clamp(40px,6vw,72px) clamp(64px,8vw,104px)}
-.push{margin-left:8px}
-/* A post, with a flight log down its side. */
-.log{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(32px,5vw,64px)}
-.log>aside{position:sticky;top:96px;align-self:start;padding-top:8px;font-size:15px;color:var(--soft)}
-.log>aside p+p{margin-top:18px}
-.log>aside small{display:block;font-size:13px;color:var(--mute)}
-.log>aside .face{margin-inline-end:8px;border-radius:50%;vertical-align:-5px}
-.log>aside a{text-underline-offset:3px;text-decoration-color:#666}
-.log>aside nav{display:grid;gap:2px;margin-top:28px}
-.log>aside nav a{padding:6px 12px;border-left:1px solid var(--line);color:var(--mute);font-size:14px;line-height:1.4;text-decoration:none}
-.log>aside nav a:hover{color:var(--ink);border-left-color:#fff}
-article{max-width:760px}
-article h1{max-width:none;font-size:clamp(38px,5.4vw,64px);letter-spacing:-.035em}
-article .lead{font-size:clamp(18px,1.8vw,21px)}
-.lede{display:block;width:100%;height:auto;margin-top:36px;aspect-ratio:2;object-fit:cover;border-radius:14px}
-article h2{max-width:none;margin-top:56px;font-size:clamp(26px,3vw,34px)}
-article h3{margin-top:36px;font-size:20px}
-article :is(p,li){color:#cfcfcf;font-size:17.5px;line-height:1.7}
-article>p{margin-top:20px}
-article :is(ul,ol){margin:16px 0 0;padding-inline-start:24px}
+/* A post, with what is on the page beside it. */
+html{scroll-padding-top:92px}
+.post{padding-block:clamp(48px,6vw,80px) clamp(64px,8vw,104px)}
+.when{display:flex;gap:16px;margin-bottom:16px;color:var(--mute);font-size:14px}
+.by{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;font-weight:500}
+.by a{text-decoration:none}
+.by a:hover{color:var(--link)}
+.face{border-radius:50%}
+.lede{display:block;width:100%;height:auto;margin-top:40px;aspect-ratio:2.4;object-fit:cover;border-radius:var(--r)}
+.log{display:grid;grid-template-columns:minmax(0,720px) 200px;justify-content:space-between;gap:clamp(32px,5vw,64px);margin-top:clamp(32px,4vw,48px)}
+.log>aside{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 68px);overflow-y:auto;scrollbar-width:none;padding-block:24px;font-size:14px;line-height:20px}
+.log>aside :is(b,small){display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:var(--ink)}
+.log>aside a{color:var(--mute);text-decoration:none}
+.log>aside a:hover{color:var(--ink)}
+.log>aside nav a{display:block;padding-block:5px}
+.log>aside :is(p,.share){margin-top:24px}
+article>p:first-child{margin-top:0}
+article h2{max-width:none;margin-top:56px;font-size:28px}
+article h3{margin-top:36px}
+article :is(p,li){color:var(--soft);font-size:17px;line-height:1.65}
+article>p{margin-top:18px}
+article :is(ul,ol){margin:14px 0 0;padding-inline-start:22px}
 article li+li{margin-top:8px}
-article a{text-underline-offset:3px;text-decoration-color:#777}
+article :is(p,li) a{color:var(--link);text-decoration:none}
+article :is(p,li) a:hover{text-decoration:underline}
 article strong{color:var(--ink);font-weight:600}
-article blockquote{margin:28px 0 0;padding-inline-start:22px;border-inline-start:2px solid #fff}
+article blockquote{margin:28px 0 0;padding-inline-start:20px;border-inline-start:2px solid var(--blue)}
 article blockquote p{color:var(--ink);font-size:20px}
-article .card{position:relative;margin-top:24px}
-article .card .copy{position:absolute;top:10px;inset-inline-end:10px;background:var(--panel)}
-article .scroll{margin-top:24px}
-article th{padding:0 16px 10px 0;border-bottom:1px solid #555;font-weight:500;font-size:14px;text-align:start;color:var(--mute)}
+article .card{position:relative;margin-top:20px}
+article .card pre{padding:16px}
+article .card .copy{position:absolute;top:8px;inset-inline-end:8px}
+article .scroll{margin-top:20px}
+article th{padding:0 16px 10px 0;border-bottom:1px solid var(--line2);font-weight:500;font-size:14px;text-align:start;color:var(--mute)}
 article td{font-variant-numeric:tabular-nums}
-figure{margin:32px 0 0;padding:22px 24px;border:1px solid var(--line2);border-radius:14px}
+figure{margin:28px 0 0;padding:24px;border:1px solid var(--line);border-radius:var(--r)}
 figure svg,figure img{display:block;width:100%;height:auto}
-figcaption{margin-top:14px;color:var(--mute);font-size:14.5px;line-height:1.5}
-.footnote{margin-top:56px;font-size:15px}
+figcaption{margin-top:14px;color:var(--mute);font-size:14px}
 .share{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.share small{flex-basis:100%;margin-bottom:4px;font-size:13px;color:var(--mute)}
-.share a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--soft);transition:color .15s,background .15s}
-.share a:hover{color:#fff;background:#1c1c1c}
-.share .copy{margin-left:6px}
-.log>aside .share{margin-top:24px;margin-left:-7px}
-.log>aside .share small{margin-left:7px}
-.log>aside .share .copy{margin:8px 0 0 7px}
-article>.share{display:none;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
-article>.share small{flex-basis:auto;margin:0 10px 0 0;font-size:15px;color:var(--soft)}
+.share small{flex-basis:100%}
+.share a{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r);color:var(--soft)}
+.share a:first-of-type{margin-inline-start:-7px}
+.share a:hover{background:var(--panel2);color:var(--ink)}
+article>.share{display:none;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
 /* A long list that scrolls, and fades where there is more. */
-.runs{max-height:440px;margin-top:24px;padding:22px 24px;overflow-y:auto;border:1px solid var(--line2);border-radius:14px;-webkit-mask:linear-gradient(#000 calc(100% - 110px),#0000);mask:linear-gradient(#000 calc(100% - 110px),#0000)}
-.runs.end{-webkit-mask:none;mask:none}
+.runs{max-height:440px;margin-top:20px;padding:20px 24px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--r);mask:linear-gradient(#000 calc(100% - 110px),#0000)}
+.runs.end{mask:none}
 .runs p:not(:first-child){margin-top:32px}
 .runs .scroll{margin-top:12px}
-.try{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
-article .try p{flex-basis:100%;margin-bottom:8px;color:var(--ink);font-size:clamp(20px,2.2vw,24px);line-height:1.35}
-article .try .btn{text-decoration:none}
-.star svg{margin-inline-end:8px;overflow:visible}
-.star path{fill:#ffd23f;transform-box:fill-box;transform-origin:center}
-.star path+path{opacity:0}
-.star:is(:hover,:focus-visible){border-color:#ffd23f!important}
-@media(prefers-reduced-motion:no-preference){
-.star:is(:hover,:focus-visible) path{animation:twinkle 1s ease-in-out infinite}
-.star:is(:hover,:focus-visible) path+path{animation:spark 1s ease-in-out infinite}
-.star:is(:hover,:focus-visible) path:last-child{animation-delay:.45s}
-}
-@keyframes twinkle{50%{transform:scale(1.18) rotate(14deg);filter:drop-shadow(0 0 5px #ffd23f)}}
-@keyframes spark{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:rotate(45deg)}}
-/* The list of posts. */
-.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;margin-top:40px}
-.post{display:block;text-decoration:none}
-.post img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover;border-radius:14px;transition:opacity .2s}
-.post:hover img{opacity:.85}
-.post time{display:block;margin-top:18px;color:var(--mute);font-size:15px}
-.post h2{margin-top:6px;font-size:24px;line-height:1.2}
-.post p{margin-top:8px;color:var(--soft)}
-.post:first-child{grid-column:1/-1}
-.post:first-child h2{max-width:none;font-size:clamp(30px,4vw,48px)}
-@media(max-width:800px){.log{grid-template-columns:minmax(0,1fr)}.log>aside{position:static;display:flex;flex-wrap:wrap;gap:10px 32px;padding:0}.log>aside p+p{margin:0}.log>aside nav{display:none}.posts{grid-template-columns:minmax(0,1fr)}figure{padding:16px}article .card .copy{display:none}.log>aside .share{display:none}article>.share{display:flex}}
-@media(min-width:801px){.log>aside{max-height:calc(100vh - 96px);overflow-y:auto;scrollbar-width:none}}
-@media(max-width:600px){.push{margin-left:auto}}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+article .try p{flex-basis:100%;margin-bottom:12px;color:var(--ink);font-size:20px;line-height:1.35}
+/* The list of posts, newest first, with lines between. */
+.list>.wrap{padding-block:clamp(48px,6vw,80px) clamp(28px,3vw,40px)}
+.item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:var(--w);margin:auto;border-top:1px solid var(--line);text-decoration:none}
+.item>img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
+.item>div{display:flex;flex-direction:column;padding:clamp(24px,4vw,48px)}
+.item time{color:var(--mute);font-size:14px}
+.item h2{margin-top:12px;font-size:clamp(24px,2.6vw,32px)}
+.item:hover h2{color:var(--link)}
+.item p{margin-top:12px;color:var(--mute)}
+.item .by{margin-top:auto;padding-top:28px;color:var(--ink)}
+@media(max-width:800px){.log{grid-template-columns:minmax(0,1fr)}.log>aside{display:none}.lede{aspect-ratio:2}.item{grid-template-columns:minmax(0,1fr)}.item>img{height:auto;min-height:0;aspect-ratio:2}figure{padding:16px}article .card .copy{display:none}article>.share{display:flex}}
