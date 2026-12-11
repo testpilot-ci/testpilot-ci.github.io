@@ -161,7 +161,7 @@ All 132 runs, even the ones I got wrong, in seconds.
 
 </div>
 
-Get them as a [spreadsheet](data/compiling-linux-3x-faster-than-github-actions.csv), or with [what the machine did each second](data/compiling-linux-3x-faster-than-github-actions.jsonl). GitHub has the logs of [most of these runs](https://github.com/testpilot-ci/runway/actions/runs/48658808003), and I cut short [an earlier set](https://github.com/testpilot-ci/runway/actions/runs/48651628808) once I saw the disk was wrong.
+Get them as a [spreadsheet](data/compiling-linux-3x-faster-than-github-actions.csv), or with [what the machine did each second](data/compiling-linux-3x-faster-than-github-actions.jsonl). They leave out an earlier set, which I cut short once I saw the disk was wrong.
 
 ## Run it yourself
 
