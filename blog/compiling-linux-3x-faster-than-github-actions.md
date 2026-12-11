@@ -153,4 +153,4 @@ cd benchtunnel
 ./benchtunnel run linux --runs 5
 ```
 
-If you get different numbers, I’d like to see them.
+Give it a try. If something doesn’t work, please [file an issue](https://github.com/testpilot-ci/benchtunnel/issues). There’s more to come.
