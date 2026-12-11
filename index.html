@@ -192,6 +192,12 @@ jobs:
 
 <section class="band" id="agents">
   <div class="wrap center"><h2>Built for agents</h2></div>
+<!--when v090-->
+  <div class="wrap"><div class="swap"><div class="card code">
+    <div class="cap">AGENTS.md<button class="copy" type="button">Copy</button></div>
+<pre>Before you push, run testpilot try pools/linux.env 'make test &amp;&amp; make lint'.</pre>
+  </div></div></div>
+<!--/when-->
   <div class="cols">
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.700"/></svg><h3>Before they push</h3><p><code>testpilot try</code> tests an agent's work with nothing to commit.</p></div>
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.500"/><rect x="3" y="13" width="18" height="7" rx="1.500"/><path d="M7 7.500h.01M7 16.500h.01"/></svg><h3>Side by side</h3><p>One line sets how many jobs run at once, so agents don't wait for each other.</p></div>
@@ -246,9 +252,12 @@ jobs:
 
 <section class="band" id="safe">
   <div class="wrap center"><h2>Safe by default</h2></div>
-  <div class="cols">
+  <div class="cols<!--when v090--> four<!--/when-->">
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 12 20 3.500M16 7.500l3 3"/></svg><h3>Keys stay put</h3><p>Jobs never see the key to your git service.</p></div>
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="1.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg><h3>No open ports</h3><p>Testpilot only calls out, so it works behind any firewall or home router.</p></div>
+<!--when v090-->
+    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.500"/><path d="M3 12h18M9.500 5v7M14.500 12v7"/></svg><h3>Fenced in</h3><p>On Linux, a firewall keeps jobs off your local network and off the host.</p></div>
+<!--/when-->
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><h3>Everything logged</h3><p><code>testpilot why</code> shows what went wrong, and you can keep a failed job's machine.</p></div>
   </div>
 </section>
@@ -287,6 +296,9 @@ jobs:
   <div class="wrap center">
     <h2>Start with one machine</h2>
     <div class="ctas"><a class="btn big solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a></div>
+<!--when v090-->
+    <p class="hint">On Linux, <code>testpilot remove</code> takes Testpilot off the host again.</p>
+<!--/when-->
   </div>
 </section>
 
@@ -309,7 +321,7 @@ jobs:
     browser: () => `runs-on: [self-hosted, linux]\nsteps:\n  - run: <mark>chromium --headless --screenshot=page.png https://example.com</mark>`,
     android: to => pool(1, 4, '8GB', `android,${to}`, linux + 'qemu.sh', `DISK=/var/lib/testpilot/images/${to}.qcow2\nSSH_KEY=/etc/testpilot/vm_key`),
   };
-  const all = s => document.querySelectorAll('#platforms ' + s);
+  const all = s => document.querySelectorAll(`#platforms :is(${s})`);
   const show = os => {
     all('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.os === os));
     all('.kinds, .hint').forEach(e => e.hidden = e.dataset.os !== os);
