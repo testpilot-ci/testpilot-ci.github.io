@@ -132,8 +132,8 @@ fill() { # file version robots name
 }
 
 rm -rf "$out" && mkdir -p "$out"
-cp -r index.html brand.html privacy.html style.css *.js robots.txt favicon.ico icon* apple-touch-icon.png manifest.webmanifest CNAME assets "$out/"
-SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/brand.html" "$out/privacy.html"
+cp -r index.html brand.html privacy.html users.html style.css *.js robots.txt favicon.ico icon* apple-touch-icon.png manifest.webmanifest CNAME assets "$out/"
+SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/brand.html" "$out/privacy.html" "$out/users.html"
 cp -r "$brand" "$out/assets/brand"
 (cd "$out/assets/brand" && python3 -m zipfile -c testpilot-brand.zip *)
 for f in $(grep -oP '(?<=")assets/brand/[^"]+' brand.html); do
@@ -161,6 +161,7 @@ NAV=$(cat nav.html) FOOTER=$(cat footer.html) HASH=$(cat style.css ./*.js | sha2
 
 find "$out" -name 'docs*.html' -exec sed -i '0,/<a href="docs.html"/s//& aria-current="page"/' {} +
 
+./users.py "$out" "${USERS:-users}"
 blog/build.py "$out" "$site"
 ./translate.py "$out" "$site"
 
@@ -168,7 +169,7 @@ today=$(date -u +%F)
 cat >"$out/sitemap.xml" <<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-$(cd "$out" && for f in $(printf '%s\n' {,*/}{index,docs,brand,privacy}.html blog/*.html | sort -u); do
+$(cd "$out" && for f in $(printf '%s\n' {,*/}{index,docs,brand,privacy,users}.html blog/*.html | sort -u); do
     [ ! -f "$f" ] || echo "  <url><loc>$site/${f%index.html}</loc><lastmod>$today</lastmod></url>"
   done)
 </urlset>

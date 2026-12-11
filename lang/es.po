@@ -391,6 +391,57 @@ msgstr "Deja el logo como está, sin estirarlo ni añadir colores o efectos."
 msgid "Don't use it as your own logo, or in a way that says we made or approved your work."
 msgstr "No lo uses como tu propio logo ni de forma que diga que hicimos o aprobamos tu trabajo."
 
+msgid "Used by"
+msgstr "Lo usan"
+
+msgid "Who uses Testpilot"
+msgstr "Quién usa Testpilot"
+
+msgid "Teams that run their CI on Testpilot and asked to be named, and how to add yours or take it off."
+msgstr "Equipos que ejecutan su CI en Testpilot y pidieron aparecer, y cómo añadir el tuyo o quitarlo."
+
+msgid "Teams that run their CI on Testpilot, and asked to be named here."
+msgstr "Equipos que ejecutan su CI en Testpilot y pidieron aparecer aquí."
+
+msgid "Add yours"
+msgstr "Añade el tuyo"
+
+msgid "Nobody is named here yet. If your team runs its CI on Testpilot, it can be the first."
+msgstr "Aquí todavía no aparece nadie. Si tu equipo ejecuta su CI en Testpilot, puede ser el primero."
+
+msgid "It takes one pull request to <a href=\"https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users\">the users folder</a> of this website."
+msgstr "Basta con un pull request a <a href=\"https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users\">la carpeta users</a> de este sitio web."
+
+msgid "Add your logo to the folder, as an SVG."
+msgstr "Añade tu logo a la carpeta, en SVG."
+
+msgid "Add a line to the end of <code>list.tsv</code> with your name, your link and the name of the logo's file."
+msgstr "Añade una línea al final de <code>list.tsv</code> con tu nombre, tu enlace y el nombre del archivo del logo."
+
+msgid "Open a pull request, and tick the line that says you can speak for your company."
+msgstr "Abre un pull request y marca la línea que dice que puedes hablar en nombre de tu empresa."
+
+msgid "Not on GitHub? Send your name, link and logo to <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>."
+msgstr "¿No usas GitHub? Envía tu nombre, enlace y logo a <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>."
+
+msgid "The logo"
+msgstr "El logo"
+
+msgid "It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is grey until someone points at it."
+msgstr "Es un SVG de 20 kB o menos, con fondo transparente y solo formas, así que convierte su texto en trazados. Un solo color queda mejor, porque aquí todos los logos son grises hasta que alguien los señala."
+
+msgid "Coming off"
+msgstr "Darse de baja"
+
+msgid "Ask in a pull request or an email, and you are taken off. You need not say why."
+msgstr "Pídelo en un pull request o por correo y te quitamos. No hace falta decir por qué."
+
+msgid "Who gets on"
+msgstr "Quién aparece"
+
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
+msgstr "Solo quien lo pide. Comprobamos que quien lo pide puede hablar en nombre de la empresa, y no añadimos a nadie por nuestra cuenta."
+
 msgid "Compiling the Linux kernel"
 msgstr "Compilando el kernel de Linux"
 
