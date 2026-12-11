@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 out, site = Path(sys.argv[1]), sys.argv[2]
-pages = ["index.html", "docs.html", "brand.html", "privacy.html"]
+pages = ["index.html", "docs.html", "brand.html", "privacy.html", "users.html"]
 right_to_left = {"ar", "fa", "he", "ur"}
 
 # Code, drawings, the help and anything marked translate="no" are left alone.

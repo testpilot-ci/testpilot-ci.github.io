@@ -64,6 +64,16 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
 td:first-child{color:var(--ink);white-space:nowrap}
 
+/* A company's logo, in the page's own grey until it is pointed at. Its size
+   comes from its shape, so that wide ones and square ones weigh alike. */
+.user{--size:34px;display:grid;justify-items:center;align-items:center;color:var(--mute);text-decoration:none}
+.user::before,.user img{grid-area:1/1;width:calc(var(--w)*var(--size));height:calc(var(--h)*var(--size));transition:opacity .2s,background .2s}
+.user::before{content:"";background:currentColor;mask:var(--logo) center/contain no-repeat}
+.user img{opacity:0}
+.user:is(:hover,:focus-visible){color:var(--ink)}
+:root:not([data-theme=dark]) .user:is(:hover,:focus-visible) img{opacity:1}
+:root:not([data-theme=dark]) .user:is(:hover,:focus-visible)::before{opacity:0}
+
 footer{border-top:1px solid var(--line);padding-block:36px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 footer .legal{margin-top:20px;font-size:13px}

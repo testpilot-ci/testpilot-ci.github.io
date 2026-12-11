@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who uses Testpilot</title>
+<meta name="description" content="Teams that run their CI on Testpilot and asked to be named, and how to add yours or take it off.">
+<link rel="canonical" href="{{SITE}}/users.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Testpilot">
+<meta property="og:title" content="Who uses Testpilot">
+<meta property="og:description" content="Teams that run their CI on Testpilot and asked to be named, and how to add yours or take it off.">
+<meta property="og:url" content="{{SITE}}/users.html">
+<meta property="og:image" content="{{SITE}}/assets/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Testpilot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<style>
+.cover{padding-block:clamp(56px,8vw,96px) clamp(40px,5vw,64px)}
+.cover .btn{margin-top:28px}
+/* Everyone who asked, in the order they did. */
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.all .user{--size:38px;grid-template-rows:92px auto;padding:0 12px 14px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .15s}
+.all .user:is(:hover,:focus-visible){border-color:var(--line2)}
+.all b{font-size:14px;font-weight:400;line-height:1.4;text-align:center;overflow-wrap:anywhere}
+.steps{max-width:660px;margin:24px 0 0;padding-inline-start:22px;color:var(--soft)}
+.steps li{margin-top:10px;padding-inline-start:4px}
+.how h3{margin-top:44px}
+.how p{max-width:660px;margin-top:14px;color:var(--soft)}
+.how a{text-underline-offset:3px;text-decoration-color:var(--line2)}
+@media(max-width:600px){.all{grid-template-columns:repeat(2,minmax(0,1fr))}.all .user{--size:32px;grid-template-rows:76px auto}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"Organization","@id":"{{SITE}}/#org","name":"Testpilot","url":"{{SITE}}/","logo":"{{SITE}}/assets/brand/avatar.png"},
+  {"@type":"CollectionPage","name":"Who uses Testpilot","description":"Teams that run their CI on Testpilot and asked to be named, and how to add yours or take it off.","url":"{{SITE}}/users.html","about":{"@id":"{{SITE}}/#org"}}
+]}
+</script>
+</head>
+<body>
+
+{{NAV}}
+<header class="cover">
+  <div class="wrap">
+    <h1>Used by</h1>
+<!--users-->
+    <p class="lead">Teams that run their CI on Testpilot, and asked to be named here.</p>
+    <a class="btn" href="#add">Add yours</a>
+<!--/users-->
+<!--nobody-->
+    <p class="lead">Nobody is named here yet. If your team runs its CI on Testpilot, it can be the first.</p>
+<!--/nobody-->
+  </div>
+</header>
+
+<!--users-->
+<section class="band">
+  <div class="wrap">
+    <div class="all">{{USERS}}</div>
+  </div>
+</section>
+<!--/users-->
+
+<section class="band how" id="add">
+  <div class="wrap">
+    <h2>Add yours</h2>
+    <p class="lead">It takes one pull request to <a href="https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users">the users folder</a> of this website.</p>
+    <ol class="steps">
+      <li>Add your logo to the folder, as an SVG.</li>
+      <li>Add a line to the end of <code>list.tsv</code> with your name, your link and the name of the logo's file.</li>
+      <li>Open a pull request, and tick the line that says you can speak for your company.</li>
+    </ol>
+    <p>Not on GitHub? Send your name, link and logo to <a href="mailto:product@testpilot.ci">product@testpilot.ci</a>.</p>
+
+    <h3>The logo</h3>
+    <p>It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is grey until someone points at it.</p>
+
+    <h3>Coming off</h3>
+    <p>Ask in a pull request or an email, and you are taken off. You need not say why.</p>
+
+    <h3>Who gets on</h3>
+    <p>Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves.</p>
+  </div>
+</section>
+
+{{FOOTER}}
+<script src="copy.js"></script>
+</body>
+</html>

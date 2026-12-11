@@ -21,3 +21,24 @@ The site is then at http://localhost:8000. `bins` holds one Testpilot for each v
 Each file in `lang` is one language. Whatever it leaves out stays in English, so a partial one is welcome. The docs are translated in [Testpilot itself](https://github.com/testpilot-ci/testpilot/blob/main/CONTRIBUTING.md).
 
 To add a language, save [template.pot](https://testpilot.ci/template.pot) as `lang/CODE.po`, such as `lang/fr.po` for French. Give the language's name at the top, fill in each empty `msgstr`, keep any tags such as `<code>` as they are, and open a pull request. [Poedit](https://poedit.net) can edit these files, and update one from the template when the English changes.
+
+## Used by
+
+[testpilot.ci/users.html](https://testpilot.ci/users.html) names the teams that use Testpilot and asked to be named. To add yours, open one pull request that does two things.
+
+1. It adds your logo to `users`, as an SVG named in small letters, such as `my-company.svg`.
+2. It adds a line to the end of `users/list.tsv` with your name, your link and the logo's file, with a tab between them.
+
+Tick the line in the pull request that says you can speak for your company. If you are not on GitHub, send the three to product@testpilot.ci. To be taken off, ask either way, and you need not say why.
+
+A logo is 20 kB or less, has a `viewBox` and a clear background, and holds nothing but shapes, so turn its text into paths. The build refuses one with a script, a picture, a style sheet or a link to anything outside itself, and `./users.py _site users` says why. Every logo is shown in one grey until someone points at it, so one color looks best.
+
+The homepage shows the first eight, once there are six.
+
+Before merging one, the owner checks three things.
+
+1. The person can speak for the company. Their GitHub profile or commit email shows its domain, or an email from that domain says so.
+2. The link is the company's own site, and the logo is theirs and looks right in grey, in light and in dark.
+3. The pull request changes nothing but its own logo and its own line, the tick is there, and the build passed.
+
+Nobody is added without asking.
