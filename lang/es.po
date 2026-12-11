@@ -1,8 +1,8 @@
 msgid ""
 msgstr "Language: es\nX-Language-Name: Español\nContent-Type: text/plain; charset=UTF-8\n"
 
-msgid "Testpilot · Self-hosted CI runners on any machine"
-msgstr "Testpilot · Runners de CI propios en cualquier máquina"
+msgid "Testpilot · Self-hosted CI runners on any machine or cloud"
+msgstr "Testpilot · Runners de CI propios en cualquier máquina o nube"
 
 msgid "Turn any machine into a CI runner for GitHub Actions, GitLab, Forgejo or your own git service. Every job starts clean on Linux, Windows or macOS. Free and open source."
 msgstr "Convierte cualquier máquina en un runner de CI para GitHub Actions, GitLab, Forgejo o tu propio servicio git. Cada tarea empieza limpia en Linux, Windows o macOS. Gratis y de código abierto."
@@ -34,8 +34,8 @@ msgstr "Empezar"
 msgid "Keep your CI. Bring the machines."
 msgstr "Conserva tu CI. Trae las máquinas."
 
-msgid "Testpilot is not another CI. Your workflows, logs and checks stay on GitHub, GitLab, Forgejo or your own git service."
-msgstr "Testpilot no es otra CI. Tus flujos de trabajo, registros y comprobaciones siguen en GitHub, GitLab, Forgejo o tu propio servicio git."
+msgid "Testpilot is not another CI. Your workflows, logs and checks stay where they are."
+msgstr "Testpilot no es otra CI. Tus flujos de trabajo, registros y comprobaciones siguen donde están."
 
 msgid "Copy"
 msgstr "Copiar"
@@ -43,26 +43,26 @@ msgstr "Copiar"
 msgid "Ask"
 msgstr "Pedir"
 
-msgid "Testpilot asks your git service for a runner that does one job."
-msgstr "Testpilot pide a tu servicio git un runner para una sola tarea."
+msgid "Testpilot asks your git service for a runner."
+msgstr "Testpilot pide un runner a tu servicio git."
 
 msgid "Boot"
 msgstr "Arrancar"
 
-msgid "It starts a clean container or virtual machine."
-msgstr "Inicia un contenedor o una máquina virtual limpia."
+msgid "A container or virtual machine starts."
+msgstr "Arranca un contenedor o una máquina virtual."
 
 msgid "Run"
 msgstr "Ejecutar"
 
-msgid "The runner picks up your job and runs it."
-msgstr "El runner recoge tu tarea y la ejecuta."
+msgid "The runner does one job."
+msgstr "El runner hace una sola tarea."
 
 msgid "Destroy"
 msgstr "Destruir"
 
-msgid "It deletes the machine, then starts again."
-msgstr "Elimina la máquina y vuelve a empezar."
+msgid "The machine is deleted, and the next one starts."
+msgstr "La máquina se elimina y arranca la siguiente."
 
 msgid "Built for agents"
 msgstr "Hecho para agentes"
@@ -70,8 +70,8 @@ msgstr "Hecho para agentes"
 msgid "Before they push"
 msgstr "Antes de subir nada"
 
-msgid "<code>testpilot try</code> runs an agent's work in a fresh machine, with nothing to commit."
-msgstr "<code>testpilot try</code> ejecuta el trabajo de un agente en una máquina nueva, sin hacer ningún commit."
+msgid "<code>testpilot try</code> tests an agent's work with nothing to commit."
+msgstr "<code>testpilot try</code> prueba el trabajo de un agente sin hacer commit."
 
 msgid "Side by side"
 msgstr "En paralelo"
@@ -82,14 +82,14 @@ msgstr "Una línea define cuántas tareas se ejecutan a la vez, así los agentes
 msgid "Docs included"
 msgstr "Documentación incluida"
 
-msgid "The docs ship inside the program, so an agent can set up a host from <code>testpilot help</code> alone."
-msgstr "La documentación viene dentro del programa, así que a un agente le basta <code>testpilot help</code> para preparar una máquina."
+msgid "An agent can set up a host from <code>testpilot help</code> alone."
+msgstr "Un agente puede preparar un host solo con <code>testpilot help</code>."
 
-msgid "Your machine. Unlimited minutes."
-msgstr "Tu máquina. Minutos ilimitados."
+msgid "Unlimited minutes"
+msgstr "Minutos ilimitados"
 
-msgid "Testpilot is free. Run as much as your machine can handle, for as long as you have it."
-msgstr "Testpilot es gratis. Ejecuta todo lo que aguante tu máquina, mientras la tengas."
+msgid "Testpilot is free, so run as much as your machine can handle."
+msgstr "Testpilot es gratis, así que ejecuta todo lo que tu máquina aguante."
 
 msgid "Pick your platform"
 msgstr "Elige tu plataforma"
@@ -112,20 +112,20 @@ msgstr "Coche"
 msgid "Device"
 msgstr "Dispositivo"
 
-msgid "Linux containers or virtual machines on a Linux server, ready in seconds."
-msgstr "Contenedores o máquinas virtuales Linux en un servidor Linux, listos en segundos."
+msgid "Containers or virtual machines on a Linux server, ready in seconds."
+msgstr "Contenedores o máquinas virtuales en un servidor Linux, listos en segundos."
 
-msgid "Windows virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
-msgstr "Máquinas virtuales Windows con KVM en un servidor Linux, con Hyper-V en un PC con Windows, o Windows para ARM en un Mac."
+msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
+msgstr "Máquinas virtuales con KVM en un servidor Linux, Hyper-V en un PC con Windows o Windows en ARM en un Mac."
 
-msgid "macOS virtual machines on a Mac with Apple silicon, two at a time."
-msgstr "Máquinas virtuales macOS en un Mac con chip de Apple, dos a la vez."
+msgid "Virtual machines on a Mac with Apple silicon, two at a time."
+msgstr "Máquinas virtuales en un Mac con Apple silicon, dos a la vez."
 
 msgid "Simulators inside your macOS machines, with no extra pool."
 msgstr "Simuladores dentro de tus máquinas macOS, sin otro grupo."
 
-msgid "Android emulators inside virtual machines on a Linux server."
-msgstr "Emuladores de Android en máquinas virtuales de un servidor Linux."
+msgid "Emulators inside virtual machines on a Linux server."
+msgstr "Emuladores dentro de máquinas virtuales en un servidor Linux."
 
 msgid "Safe by default"
 msgstr "Seguro por defecto"
@@ -133,8 +133,8 @@ msgstr "Seguro por defecto"
 msgid "Keys stay put"
 msgstr "Tus claves no salen"
 
-msgid "Jobs never see the key that connects Testpilot to your git service."
-msgstr "Las tareas nunca ven la clave que conecta Testpilot con tu servicio git."
+msgid "Jobs never see the key to your git service."
+msgstr "Las tareas nunca ven la clave de tu servicio git."
 
 msgid "No open ports"
 msgstr "Sin puertos abiertos"
@@ -145,8 +145,8 @@ msgstr "Testpilot solo hace conexiones de salida, así que funciona detrás de c
 msgid "Everything logged"
 msgstr "Todo queda registrado"
 
-msgid "Every run is logged, <code>testpilot why</code> shows what went wrong, and the machines of failed jobs can be kept."
-msgstr "Cada ejecución se registra, <code>testpilot why</code> muestra qué salió mal, y se pueden conservar las máquinas de las tareas que fallan."
+msgid "<code>testpilot why</code> shows what went wrong, and you can keep a failed job's machine."
+msgstr "<code>testpilot why</code> muestra qué falló, y puedes conservar la máquina de una tarea fallida."
 
 msgid "Privacy"
 msgstr "Privacidad"
@@ -256,8 +256,8 @@ msgstr "Un Chrome nuevo para cada tarea, en la imagen de Linux con más herramie
 msgid "Join others discussing Testpilot."
 msgstr "Únete a quienes hablan de Testpilot."
 
-msgid "Your badge follows your tests, and only counts jobs that ran on Testpilot."
-msgstr "Tu insignia sigue tus pruebas y solo cuenta las tareas que se ejecutaron en Testpilot."
+msgid "It follows your tests, and only counts jobs run on Testpilot."
+msgstr "Sigue tus pruebas y solo cuenta las tareas ejecutadas en Testpilot."
 
 msgid "Paste a link to your GitHub project"
 msgstr "Pega un enlace a tu proyecto de GitHub"
