@@ -37,7 +37,7 @@ Your own machine isn’t faster just because it’s yours. I first tried an olde
 
 ## Not one machine
 
-When you ask GitHub for a runner, you ask for a label such as `ubuntu-24.04`. The label doesn’t say which chip you get. I wrote it down each time, and building the kernel found five.
+When you ask GitHub for a runner, you ask for a label such as `ubuntu-24.04`. The label doesn’t say which chip you get. I wrote it down each time, and building the kernel found five. Each bar is the middle run on that chip, and some came up only once or twice.
 
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 189" role="img" aria-label="linux, on each chip" font-family="Geist,system-ui,sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round"><text x="0.0" y="22.0" font-size="15" fill="#b5b5b5" text-anchor="start" >Intel Xeon 6975P-C</text><path d="M190 4H414.0q4 0 4 4v18q0 4 -4 4H190Z" fill="#4a83d4"/><text x="430.0" y="22.0" font-size="15" fill="#fff" text-anchor="start" font-weight="600">6.9 min</text><text x="0.0" y="59.0" font-size="15" fill="#b5b5b5" text-anchor="start" >AMD EPYC 9V74</text><path d="M190 41H431.1q4 0 4 4v18q0 4 -4 4H190Z" fill="#4a83d4"/><text x="447.1" y="59.0" font-size="15" fill="#fff" text-anchor="start" font-weight="600">7.5 min</text><text x="0.0" y="96.0" font-size="15" fill="#b5b5b5" text-anchor="start" >Intel Xeon 8573C</text><path d="M190 78H482.7q4 0 4 4v18q0 4 -4 4H190Z" fill="#4a83d4"/><text x="498.7" y="96.0" font-size="15" fill="#fff" text-anchor="start" font-weight="600">9.0 min</text><text x="0.0" y="133.0" font-size="15" fill="#b5b5b5" text-anchor="start" >Intel Xeon 8370C</text><path d="M190 115H517.6q4 0 4 4v18q0 4 -4 4H190Z" fill="#4a83d4"/><text x="533.6" y="133.0" font-size="15" fill="#fff" text-anchor="start" font-weight="600">10.1 min</text><text x="0.0" y="170.0" font-size="15" fill="#b5b5b5" text-anchor="start" >AMD EPYC 7763</text><path d="M190 152H526.0q4 0 4 4v18q0 4 -4 4H190Z" fill="#4a83d4"/><text x="542.0" y="170.0" font-size="15" fill="#fff" text-anchor="start" font-weight="600">10.3 min</text></svg></figure>
 
@@ -75,7 +75,9 @@ Some differences I couldn’t remove. Testpilot ran its jobs in containers, and 
 
 ## Every run
 
-These are all 132 runs, even the ones I got wrong. Times are in seconds.
+These are all 132 runs, even the ones I got wrong. Times are in seconds, and the list scrolls.
+
+<div class="runs" tabindex="0" role="region" aria-label="Every run" markdown="1">
 
 **GitHub**
 
@@ -140,6 +142,8 @@ These are all 132 runs, even the ones I got wrong. Times are in seconds.
 | Postgres | AMD EPYC 9B45 | 4 | 76.3, 76.6 |
 | Go | AMD EPYC 9B45 | 4 | 80.3 |
 | Disk | AMD EPYC 9B45 | 4 | 78.1 |
+
+</div>
 
 Get them as a [spreadsheet](data/compiling-linux-3x-faster-than-github-actions.csv), or with [what the machine did each second](data/compiling-linux-3x-faster-than-github-actions.jsonl). GitHub has the logs of [most of these runs](https://github.com/testpilot-ci/runway/actions/runs/48658808003), and I cut short [an earlier set](https://github.com/testpilot-ci/runway/actions/runs/48651628808) once I saw the disk was wrong.
 

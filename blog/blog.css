@@ -2,13 +2,13 @@ main{padding-block:clamp(40px,6vw,72px) clamp(64px,8vw,104px)}
 .push{margin-left:8px}
 /* A post, with a flight log down its side. */
 .log{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(32px,5vw,64px)}
-aside{position:sticky;top:96px;align-self:start;padding-top:8px;font-size:15px;color:var(--soft)}
-aside p+p{margin-top:18px}
-aside small{display:block;font-size:13px;color:var(--mute)}
-aside a{text-underline-offset:3px;text-decoration-color:#666}
-aside nav{display:grid;gap:2px;margin-top:28px}
-aside nav a{padding:6px 12px;border-left:1px solid var(--line);color:var(--mute);font-size:14px;line-height:1.4;text-decoration:none}
-aside nav a:hover{color:var(--ink);border-left-color:#fff}
+.log>aside{position:sticky;top:96px;align-self:start;padding-top:8px;font-size:15px;color:var(--soft)}
+.log>aside p+p{margin-top:18px}
+.log>aside small{display:block;font-size:13px;color:var(--mute)}
+.log>aside a{text-underline-offset:3px;text-decoration-color:#666}
+.log>aside nav{display:grid;gap:2px;margin-top:28px}
+.log>aside nav a{padding:6px 12px;border-left:1px solid var(--line);color:var(--mute);font-size:14px;line-height:1.4;text-decoration:none}
+.log>aside nav a:hover{color:var(--ink);border-left-color:#fff}
 article{max-width:760px}
 article h1{max-width:none;font-size:clamp(38px,5.4vw,64px);letter-spacing:-.035em}
 article .lead{font-size:clamp(18px,1.8vw,21px)}
@@ -37,11 +37,16 @@ figcaption{margin-top:14px;color:var(--mute);font-size:14.5px;line-height:1.5}
 .share a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--soft);transition:color .15s,background .15s}
 .share a:hover{color:#fff;background:#1c1c1c}
 .share .copy{margin-left:6px}
-aside .share{margin-top:24px;margin-left:-7px}
-aside .share small{margin-left:7px}
-aside .share .copy{margin:8px 0 0 7px}
+.log>aside .share{margin-top:24px;margin-left:-7px}
+.log>aside .share small{margin-left:7px}
+.log>aside .share .copy{margin:8px 0 0 7px}
 article>.share{display:none;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 article>.share small{flex-basis:auto;margin:0 10px 0 0;font-size:15px;color:var(--soft)}
+/* A long list that scrolls, and fades where there is more. */
+.runs{max-height:440px;margin-top:24px;padding:22px 24px;overflow-y:auto;border:1px solid var(--line2);border-radius:14px;-webkit-mask:linear-gradient(#000 calc(100% - 110px),#0000);mask:linear-gradient(#000 calc(100% - 110px),#0000)}
+.runs.end{-webkit-mask:none;mask:none}
+.runs p:not(:first-child){margin-top:32px}
+.runs .scroll{margin-top:12px}
 /* The list of posts. */
 .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;margin-top:40px}
 .post{display:block;text-decoration:none}
@@ -52,4 +57,6 @@ article>.share small{flex-basis:auto;margin:0 10px 0 0;font-size:15px;color:var(
 .post p{margin-top:8px;color:var(--soft)}
 .post:first-child{grid-column:1/-1}
 .post:first-child h2{max-width:none;font-size:clamp(30px,4vw,48px)}
-@media(max-width:800px){.log{grid-template-columns:minmax(0,1fr)}aside{position:static;display:flex;flex-wrap:wrap;gap:10px 32px;padding:0}aside p+p{margin:0}aside nav{display:none}.posts{grid-template-columns:minmax(0,1fr)}figure{padding:16px}article .card .copy{display:none}aside .share{display:none}article>.share{display:flex}.push{margin-left:auto}}
+@media(max-width:800px){.log{grid-template-columns:minmax(0,1fr)}.log>aside{position:static;display:flex;flex-wrap:wrap;gap:10px 32px;padding:0}.log>aside p+p{margin:0}.log>aside nav{display:none}.posts{grid-template-columns:minmax(0,1fr)}figure{padding:16px}article .card .copy{display:none}.log>aside .share{display:none}article>.share{display:flex}}
+@media(min-width:801px){.log>aside{max-height:calc(100vh - 96px);overflow-y:auto;scrollbar-width:none}}
+@media(max-width:600px){.push{margin-left:auto}}

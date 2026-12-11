@@ -39,7 +39,7 @@ def read(path):
         sys.exit(f"{path} has no {', '.join(missing)}")
     md = markdown.Markdown(extensions=["extra", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2"}})
     post |= {"name": path.stem, "url": f"{site}/blog/{path.stem}.html", "body": md.convert(body), "toc": md.toc_tokens,
-             "minutes": max(1, round(len(re.sub("<svg.*?</svg>|<[^>]*>", "", md.convert(body), flags=re.S).split()) / 220)),
+             "minutes": max(1, round(len(re.sub("<(svg|table|pre).*?</\\1>|<[^>]*>", "", md.convert(body), flags=re.S).split()) / 220)),
              "day": date.fromisoformat(post["date"])}
     # Code gets a copy button, and wide tables scroll.
     post["body"] = re.sub(r"(<pre>.*?</pre>)", r'<div class="card code">\1<button class="copy" type="button">Copy</button></div>', post["body"], flags=re.S)

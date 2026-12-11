@@ -42,13 +42,18 @@ for (const a of document.links) if (a.protocol.startsWith('http') && a.host !== 
     if (!b) return;
     b.dataset.label ??= b.textContent;
     try {
-      await navigator.clipboard.writeText(b.dataset.copy ?? b.closest('.code').querySelector('pre').innerText);
+      await navigator.clipboard.writeText(b.dataset.copy ?? b.closest('.code').querySelector('pre').innerText.trimEnd());
       b.textContent = '✓';
     } catch {
       b.textContent = '✕';
     }
     setTimeout(() => (b.textContent = b.dataset.label), 1600);
   });
+}
+
+// A long list loses its fade at its end.
+for (const list of document.querySelectorAll('.runs')) {
+  list.addEventListener('scroll', () => list.classList.toggle('end', list.scrollTop + list.clientHeight > list.scrollHeight - 4));
 }
 
 // The language and version menus close when you press Escape or click elsewhere.
