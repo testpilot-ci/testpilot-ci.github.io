@@ -48,6 +48,9 @@ article>.share small{flex-basis:auto;margin:0 10px 0 0;font-size:15px;color:var(
 .runs.end{-webkit-mask:none;mask:none}
 .runs p:not(:first-child){margin-top:32px}
 .runs .scroll{margin-top:12px}
+.try{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+article .try p{flex-basis:100%;margin-bottom:8px;color:var(--ink);font-size:clamp(20px,2.2vw,24px);line-height:1.35}
+article .try .btn{text-decoration:none}
 /* The list of posts. */
 .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;margin-top:40px}
 .post{display:block;text-decoration:none}
