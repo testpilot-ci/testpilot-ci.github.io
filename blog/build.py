@@ -11,6 +11,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import date
 from email.utils import format_datetime
@@ -110,6 +111,7 @@ def share(p):
     return f'<div class="share"><small>Share</small>{links}<button class="copy" type="button" data-copy="{p["url"]}">Copy link</button></div>'
 
 
+shutil.copytree(here / "data", blog / "data", dirs_exist_ok=True)
 posts = [read(p) for p in here.glob("*.md") if os.environ.get("DRAFTS") or "\ndraft: true\n" not in p.read_text().partition("\n---\n")[0] + "\n"]
 posts.sort(key=lambda p: (p["day"], p["name"]), reverse=True)
 
