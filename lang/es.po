@@ -148,6 +148,15 @@ msgstr "Todo queda registrado"
 msgid "<code>testpilot why</code> shows what went wrong, and you can keep a failed job's machine."
 msgstr "<code>testpilot why</code> muestra qué falló, y puedes conservar la máquina de una tarea fallida."
 
+msgid "Fenced in"
+msgstr "Sin acceso a tu red"
+
+msgid "On Linux, a firewall keeps jobs off your local network and off the host."
+msgstr "En Linux, un cortafuegos mantiene las tareas fuera de tu red local y del anfitrión."
+
+msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "En Linux, <code>testpilot remove</code> vuelve a quitar Testpilot del anfitrión."
+
 msgid "Privacy"
 msgstr "Privacidad"
 
