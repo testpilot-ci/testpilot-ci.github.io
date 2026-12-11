@@ -23,7 +23,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <style>
@@ -44,6 +44,9 @@
 .color code{display:block;padding:0;border:0;background:none;color:var(--mute)}
 .face{padding:28px 30px;border:1px solid var(--line2);border-radius:var(--r)}
 .face b{display:block;font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three b{font-size:clamp(32px,3.6vw,44px)}
+.face.name b{font-family:"Albert Sans",var(--sans);font-weight:700}
 .face.mono b{font-family:var(--mono);font-weight:500}
 .face p{margin-top:14px;color:var(--soft)}
 .face.mono p{font-family:var(--mono);font-size:15px}
@@ -113,8 +116,9 @@
 <section class="band" id="type">
   <div class="wrap">
     <h2>Type</h2>
-    <p class="lead">Both are free to use. The name in the logo is a drawing, so use the file and don't type it.</p>
-    <div class="files">
+    <p class="lead">All three are free to use. The name in the logo is a drawing, so use the file and don't type it.</p>
+    <div class="files three">
+      <div class="face name"><b translate="no">Albert Sans</b><p>For the name in the logo, in bold.</p><a href="https://fonts.google.com/specimen/Albert+Sans">Get Albert Sans</a></div>
       <div class="face"><b translate="no">Geist</b><p>For headings and text.</p><a href="https://fonts.google.com/specimen/Geist">Get Geist</a></div>
       <div class="face mono"><b translate="no">Geist Mono</b><p>For code and commands.</p><a href="https://fonts.google.com/specimen/Geist+Mono">Get Geist Mono</a></div>
     </div>

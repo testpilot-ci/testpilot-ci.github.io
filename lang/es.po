@@ -355,8 +355,14 @@ msgstr "Colores"
 msgid "Type"
 msgstr "Tipografía"
 
-msgid "Both are free to use. The name in the logo is a drawing, so use the file and don't type it."
-msgstr "Ambas son gratuitas. El nombre del logo es un dibujo, así que usa el archivo y no lo escribas."
+msgid "All three are free to use. The name in the logo is a drawing, so use the file and don't type it."
+msgstr "Las tres son gratuitas. El nombre del logo es un dibujo, así que usa el archivo y no lo escribas."
+
+msgid "For the name in the logo, in bold."
+msgstr "Para el nombre del logo, en negrita."
+
+msgid "Get Albert Sans"
+msgstr "Obtener Albert Sans"
 
 msgid "For headings and text."
 msgstr "Para títulos y texto."
