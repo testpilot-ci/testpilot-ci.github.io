@@ -87,8 +87,8 @@ def page(name, title, description, image, main, data, kind="website", extra=""):
 </script>
 """
     links = shell[shell.index('<meta name="theme-color"'):shell.index("<style>")]
-    nav = shell[shell.index("<body>"):shell.index("</nav>") + 6].replace('href="blog/"', 'href="blog/" aria-current="page"').replace("{{LANGUAGES}}", "")
-    tail = shell[shell.index("<footer>"):]
+    nav = shell[shell.index("<body>"):shell.index("</nav>") + 6].replace('href="blog/"', 'href="blog/" aria-current="page"')
+    tail = shell[shell.index("<footer>"):].replace("{{LANGUAGES}}", "")
     links, nav, tail = (re.sub(r'((?:href|src)=")(?!https?:|/|#|\.\./)', r"\1../", s) for s in (links, nav, tail))
     style = (here / "blog.css").read_text()
     (blog / f"{name}.html").write_text(f'<!DOCTYPE html>\n<html lang="en">\n<head>\n{head}{links}<style>\n{style}</style>\n</head>\n{nav}\n\n{main}\n\n{tail}')
