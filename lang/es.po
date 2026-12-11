@@ -444,3 +444,6 @@ msgstr "faltan 5:55"
 
 msgid "A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">See every run</a>"
 msgstr "Una compilación desde cero en una máquina de Google con 8 núcleos, contra el runner gratuito de GitHub con 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">Ver todas las pruebas</a>"
+
+msgid "GitHub is a registered trademark of GitHub, Inc. Its name and brand colors are used only to identify it. Testpilot is not affiliated with GitHub or endorsed by it."
+msgstr "GitHub es una marca registrada de GitHub, Inc. Su nombre y los colores de su marca se usan solo para identificarlo. Testpilot no está afiliado a GitHub ni cuenta con su respaldo."
