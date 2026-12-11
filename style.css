@@ -113,7 +113,7 @@ footer a:hover{color:var(--ink)}
 @media(max-width:600px){.code .cap{font-size:11px;overflow-wrap:anywhere}.copy{flex:none}pre{font-size:12px}nav.top .start{display:none}table{font-size:14px}}
 
 /* The question about analytics. */
-.consent{position:fixed;z-index:20;inset:auto 16px 16px auto;width:min(360px,calc(100% - 32px));padding:20px 22px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--r);font-size:15px}
+.consent{position:fixed;z-index:20;inset:auto auto 16px 16px;width:min(360px,calc(100% - 32px));padding:20px 22px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--r);font-size:15px}
 .consent p{margin:0;color:var(--soft)}
 .consent a{color:var(--mute);text-underline-offset:3px}
 .consent div{display:flex;gap:10px;margin-top:16px}
