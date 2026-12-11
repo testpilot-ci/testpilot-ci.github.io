@@ -442,6 +442,9 @@ msgstr "Quién aparece"
 msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
 msgstr "Solo quien lo pide. Comprobamos que quien lo pide puede hablar en nombre de la empresa, y no añadimos a nadie por nuestra cuenta."
 
+msgid "See them all"
+msgstr "Ver todos"
+
 msgid "Compiling the Linux kernel"
 msgstr "Compilando el kernel de Linux"
 
