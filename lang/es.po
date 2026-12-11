@@ -40,9 +40,6 @@ msgstr "Testpilot no es otra CI. Tus flujos de trabajo, registros y comprobacion
 msgid "Copy"
 msgstr "Copiar"
 
-msgid "One loop."
-msgstr "Un solo ciclo."
-
 msgid "Ask"
 msgstr "Pedir"
 
@@ -150,9 +147,6 @@ msgstr "Una caja negra"
 
 msgid "Every run is logged, <code>testpilot why</code> shows what went wrong, and the machines of failed jobs can be kept."
 msgstr "Cada ejecución se registra, <code>testpilot why</code> muestra qué salió mal, y se pueden conservar las máquinas de las tareas que fallan."
-
-msgid "Ready for takeoff."
-msgstr "Listo para despegar."
 
 msgid "Privacy"
 msgstr "Privacidad"
@@ -264,9 +258,6 @@ msgstr "Un Chrome nuevo para cada tarea, en la imagen de Linux con más herramie
 
 msgid "Join others discussing Testpilot."
 msgstr "Únete a quienes hablan de Testpilot."
-
-msgid "Earn your wings."
-msgstr "Gánate las alas."
 
 msgid "Your badge follows your tests, and only counts jobs that ran on Testpilot."
 msgstr "Tu insignia sigue tus pruebas y solo cuenta las tareas que se ejecutaron en Testpilot."
@@ -447,3 +438,18 @@ msgstr "Una compilación desde cero en una máquina de Google con 8 núcleos, co
 
 msgid "GitHub is a registered trademark of GitHub, Inc. Its name and brand colors are used only to identify it. Testpilot is not affiliated with GitHub or endorsed by it."
 msgstr "GitHub es una marca registrada de GitHub, Inc. Su nombre y los colores de su marca se usan solo para identificarlo. Testpilot no está afiliado a GitHub ni cuenta con su respaldo."
+
+msgid "Run GitHub Actions, GitLab and Forgejo jobs on machines you choose. Every job starts clean."
+msgstr "Ejecuta tareas de GitHub Actions, GitLab y Forgejo en las máquinas que elijas. Cada tarea empieza limpia."
+
+msgid "View on GitHub"
+msgstr "Ver en GitHub"
+
+msgid "Light or dark"
+msgstr "Claro u oscuro"
+
+msgid "A badge for your project."
+msgstr "Una insignia para tu proyecto."
+
+msgid "Start with one machine."
+msgstr "Empieza con una máquina."

@@ -29,122 +29,93 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-body>nav.top{background:none;border-color:transparent}
-body>nav.top::after{content:none}
-/* Once you scroll, a pane of glass that banks as you fly. */
-body>nav.top::before{content:"";position:absolute;inset:-30px 0 -1px;z-index:-1;pointer-events:none;transform:skewY(var(--bank,0deg));background:linear-gradient(112deg,rgba(255,255,255,.07),transparent 28% 55%,rgba(255,255,255,.04) 63%,transparent 75%),rgba(0,0,0,.42);-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);box-shadow:inset 0 -1px rgba(255,255,255,.14);opacity:0;transition:opacity .35s}
-body.gone>nav.top::before{opacity:1}
-@media(scripting:none){body>nav.top::before{opacity:1}}
-body.day>nav.top :is(.links a,.gh,summary){color:#fff}
-body>nav.top .links a{color:var(--soft)}
-body>nav.top .links a:hover{color:var(--ink)}
-.hero{position:relative;margin-top:-61px;min-height:max(100svh,620px);padding-top:calc(61px + 11svh);display:flex;flex-direction:column;text-align:center;background:radial-gradient(60% 60% at 50% 75%,#3a1068,#12081f 60%,#000)}
-.sky{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,rgba(0,0,0,.75) 60%,#000)}
-.hero{isolation:isolate}
-/* Blended this way, black text on a white button lets the sky through. */
-.hero .wrap{position:relative;z-index:1;mix-blend-mode:screen}
-.hero .btn{height:64px;padding:0 36px;font-size:22px;font-weight:700;letter-spacing:-.01em;background:#fff;border-color:#fff;color:#000}
-.btn{gap:.5em}
-.btn svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.btn:hover svg{transform:translate(.15em,-.15em)}
-@media(prefers-reduced-motion:reduce){.btn svg{transition:none}}
-.hero h1{margin-inline:auto;font-size:clamp(42px,7.2vw,112px);letter-spacing:-.04em;line-height:1;max-width:12ch}
-.hero .ctas{justify-content:center}
-.hero+.band{border-top:0}
-/* The first screen fades in, part by part. */
-@media(prefers-reduced-motion:no-preference){
-.hero :is(h1,.ctas,.top,.lane,.fine){animation:rise .7s calc(var(--n,0)*.07s) cubic-bezier(.2,.7,.2,1) both}
-.hero .ctas{--n:1}
-.hero .top{--n:2}
-.hero .lane{--n:3}
-.hero .lane+.lane{--n:4}
-.hero .fine{--n:5}
-}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-/* appear.js brings these in. */
-.appear{transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.dark{opacity:0;transform:translateY(22px)}
-.loop::before{transition:opacity .8s}
-.loop:has(.dark)::before{opacity:0}
-/* race.js moves the bars and runs the clocks. */
-.hero .low{z-index:2;width:100%;margin-top:auto;padding-block:56px 40px;text-align:start;mix-blend-mode:normal}
-.race{--t:1;--glass:linear-gradient(rgba(255,255,255,.34),transparent 42%,rgba(0,0,0,.2));display:grid;gap:12px}
-.race .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-bottom:8px}
-.race h2{font-size:clamp(20px,2vw,24px)}
-.race .tag{font-style:normal;font-size:15px;font-weight:500;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 14px;opacity:0}
-.race.won .tag{opacity:1;transition:opacity .5s}
-.lane{display:grid;grid-template-columns:84px minmax(0,1fr) 116px;gap:20px;align-items:center;font-size:16px}
-.lane i{height:30px;border-radius:8px;background:rgba(0,0,0,.45);overflow:hidden}
-.lane u{display:block;height:100%;background:var(--glass),linear-gradient(90deg,#1a1445,#5b2aa0 28%,#c23f86 56%,#f08a5d 78%,#ffd9a0 93%,#fff8ea);clip-path:inset(0 calc(100% - 100%*var(--t)) 0 0 round 8px);will-change:clip-path}
-.lane b{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lane+.lane{color:#c9c9c9}
-.lane+.lane u{background:var(--glass),linear-gradient(90deg,#0a241b,#08872b calc(33.3%*.45),#0fbf3e calc(33.3%*.8),#5fed83 33.3%);clip-path:inset(0 calc(100% - 33.3%*var(--t)) 0 0 round 8px)}
-@media(max-width:600px){.lane{grid-template-columns:1fr auto;gap:8px}.lane i{grid-row:2;grid-column:1/-1}}
-.fine{margin-top:16px;color:#bdbdbd;font-size:14px}
-.fine a{color:#fff;text-underline-offset:3px}
+/* Thin lines mark the edges of the page, all the way down. */
+:root{--w:1144px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;width:min(var(--w),100%);margin-inline:auto;border-inline:1px solid var(--line);pointer-events:none}
+.wrap{max-width:var(--w);padding-inline:clamp(16px,4vw,48px)}
+nav.top .wrap{max-width:1280px;height:68px;gap:20px;padding-inline:clamp(16px,2vw,24px)}
+nav.top .links{margin:0 auto 0 8px;gap:4px}
+nav.top .links a{padding:4px 8px;color:var(--ink);border-radius:var(--r)}
+nav.top .links a:hover{background:var(--panel2)}
+.lang,.gh{margin:0!important}
+.lang summary,.gh{width:32px;height:32px}
+.lang>div{inset-inline-end:0!important}
+.band{padding-block:clamp(64px,8vw,112px);background:none}
+.center{text-align:center}
+.center :is(h1,h2,.lead){margin-inline:auto}
+.center .ctas{justify-content:center}
+.lead{font-size:18px;color:var(--mute);margin-top:16px;text-wrap:balance}
 
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;position:relative}
-.loop::before{content:"";position:absolute;left:12px;right:12px;top:15px;height:1px;background:linear-gradient(90deg,#fff,#555 50%,#222)}
-.st{position:relative;padding-right:24px}
-.st b{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#000;border:1px solid #555;font:500 13px var(--mono);position:relative}
-.st:first-child b{background:#fff;color:#000;border-color:#fff}
-.st h3{margin-top:20px}
-.st p{margin-top:6px;color:var(--mute);font-size:15px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:44px}
-.f{background:#000;padding:26px}
-.safehead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.chute{width:clamp(110px,14vw,170px);height:auto;flex:none;margin-bottom:-28px;transform:rotate(10deg)}
-#cost{text-align:center}
-#cost h2{margin-inline:auto;max-width:none}
-#cost .lead{margin-inline:auto;max-width:30em;text-wrap:balance}
-.art{display:block;width:100%;max-width:400px;height:auto;margin:clamp(48px,6vw,80px) auto 0}
-.swap{margin-top:40px}
-.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;margin-bottom:16px}
-.tab{height:36px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{background:var(--ink);color:#000}
-.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.maker{max-width:520px;margin-top:36px}
-.maker div{display:flex;gap:8px;margin-top:10px;padding:5px;border:1px solid var(--line2);border-radius:999px}
-.maker div:focus-within{border-color:#777}
-.maker input{flex:1;padding:0 0 0 20px;border:0;background:none;color:var(--ink);font:16px var(--sans);outline:0}
-.maker input::placeholder{color:var(--mute)}
-.maker .btn{cursor:pointer;font-family:inherit}
-.maker p:not(.label){display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--soft);font-size:15px}
-.maker p[hidden]{display:none!important}
-.maker img{border:1px solid var(--line2);border-radius:5px}
-.label{color:var(--mute);font-size:15px}
-/* The badges are a hand of cards, which opens as it comes into view. */
-.fan{position:relative;height:clamp(180px,17vw,210px);margin:8px 0 36px 32px}
-.fan img{position:absolute;left:0;bottom:0;width:auto;height:clamp(44px,4.4vw,52px);border:1px solid #444;border-radius:9px;transform-origin:0 100%;transition:transform .9s cubic-bezier(.2,.9,.25,1.1)}
-.fan.open img:nth-child(1){transform:rotate(-42deg)}
-.fan.open img:nth-child(2){transform:rotate(-28deg)}
-.fan.open img:nth-child(3){transform:rotate(-14deg)}
-.row{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 20px}
-.row svg{flex:none;fill:none;stroke:#3fb950;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.row img{flex:none;padding:3px;background:#000;border:1px solid var(--line2);border-radius:6px}
-.row span{color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.fan img{transition:none}}
+.hero{padding-top:clamp(56px,7vw,88px);text-align:center}
+.hero h1{margin-inline:auto;font-size:clamp(38px,5vw,56px);line-height:1.1;letter-spacing:-.035em;max-width:14ch}
+.hero .lead{margin-inline:auto;max-width:34em}
+.ctas{gap:8px;margin-top:28px}
+.hero .ctas{justify-content:center}
+/* The race, on squared paper. */
+.paper{margin-top:clamp(56px,6vw,80px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(var(--panel2) 1px,#0000 1px) 50% 0/16px 16px,linear-gradient(90deg,var(--panel2) 1px,#0000 1px) 50% 0/16px 16px,var(--panel);padding-block:clamp(28px,5vw,56px)}
+.hero+.band{border-top:0}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);text-align:start}
+.race{--t:1;max-width:820px;margin:auto}
+.race .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.race h2{font-size:16px;letter-spacing:0}
+.tag{font:500 14px var(--sans);color:var(--ink);opacity:0}
+.race.won .tag{opacity:1;transition:opacity .4s}
+.race .in{padding:22px 20px}
+.lane{display:grid;grid-template-columns:76px minmax(0,1fr) 92px;gap:16px;align-items:center;font-size:14px}
+.lane+.lane{margin-top:10px}
+.lane i{height:24px;border-radius:var(--r);background:var(--panel2);overflow:hidden}
+.lane u{display:block;height:100%;background:var(--green);width:calc(100%*var(--t))}
+.lane+.lane u{background:color-mix(in srgb,var(--ink) 38%,var(--bg));width:calc(33.3%*var(--t))}
+.lane b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fine{padding:14px 20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.fine a{color:var(--ink);text-underline-offset:3px}
+@media(max-width:600px){.lane{grid-template-columns:1fr auto;gap:6px}.lane i{grid-row:2;grid-column:1/-1}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+/* Columns that run edge to edge, with lines between them. */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:var(--w);margin:clamp(40px,5vw,64px) auto calc(-1*clamp(64px,8vw,112px));border-top:1px solid var(--line)}
+.cols.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols>div{padding:32px clamp(16px,2.6vw,36px) 40px}
+.cols>div+div{border-inline-start:1px solid var(--line)}
+.cols p{margin-top:8px;color:var(--mute);font-size:16px;line-height:1.5}
+.cols code{white-space:nowrap}
+nav.top .start{background:var(--ink);color:var(--bg);border-color:#0000}
+nav.top .start:hover{background:var(--soft)}
+.cols b.no{display:block;margin-bottom:20px;font:500 14px var(--mono);color:var(--mute)}
+.ico{display:block;width:24px;height:24px;margin-bottom:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.swap{max-width:820px;margin:40px auto 0}
+.tabs,.kinds{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.tab,.kind{height:32px;padding:0 12px;border-radius:var(--r);border:1px solid #0000;background:none;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
+:is(.tab,.kind):hover{color:var(--ink);background:var(--panel2)}
+.tab[aria-selected="true"],.kind[aria-pressed="true"]{color:var(--ink);background:var(--panel2);border-color:var(--line2)}
 .kinds[hidden]{display:none}
-.kind{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
-.kind:hover,.kind[aria-pressed="true"]{color:var(--ink);border-color:#777}
-.swap pre{padding:18px 22px;color:#6b6b6b}
-.swap pre mark{background:#1d1d1d;color:#fff;border-radius:8px;padding:1px 4px;margin:0 -4px}
-.hint{margin-top:14px;color:var(--mute);font-size:15px;max-width:70ch}
-.ico{display:block;width:44px;height:44px;margin-bottom:22px}
-.f .big{display:block;font-size:clamp(26px,2.6vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
-.f p code{white-space:nowrap}
-.f p a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#555}
-.f p{margin-top:8px;color:var(--mute);font-size:15px}
-.closing{position:relative;overflow:hidden;isolation:isolate;min-height:max(100svh,620px);padding-top:max(34svh,260px);border-top:0;text-align:center;background:linear-gradient(#124db3,#a8d6f7 64%,#fff)}
-.closing::after{content:"";position:absolute;inset:0;background:linear-gradient(#000,#0000 24%,#0000 90%,#000)}
-.closing .wrap{position:relative;z-index:1;display:grid;justify-items:center;gap:32px}
-.closing h2{font-size:clamp(36px,6vw,88px);letter-spacing:-.04em;line-height:1}
-@media(max-width:600px){.hero h1{font-size:clamp(28px,12.5vw,46px)}.hero .btn{height:48px;padding:0 24px;font-size:17px}.swap pre{font-size:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}.tab{flex:1 1 auto;height:44px;padding:0 4px;font-size:13.5px}.kinds{gap:6px}.kind{flex:1 1 auto;height:44px;padding:0 10px}.art{max-width:280px}.split,.grid3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr);gap:24px}.loop::before{left:15px;right:auto;top:12px;bottom:12px;width:1px;height:auto;background:linear-gradient(180deg,#fff,#222)}.st{padding:0 0 0 52px}.st b{position:absolute;left:0;top:0}.st h3{margin-top:4px}}
-@media(max-width:360px){.tab{font-size:12px;padding:0 2px}.kinds{gap:5px}.kind{font-size:13px;padding:0 5px}}
+.code .cap{padding:8px 8px 8px 16px}
+.code pre,.swap pre{padding:16px;color:var(--soft)}
+.swap pre{color:var(--mute)}
+.swap pre mark{background:color-mix(in srgb,var(--gold) 28%,var(--bg));color:var(--ink);border-radius:var(--r);padding:1px 4px;margin:0 -4px}
+.hint{margin-top:12px;color:var(--mute);font-size:14px}
+
+.maker{margin-top:28px}
+.maker div{display:flex;gap:4px;margin-top:8px;padding:4px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel)}
+.maker div:focus-within{border-color:var(--green)}
+.maker input{flex:1;padding:0 12px;border:0;background:none;color:var(--ink);font:16px var(--sans);outline:0}
+.maker input::placeholder{color:var(--mute)}
+.maker p:not(.label){display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--soft);font-size:14px}
+.maker p[hidden]{display:none!important}
+.maker img{border-radius:var(--r)}
+.label{color:var(--mute);font-size:14px}
+.row{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;font-size:14px}
+.row+.label{margin-top:24px}
+.row b{font-weight:500}
+.row svg{flex:none;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row img{flex:none}
+.row .mark{filter:brightness(0) invert(calc(1 - var(--light,0)))}
+.row span{color:var(--mute)}
+@media(max-width:900px){.split,.cols,.cols.four{grid-template-columns:minmax(0,1fr)}.cols>div+div{border-inline-start:0;border-top:1px solid var(--line)}.cols>div{padding-block:24px}}
+@media(max-width:600px){.swap pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav.top .start{display:none}nav.top .theme{margin-inline-start:auto}nav.top .wrap{gap:8px}}
 </style>
+<script>document.documentElement.dataset.theme = localStorage.theme || 'auto'</script>
 </head>
 <body>
 
@@ -157,28 +128,33 @@ body>nav.top .links a:hover{color:var(--ink)}
       <a href="docs.html">Docs</a>
       <a href="blog/">Blog</a>
     </div>
+    <button class="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><circle cx="8" cy="8" r="6.300" fill="none" stroke="currentColor" stroke-width="1.300"/><path d="M8 1.700a6.300 6.300 0 0 1 0 12.600z" fill="currentColor"/></svg></button>
     {{LANGUAGES}}
     <a class="gh" href="https://github.com/testpilot-ci/testpilot" aria-label="Testpilot on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+    <a class="btn start" href="docs.html#setup">Get started</a>
     <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8H20M4 16H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
 
 <header class="hero">
-  <canvas class="sky" id="night" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Any machine, as a CI runner.</h1>
+    <p class="lead">Run GitHub Actions, GitLab and Forgejo jobs on machines you choose. Every job starts clean.</p>
     <div class="ctas">
-      <a class="btn solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+      <a class="btn big solid" href="docs.html#setup">Get started</a>
+      <a class="btn big" href="https://github.com/testpilot-ci/testpilot">View on GitHub</a>
     </div>
   </div>
-  <div class="wrap low">
-    <div class="race won">
+  <div class="paper"><div class="wrap">
+    <div class="box race won">
       <div class="top"><h2>Compiling the Linux kernel.</h2><p class="tag">3x faster</p></div>
-      <div class="lane"><span translate="no">Testpilot</span><i><u></u></i><b>2:57</b></div>
-      <div class="lane"><span translate="no">GitHub</span><i><u></u></i><b>5:55 to go</b></div>
+      <div class="in">
+        <div class="lane"><span translate="no">Testpilot</span><i><u></u></i><b>2:57</b></div>
+        <div class="lane"><span translate="no">GitHub</span><i><u></u></i><b>5:55 to go</b></div>
+      </div>
+      <p class="fine">A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href="blog/compiling-linux-3x-faster-than-github-actions.html">See every run</a></p>
     </div>
-    <p class="fine">A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href="blog/compiling-linux-3x-faster-than-github-actions.html">See every run</a></p>
-  </div>
+  </div></div>
 </header>
 
 <section class="band">
@@ -226,40 +202,35 @@ jobs:
 </section>
 
 <section class="band" id="how">
-  <div class="wrap">
-    <h2>One loop.</h2>
-    <div class="loop">
-      <div class="st"><b>1</b><h3>Ask</h3><p>your git service for a runner good for one job.</p></div>
-      <div class="st"><b>2</b><h3>Boot</h3><p>a clean container or virtual machine.</p></div>
-      <div class="st"><b>3</b><h3>Run</h3><p>the job the runner picks up.</p></div>
-      <div class="st"><b>4</b><h3>Destroy</h3><p>the machine, and begin again.</p></div>
-    </div>
+  <div class="wrap center"><h2>How it works</h2></div>
+  <div class="cols four">
+    <div><b class="no">1</b><h3>Ask</h3><p>your git service for a runner good for one job.</p></div>
+    <div><b class="no">2</b><h3>Boot</h3><p>a clean container or virtual machine.</p></div>
+    <div><b class="no">3</b><h3>Run</h3><p>the job the runner picks up.</p></div>
+    <div><b class="no">4</b><h3>Destroy</h3><p>the machine, and begin again.</p></div>
   </div>
 </section>
 
 <section class="band" id="agents">
-  <div class="wrap">
-    <h2>Built for agents.</h2>
-    <div class="grid3">
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#fff"/><path d="M20 33 L29 42 L45 24" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></svg><b class="big">Before they push</b><p><code>testpilot try</code> runs an agent's work in a fresh machine, with nothing to commit.</p></div>
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><rect x="5" y="8" width="54" height="13" rx="6.5"/><rect x="5" y="25.5" width="54" height="13" rx="6.5"/><rect x="5" y="43" width="54" height="13" rx="6.5"/></g><g fill="#000"><circle cx="15" cy="14.5" r="3"/><circle cx="15" cy="32" r="3"/><circle cx="15" cy="49.5" r="3"/></g></svg><b class="big">Side by side</b><p>One line sets how many jobs run at once, so agents don't wait for each other.</p></div>
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="7" fill="#fff"/><path d="M6 21 H58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M16 31 L23 37 L16 43 M28 44 H40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg><b class="big">Self-taught</b><p>The docs ship inside the program, so an agent can set up a host from <code>testpilot help</code> alone.</p></div>
-    </div>
+  <div class="wrap center"><h2>Built for agents.</h2></div>
+  <div class="cols">
+    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.700"/></svg><h3>Before they push</h3><p><code>testpilot try</code> runs an agent's work in a fresh machine, with nothing to commit.</p></div>
+    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.500"/><rect x="3" y="13" width="18" height="7" rx="1.500"/><path d="M7 7.500h.01M7 16.500h.01"/></svg><h3>Side by side</h3><p>One line sets how many jobs run at once, so agents don't wait for each other.</p></div>
+    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.500"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><h3>Self-taught</h3><p>The docs ship inside the program, so an agent can set up a host from <code>testpilot help</code> alone.</p></div>
   </div>
 </section>
 
 <section class="band" id="cost">
-  <div class="wrap">
+  <div class="wrap center">
     <h2>Your machine. Unlimited minutes.</h2>
     <p class="lead">Testpilot is free. Run as much as your machine can handle, for as long as you have it.</p>
-    <svg class="art" viewBox="0 -26 480 284" aria-hidden="true"><g transform="rotate(-14 240 118)" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"><path d="M233 60L236 12Q240 4 244 12L247 60Z" stroke="none"/><path d="M160 60Q152 50 164 50L240 56L316 50Q328 50 320 60L240 76Z" stroke="none"/><path d="M240 112L26 58C6 54 2 74 20 80L240 170L460 80C478 74 474 54 454 58Z" stroke="none"/><path d="M212 150L194 186M268 150L286 186" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/><g stroke="none"><rect x="183" y="170" width="20" height="42" rx="10"/><rect x="277" y="170" width="20" height="42" rx="10"/></g><path d="M216 84C216 48 264 48 264 84Z"/><path d="M240 58V84M222 70H258" fill="none" stroke-width="4"/><circle cx="240" cy="118" r="50" stroke-width="7"/><circle cx="240" cy="118" r="36" fill="#000" stroke="none"/><g transform="translate(240 118) rotate(-28)"><path d="M0 -9C-40 -17 -82 -14 -96 0C-82 14 -40 17 0 9C40 17 82 14 96 0C82 -14 40 -17 0 -9Z"/></g><circle cx="240" cy="118" r="13" stroke-width="5"/></g></svg>
   </div>
 </section>
 
 <section class="band" id="platforms">
-  <div class="wrap">
+  <div class="wrap"><div class="center">
     <h2>Pick your platform.</h2>
-    <p class="lead">The marked lines are all that changes.</p>
+    <p class="lead">The marked lines are all that changes.</p></div>
     <div class="swap">
       <div class="tabs" role="tablist" aria-label="Platform">
         <button type="button" class="tab" translate="no" role="tab" aria-selected="true" data-os="linux">Linux</button>
@@ -294,45 +265,40 @@ jobs:
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <div class="safehead"><h2>Safe by default.</h2><svg class="chute" viewBox="0 0 240 260" aria-hidden="true"><path d="M20 100 C20 40, 70 10, 120 10 C170 10, 220 40, 220 100 C204 90, 188 90, 172 100 C156 90, 136 90, 120 100 C104 90, 84 90, 68 100 C52 90, 36 90, 20 100 Z" fill="#fff"/><path d="M68 100 C66 60, 88 22, 120 10 M172 100 C174 60, 152 22, 120 10 M120 100 V10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M22 100 L104 196 M68 100 L110 194 M172 100 L130 194 M218 100 L136 196" fill="none" stroke="#5a5a5a" stroke-width="3" stroke-linecap="round"/><g><g transform="translate(85,180) scale(0.0713) translate(-112,-107)"><path fill="#fff" d="M603.00 150.00C570.24 150.00 540.52 154.11 508.63 161.29C487.82 219.41 480.67 287.67 480.67 349.26C480.67 376.41 481.84 403.43 483.63 430.51C523.36 427.64 563.15 425.68 603.00 425.68C642.85 425.68 682.64 427.64 722.37 430.51C724.16 403.43 725.33 376.41 725.33 349.26C725.33 287.67 718.18 219.41 697.37 161.29C665.48 154.11 635.76 150.00 603.00 150.00ZM603.00 474.00C543.67 474.00 482.76 476.06 423.29 482.02C391.30 485.23 357.01 488.69 326.71 499.79C291.54 512.67 271.51 529.57 246.09 556.19C252.98 533.03 258.59 516.56 274.58 497.73C312.88 452.63 384.52 441.71 440.19 434.69C438.20 405.13 436.83 376.05 436.83 346.40C436.83 286.33 445.14 233.32 461.09 175.56C420.13 192.37 384.44 210.76 349.78 238.75C244.78 323.58 208.43 439.56 197.53 569.43C188.30 574.25 175.95 579.81 168.15 586.56C162.01 591.88 157.98 596.78 154.82 604.33C148.57 619.26 150.00 654.15 150.00 671.29C150.00 692.12 148.69 744.91 155.64 762.27C160.02 773.22 165.43 778.49 175.11 784.88C183.64 790.51 194.78 793.29 202.44 798.29C206.84 801.16 206.29 801.13 208.76 805.42C210.56 808.53 220.84 865.34 222.85 874.42C233.39 922.06 258.89 1045.93 322.63 1045.93C343.43 1045.93 354.27 1031.59 354.27 1011.70C354.27 995.69 345.82 979.89 340.32 965.09C336.20 954.01 332.63 942.69 329.49 931.30C320.82 899.85 316.13 868.72 312.30 836.42C337.91 846.00 358.06 851.63 385.74 851.63C452.18 851.63 510.03 817.83 553.07 769.03C566.36 753.96 580.30 732.49 603.00 732.49C625.70 732.49 639.64 753.96 652.93 769.03C695.97 817.83 753.82 851.63 820.26 851.63C847.94 851.63 868.09 846.00 893.70 836.42C889.87 868.72 885.18 899.85 876.51 931.30C873.37 942.69 869.80 954.01 865.68 965.09C860.18 979.89 851.73 995.69 851.73 1011.70C851.73 1031.59 862.57 1045.93 883.37 1045.93C947.11 1045.93 972.61 922.06 983.15 874.42C985.16 865.34 995.44 808.53 997.24 805.42C999.71 801.13 999.16 801.16 1003.56 798.29C1011.22 793.29 1022.36 790.51 1030.89 784.88C1040.57 778.49 1045.98 773.22 1050.36 762.27C1057.31 744.91 1056.00 692.12 1056.00 671.29C1056.00 654.15 1057.43 619.26 1051.18 604.33C1048.02 596.78 1043.99 591.88 1037.85 586.56C1030.05 579.81 1017.70 574.25 1008.47 569.43C997.57 439.56 961.22 323.58 856.22 238.75C821.56 210.76 785.87 192.37 744.91 175.56C760.86 233.32 769.17 286.33 769.17 346.40C769.17 376.05 767.80 405.13 765.81 434.69C821.48 441.71 893.12 452.63 931.42 497.73C947.41 516.56 953.02 533.03 959.91 556.19C934.49 529.57 914.46 512.67 879.29 499.79C848.99 488.69 814.70 485.23 782.71 482.02C723.24 476.06 662.33 474.00 603.00 474.00ZM440.17 554.51C446.10 554.51 452.02 554.50 457.95 554.50C505.23 554.50 555.24 552.95 555.24 615.77C555.24 674.19 503.58 737.27 454.14 764.11C432.18 776.03 407.39 782.99 382.34 782.99C364.94 782.99 347.12 779.74 331.55 771.75C291.84 751.37 284.81 713.35 284.81 672.41C284.81 619.73 302.04 574.29 357.81 560.37C380.47 554.71 416.32 554.51 440.17 554.51ZM765.83 554.51C789.68 554.51 825.53 554.71 848.19 560.37C903.96 574.29 921.19 619.73 921.19 672.41C921.19 713.35 914.16 751.37 874.45 771.75C858.88 779.74 841.06 782.99 823.66 782.99C798.61 782.99 773.82 776.03 751.86 764.11C702.42 737.27 650.76 674.19 650.76 615.77C650.76 552.95 700.77 554.50 748.05 554.50C753.98 554.50 759.90 554.51 765.83 554.51Z"/></g></g></svg></div>
-    <div class="grid3">
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M30 32 H58 M48 32 V43 M57 32 V40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="32" r="16" fill="#fff"/><circle cx="20" cy="32" r="5.5" fill="#000"/></svg><h3>Keys stay put</h3><p>Jobs never see the key that connects Testpilot to your git service.</p></div>
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28 V20 a12 12 0 0 1 24 0 V28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="10" y="26" width="44" height="32" rx="8" fill="#fff"/><path d="M10 36 H54" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="32" cy="44" r="4.5" fill="#000"/><path d="M32 46 V51" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg><h3>No open ports</h3><p>Testpilot only calls out, so it works behind any firewall or home router.</p></div>
-      <div class="f"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="8" fill="#fff"/><path d="M14 33 H21 L27 22 L36 43 L42 33 H50" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg><h3>A black box</h3><p>Every run is logged, <code>testpilot why</code> shows what went wrong, and the machines of failed jobs can be kept.</p></div>
-    </div>
+<section class="band" id="safe">
+  <div class="wrap center"><h2>Safe by default.</h2></div>
+  <div class="cols">
+    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 12 20 3.500M16 7.500l3 3"/></svg><h3>Keys stay put</h3><p>Jobs never see the key that connects Testpilot to your git service.</p></div>
+    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="1.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg><h3>No open ports</h3><p>Testpilot only calls out, so it works behind any firewall or home router.</p></div>
+    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><h3>A black box</h3><p>Every run is logged, <code>testpilot why</code> shows what went wrong, and the machines of failed jobs can be kept.</p></div>
   </div>
 </section>
 
 <section class="band" id="badge">
   <div class="wrap split">
     <div>
-      <h2>Earn your wings.</h2>
+      <h2>A badge for your project.</h2>
       <p class="lead">Your badge follows your tests, and only counts jobs that ran on Testpilot.</p>
       <form class="maker">
         <p class="label">Paste a link to your GitHub project</p>
-        <div><input aria-label="Paste a link to your GitHub project" placeholder="https://github.com/you/your-app" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn solid">Copy badge</button></div>
+        <div><input aria-label="Paste a link to your GitHub project" placeholder="https://github.com/you/your-app" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn">Copy badge</button></div>
         <p class="found" hidden><img alt="" height="26"><span>Now paste it into your README.</span></p>
         <p class="lost" hidden>GitHub has no public project with a workflow there.</p>
       </form>
     </div>
     <div>
       <p class="label">In your README</p>
-      <div class="fan" aria-hidden="true">
-        <img src="assets/badge-gray.svg" alt="" width="87" height="20"><img src="assets/badge-red.svg" alt="" width="87" height="20"><img src="assets/badge-yellow.svg" alt="" width="87" height="20"><img src="assets/badge-green.svg" alt="" width="87" height="20">
-      </div>
+      <div class="card row"><img src="assets/badge-green.svg" alt="" width="122" height="28"></div>
       <p class="label">On every pull request</p>
-      <div class="card row"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 4.75 6 11.75 2.75 8.5"/></svg><img src="assets/testpilot-helmet-mark.svg" alt="" width="28" height="28"><div><b translate="no">testpilot / test</b> <span>Passed 4 jobs on Testpilot</span></div></div>
+      <div class="card row"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 4.75 6 11.75 2.75 8.5"/></svg><img class="mark" src="assets/testpilot-helmet-mark.svg" alt="" width="28" height="28"><div><b translate="no">testpilot / test</b> <span>Passed 4 jobs on Testpilot</span></div></div>
     </div>
   </div>
 </section>
 
-<section class="band closing">
-  <canvas class="sky" id="day" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <h2>Ready for takeoff.</h2>
-    <a class="btn solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+<section class="band">
+  <div class="wrap center">
+    <h2>Start with one machine.</h2>
+    <div class="ctas"><a class="btn big solid" href="docs.html#setup">Get started</a></div>
   </div>
 </section>
 
@@ -355,10 +321,13 @@ jobs:
 
 {{CONSENT}}
 <script src="copy.js"></script>
-<script src="sky.js"></script>
 <script src="race.js"></script>
-<script src="appear.js"></script>
 <script>
+// Light or dark, as the computer is until someone picks one.
+document.querySelector('.theme').onclick = () => {
+  const root = document.documentElement, dark = getComputedStyle(root).getPropertyValue('--light').trim() !== '1';
+  root.dataset.theme = localStorage.theme = dark ? 'light' : 'dark';
+};
 {
   // One pool file for every system. Only the marked lines change. Apple
   // devices and browsers run inside other machines, so they show a workflow
@@ -433,9 +402,6 @@ jobs:
     copy.disabled = true;
     setTimeout(() => { copy.textContent = label; copy.disabled = false; }, 1600);
   };
-
-  const fan = document.querySelector('.fan');
-  new IntersectionObserver(([e]) => fan.classList.toggle('open', e.isIntersecting), { threshold: .6 }).observe(fan);
 
   const git = document.querySelectorAll('#workflow .tab');
   git.forEach(t => t.onclick = () => {
