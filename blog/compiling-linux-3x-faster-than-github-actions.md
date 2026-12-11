@@ -3,6 +3,7 @@ description: GitHub’s runner took 7 minutes or 10, depending on which chip I g
 date: 2026-12-10
 author: Alex Gaetano Padula
 website: https://alexpadula.com
+image: compiling-linux-3x-faster-than-github-actions.jpg
 data: data/compiling-linux-3x-faster-than-github-actions.csv
 ---
 
@@ -158,4 +159,10 @@ cd benchtunnel
 ./benchtunnel run linux --runs 5
 ```
 
-[Give it a try](https://testpilot.ci/docs.html). If something doesn’t work, please [file an issue](https://github.com/testpilot-ci/benchtunnel/issues). There’s more to come.
+If something doesn’t work, please [file an issue](https://github.com/testpilot-ci/benchtunnel/issues).
+
+<div class="try">
+<p>Any machine can run your CI. Testpilot is free and open source.</p>
+<a class="btn solid" href="../docs.html">Get started</a>
+<a class="btn star" href="https://github.com/testpilot-ci/testpilot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4l2.35 4.76 5.25.77-3.8 3.7.9 5.23L11 16l-4.700 2.460.9-5.230-3.800-3.700 5.250-.770z"/><path d="M20 1l.7 2.300L23 4l-2.300.7L20 7l-.7-2.300L17 4l2.300-.7z"/><path d="M20.500 17l.5 1.500 1.500.5-1.500.5-.5 1.500-.5-1.500-1.500-.5 1.500-.5z"/></svg>Star on GitHub</a>
+</div>
