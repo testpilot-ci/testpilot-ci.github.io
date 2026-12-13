@@ -55,5 +55,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
       - id: deploy
         uses: actions/deploy-pages@v5
+      # GitHub has served empty pages after a publish. Look, publish once
+      # more if so, and fail when the site is still empty, so that it is told.
+      - id: live
+        continue-on-error: true
+        run: ./live.sh
+      - if: steps.live.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+      - if: steps.live.outcome == 'failure'
+        run: ./live.sh
