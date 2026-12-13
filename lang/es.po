@@ -235,8 +235,8 @@ msgstr "Cambiar tu elección"
 msgid "This website"
 msgstr "Este sitio web"
 
-msgid "GitHub hosts it and Google supplies the fonts, so both see your IP address. Your browser remembers your choice about analytics. There are no accounts or forms."
-msgstr "GitHub lo aloja y Google proporciona las fuentes, así que ambos ven tu dirección IP. Tu navegador recuerda tu elección sobre la analítica. No hay cuentas ni formularios."
+msgid "GitHub hosts it, so it sees your IP address. The fonts come from this site too. Your browser remembers your choice about analytics. There are no accounts or forms."
+msgstr "GitHub lo aloja, así que ve tu dirección IP. Las fuentes también salen de este sitio. Tu navegador recuerda tu elección sobre la analítica. No hay cuentas ni formularios."
 
 msgid "The program"
 msgstr "El programa"
@@ -466,8 +466,8 @@ msgstr "faltan 5:55"
 msgid "A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">See every run</a>"
 msgstr "Una compilación desde cero en una máquina de Google con 8 núcleos, contra el runner gratuito de GitHub con 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">Ver todas las pruebas</a>"
 
-msgid "GitHub is a registered trademark of GitHub, Inc. Its name and brand colors are used only to identify it. Testpilot is not affiliated with GitHub or endorsed by it."
-msgstr "GitHub es una marca registrada de GitHub, Inc. Su nombre y los colores de su marca se usan solo para identificarlo. Testpilot no está afiliado a GitHub ni cuenta con su respaldo."
+msgid "GitHub, GitLab, Bitbucket, Forgejo, Codeberg, Google, Google Cloud, Microsoft, Windows, Apple, macOS, Linux, Android, Docker, Discord and every other name of a company or product on these pages are trademarks of their owners. They and their brand colors are used only to identify them. Testpilot is not affiliated with any of them or endorsed by them."
+msgstr "GitHub, GitLab, Bitbucket, Forgejo, Codeberg, Google, Google Cloud, Microsoft, Windows, Apple, macOS, Linux, Android, Docker, Discord y cualquier otro nombre de empresa o producto en estas páginas son marcas de sus dueños. Ellos y sus colores de marca se usan solo para identificarlos. Testpilot no está afiliado a ninguno de ellos ni cuenta con su respaldo."
 
 msgid "Run GitHub Actions, GitLab and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
 msgstr "Ejecuta tareas de GitHub Actions, GitLab y Forgejo en los ordenadores que ya tienes. Cada tarea empieza limpia, sin factura por minuto."
