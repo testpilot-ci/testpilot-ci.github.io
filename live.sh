@@ -8,7 +8,7 @@
 site=${1:-https://testpilot.ci}
 for try in $(seq 1 "${TRIES:-12}"); do
   bad=
-  for page in / /docs.html /es/ /style.css /theme.js /copy.js; do
+  for page in / /docs.html /es/ /style.css /theme.js /copy.js /key.gpg; do
     # The question mark and what follows make GitHub fetch the page anew.
     body=$(curl -fsS --compressed --max-time 20 -H 'Accept-Encoding: gzip' "$site$page?live=$(date +%s)$try") || body=
     [ -n "$body" ] || bad="$bad $page"
