@@ -138,7 +138,7 @@ fill() { # file version robots name
 }
 
 rm -rf "$out" && mkdir -p "$out"
-cp -r index.html brand.html privacy.html users.html style.css *.js robots.txt favicon.ico icon* apple-touch-icon.png manifest.webmanifest CNAME assets "$out/"
+cp -r index.html brand.html privacy.html users.html style.css *.js robots.txt favicon.ico icon* apple-touch-icon.png manifest.webmanifest CNAME key.gpg assets "$out/"
 SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/brand.html" "$out/privacy.html" "$out/users.html"
 cp -r "$brand" "$out/assets/brand"
 (cd "$out/assets/brand" && python3 -m zipfile -c testpilot-brand.zip *)
