@@ -5,7 +5,7 @@
   const clocks = [...race.querySelectorAll('.lane b')];
   const done = clocks.map(e => e.textContent);
   const show = t => {
-    const s = Math.floor(t * 177);
+    const s = Math.floor(t * (race.dataset.done || 177));
     race.style.setProperty('--t', t);
     for (const e of clocks) e.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   };

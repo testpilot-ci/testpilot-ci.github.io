@@ -30,7 +30,9 @@ render() { # id
       while (match(s, /testpilot (setup github|[a-z]+( --[a-z]+)?)|[A-Za-z0-9_\/.-]+\.(env|sh|ps1|qcow2|vhdx|jsonl|nft|pem|md)(\.example)?|--[a-z]+-[a-z]+|[A-Z]+(_[A-Z]+)+(=[a-z-]+)?|SERVICE_?|BACKEND|RESUME|RUN|INSTANT|DISK|SIZE|IMAGE|KEEP|ARCH|LABELS|CPUS|MEMORY|SHARE|POOL|NAME=value|NOMBRE=valor|runs-on|owner\/repo|my-org|images\/guest|-PublicKey/)) {
         w = substr(s, RSTART, RLENGTH); t = substr(s, RSTART + RLENGTH)
         out = out substr(s, 1, RSTART - 1)
-        if (w == "testpilot help" && match(t, /^ [a-z]+/)) {
+        # A word such as linux.shell only starts like a file name.
+        if (w ~ /\.[a-z0-9]+$/ && t ~ /^[A-Za-z0-9]/) out = out w
+        else if (w == "testpilot help" && match(t, /^ [a-z]+/)) {
           w = w substr(t, 1, RLENGTH)
           out = out "<a href=\"#" substr(t, 2, RLENGTH - 1) "\"><code translate=\"no\">" w "</code></a>"
           t = substr(t, RLENGTH + 1)
@@ -65,7 +67,7 @@ render() { # id
         printf "<div class=\"card code\"><pre>"
         for (i = 1; i <= n; i++) { s = l[i]; sub(/^    /, "", s); printf "%s%s", (i > 1 ? "\n" : ""), esc(s) }
         printf "</pre></div>\n"
-      } else if (n == 1 && length($0) < 40 && $0 !~ /[.:]$/) {
+      } else if (n == 1 && length($0) < 40 && $0 !~ /([.:]|。|：)$/) {
         printf "<h3 id=\"%s-%s\">%s</h3>\n", id, slug($0), esc($0)
       } else {
         s = $0; gsub(/\n/, " ", s); printf "<p>%s</p>\n", mark(s)
@@ -73,23 +75,63 @@ render() { # id
     }'
 }
 
-section() { # id title
-  printf '<section id="%s"><h2>%s</h2>\n<!--help-->%s<!--/help-->\n</section>\n' "$1" "$2" "$(render "$1")"
+# fold closes the parts that few readers need on a first visit, from their
+# heading to the next one. A link to a heading inside still opens it.
+fold() {
+  perl -ne '
+    BEGIN { %f = map { $_ => 1 } qw(setup-checking-a-download setup-upgrading setup-removing-testpilot
+      backends-your-own-backend services-your-own-service services-your-own-script services-busy-services
+      services-large-fleets-on-github services-how-bitbucket-steps-are-handed-out services-bitbucket-limits
+      services-when-bitbucket-machines-are-lost) }
+    if (/^<!--nofold-->$/) { $off = 1; next }
+    if (!$off && /^<h3 id="([^"]+)"/) {
+      print "</div></details>\n" if $open; $open = $f{$1};
+      if ($open) { chomp; print "<details class=\"fold\"><summary>$_</summary><div>\n"; next }
+    }
+    print;
+    END { print "</div></details>\n" if $open }'
+}
+
+# heads lists the ids of a topic's headings in English, in their order.
+heads() { # id
+  render "$1" | grep -o '^<h3 id="[^"]*"' | cut -d'"' -f2
+}
+
+# same gives each heading the id of the English heading in its place, so
+# that links and folds work whatever a language calls it. If the language
+# has another number of headings, its own ids stay, and nothing is folded.
+same() { # english ids
+  IDS=$1 perl -0pe '
+    my @ids = split /\n/, $ENV{IDS};
+    my $n = () = /^<h3 id="/mg;
+    if ($n == @ids) { my $i = 0; s/^<h3 id="[^"]*"/"<h3 id=\"" . $ids[$i++] . "\""/mge } else { $_ = "<!--nofold-->\n$_" }'
+}
+
+section() { # id title [english ids]
+  printf '<section id="%s"><h2>%s</h2>\n<!--help-->%s<!--/help-->\n</section>\n' "$1" "$2" "$(render "$1" | same "${3-}" | fold)"
 }
 
 # docs writes the table of contents and the docs of one binary to files.
 docs() { # binary language name
   local tp=$1 lang=$2 v=$3 toc docs title
-  toc='<a href="#overview">Overview</a>'
+  # The topics are grouped in the menu, and any new one goes under More.
+  local -A group=([setup]=Start [backends]='Run jobs' [images]='Run jobs' [services]='Run jobs' [labels]='Run jobs'
+    [logs]='Look after it' [security]='Look after it')
+  local last=Start g
+  toc='<span class="grp">Start</span><a href="#overview">Overview</a>'
   # The overview ends with a line about the topics, and then their list.
-  docs=$(LC_ALL=$lang "$tp" help | awk -v RS= -v ORS='\n\n' '/(^|\n)    setup / {exit} NR > 1 {print last} {last = $0}' | section overview Overview)
+  local intro='/(^|\n)    setup / {exit} NR > 1 {print last} {last = $0}'
+  docs=$(LC_ALL=$lang "$tp" help | awk -v RS= -v ORS='\n\n' "$intro" | section overview Overview \
+    "$(LC_ALL=C "$tp" help | awk -v RS= -v ORS='\n\n' "$intro" | heads overview)")
   for t in $(LC_ALL=$lang "$tp" help | awk '/^    setup / {on = 1} on && /^    [a-z]/ {print $1}'); do
     title="$(tr '[:lower:]' '[:upper:]' <<<"${t:0:1}")${t:1}"
+    g=${group[$t]:-More}
+    [ "$g" != "$last" ] && toc+="<span class=\"grp\">$g</span>" && last=$g
     toc+="<a href=\"#$t\">$title</a>"
     if [ "$t" = config ]; then
       docs+=$(env -i "$tp" config | sed 's/^/    /' | section config Config)
     else
-      docs+=$(LC_ALL=$lang "$tp" help "$t" | section "$t" "$title")
+      docs+=$(LC_ALL=$lang "$tp" help "$t" | section "$t" "$title" "$(LC_ALL=C "$tp" help "$t" | heads "$t")")
     fi
   done
   printf '%s' "$toc" >"$tmp/$v.toc"
@@ -138,8 +180,8 @@ fill() { # file version robots name
 }
 
 rm -rf "$out" && mkdir -p "$out"
-cp -r index.html brand.html privacy.html users.html style.css *.js robots.txt favicon.ico icon* apple-touch-icon.png manifest.webmanifest CNAME key.gpg assets "$out/"
-SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/brand.html" "$out/privacy.html" "$out/users.html"
+cp -r index.html brand.html download.html privacy.html users.html style.css *.js robots.txt favicon.ico icon* apple-touch-icon.png manifest.webmanifest CNAME key.gpg assets "$out/"
+SITE=$site perl -pi -e 's/\{\{SITE\}\}/$ENV{SITE}/g' "$out/index.html" "$out/brand.html" "$out/download.html" "$out/privacy.html" "$out/users.html"
 cp -r "$brand" "$out/assets/brand"
 (cd "$out/assets/brand" && python3 -m zipfile -c testpilot-brand.zip *)
 for f in $(grep -oP '(?<=")assets/brand/[^"]+' brand.html); do
@@ -149,6 +191,14 @@ cp docs.html "$out/docs.html" && fill "$out/docs.html" "$latest" index,follow "$
 for v in "${older[@]}"; do
   cp docs.html "$out/docs-v$v.html" && fill "$out/docs-v$v.html" "$v" noindex,follow "$v"
 done
+
+# The download page names the newest release, and the size of each of its
+# files as GitHub gives them. Without an answer from GitHub it leaves the
+# sizes out.
+sizes=$(curl -fsS --max-time 20 "https://api.github.com/repos/testpilot-ci/testpilot/releases/tags/v$latest" |
+  python3 -c 'import json, sys; [print(a["name"], "%.1f MB" % (a["size"] / 1e6)) for a in json.load(sys.stdin)["assets"]]') || sizes=
+VERSION=$latest SIZES=$sizes perl -pi -e 'my %size = $ENV{SIZES} =~ /^(\S+) (.+)$/mg;
+  s/\{\{VERSION\}\}/$ENV{VERSION}/g; s/\{\{SIZE (\S+)\}\}/$size{$1} \/\/ ""/ge' "$out/download.html"
 
 # Every lang/CODE.po adds the site in another language. The docs in that
 # language come from the newest release.
@@ -183,7 +233,7 @@ blog/build.py "$out" "$site"
 cat >"$out/sitemap.xml" <<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-$(cd "$out" && for f in $(printf '%s\n' {,*/}{index,docs,brand,privacy,users}.html blog/*.html | sort -u); do
+$(cd "$out" && for f in $(printf '%s\n' {,*/}{index,docs,download,brand,privacy,users}.html blog/*.html | sort -u); do
     [ ! -f "$f" ] || echo "  <url><loc>$site/${f%index.html}</loc></url>"
   done)
 </urlset>

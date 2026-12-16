@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Testpilot</title>
+<meta name="description" content="Download Testpilot for Linux, macOS or Windows, and check that the download is the one its author signed.">
+<link rel="canonical" href="{{SITE}}/download.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Testpilot">
+<meta property="og:title" content="Download Testpilot">
+<meta property="og:description" content="Download Testpilot for Linux, macOS or Windows, and check that the download is the one its author signed.">
+<meta property="og:url" content="{{SITE}}/download.html">
+<meta property="og:image" content="{{SITE}}/assets/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Testpilot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<style>
+.cover{padding-block:clamp(56px,8vw,96px) clamp(32px,4vw,48px)}
+.title{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}
+.ver{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel2);font:500 14px var(--mono);text-decoration:none}
+.ver:hover{background:var(--line2)}
+.cover .lead a,.band p a{color:var(--link);text-decoration:none}
+.cover .lead a:hover,.band p a:hover{text-decoration:underline}
+/* One card for each system. The reader's own comes first, once a script knows it. */
+.systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.system{display:flex;flex-direction:column;padding:20px}
+.system.own{order:-1;border-color:var(--line2)}
+.system header{display:flex;align-items:center;gap:10px}
+.system h2{font-size:22px;letter-spacing:-.015em}
+.system header svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.yours{margin-inline-start:auto;padding:0 7px;border-radius:var(--r);background:var(--blue);color:#fff;font-size:12px;font-weight:500;line-height:20px}
+.builds{margin-top:16px}
+.build{padding-block:14px;border-top:1px solid var(--line)}
+.build>div{display:flex;align-items:center;gap:12px}
+.builds b{font-weight:500}
+.builds .btn{margin-inline-start:auto}
+.builds code{display:inline-block;margin-top:6px;padding:0;border:0;background:none;color:var(--mute);font-size:12.5px}
+.size{color:var(--mute);font-size:13px;white-space:nowrap}
+.size:empty{display:none}
+.builds p{margin-top:6px;color:var(--soft);font-size:14px;line-height:1.5}
+.term{margin-top:auto;padding-top:8px}
+.term .card{margin-top:12px;background:var(--bg)}
+.term pre{padding:12px 14px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.label{color:var(--mute);font-size:14px}
+.term .note{margin-top:8px;color:var(--mute);font-size:13px}
+.setup{display:inline-block;margin-top:14px;color:var(--ink);font-size:15px;font-weight:500;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.cap .copy{height:28px;padding:0 10px;font-size:13px}
+.code .cap{font-family:var(--sans);font-size:13px}
+/* Checking a download, one fold for each system. */
+.after{margin-top:16px}
+#check{margin-top:clamp(40px,5vw,64px)}
+.check>*{max-width:860px}
+.check h3{margin-top:40px}
+.check h2+p{margin-top:12px;color:var(--soft)}
+.fold{margin-top:12px;border:1px solid var(--line);border-radius:var(--r)}
+.fold summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;font-weight:500;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"";width:7px;height:7px;margin:-3px 4px 0 auto;border:solid var(--mute);border-width:0 1.75px 1.75px 0;rotate:45deg;transition:rotate .15s}
+.fold[open] summary::after{rotate:225deg;margin-top:3px}
+.fold summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.fold>div{padding:4px 16px 18px;border-top:1px solid var(--line)}
+.fold p{margin-top:14px;color:var(--soft);font-size:15px}
+.fold .card{margin-top:10px}
+.fold pre{padding:14px 16px;color:var(--ink);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fold .said pre{color:var(--soft)}
+.print{padding:16px;font:14px var(--mono);overflow-wrap:anywhere;letter-spacing:.02em}
+.check>p{margin-top:16px;color:var(--soft)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.more div{padding:20px}
+.more p{margin-top:6px;color:var(--soft);font-size:15px}
+.more h3{font-size:17px}
+@media(max-width:960px){.systems{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.more{grid-template-columns:minmax(0,1fr)}.print{padding:14px 12px;font-size:12px;letter-spacing:0}.fold pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}}
+</style>
+</head>
+<body>
+
+{{NAV}}
+<header class="cover">
+  <div class="wrap">
+    <div class="title"><h1>Download Testpilot</h1><a class="ver" href="https://github.com/testpilot-ci/testpilot/releases/latest" translate="no">v{{VERSION}}</a></div>
+    <p class="lead">The newest version, for Linux, macOS and Windows. See what changed in <a href="https://github.com/testpilot-ci/testpilot/releases/latest">the release on GitHub</a>.</p>
+  </div>
+</header>
+
+<section class="wrap" aria-label="Downloads">
+  <div class="systems">
+
+    <div class="card system" data-os="linux">
+      <header>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.500"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+        <h2 translate="no">Linux</h2>
+        <span class="yours" hidden>Your system</span>
+      </header>
+      <div class="builds">
+        <div class="build">
+          <div><b translate="no">x64</b><span class="size" translate="no">{{SIZE testpilot-linux-amd64.tar.gz}}</span><a class="btn" href="https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-linux-amd64.tar.gz">Download</a></div>
+          <code translate="no">testpilot-linux-amd64.tar.gz</code>
+          <p>Containers with Docker, and Linux, Windows and Android machines with QEMU.</p>
+        </div>
+        <div class="build">
+          <div><b translate="no">ARM64</b><span class="size" translate="no">{{SIZE testpilot-linux-arm64.tar.gz}}</span><a class="btn" href="https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-linux-arm64.tar.gz">Download</a></div>
+          <code translate="no">testpilot-linux-arm64.tar.gz</code>
+          <p>The same on an ARM server. Machines of the other kind run too, but slowly.</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="card code"><div class="cap"><span>Or in a terminal</span></div><pre translate="no">curl -fsSL https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-linux-amd64.tar.gz | tar xz</pre></div>
+        <p class="note">On ARM, write arm64 in place of amd64.</p>
+        <a class="setup" href="docs.html#setup-linux">Set it up on Linux</a>
+      </div>
+    </div>
+
+    <div class="card system" data-os="macos">
+      <header>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M2.500 18.500h19"/></svg>
+        <h2 translate="no">macOS</h2>
+        <span class="yours" hidden>Your system</span>
+      </header>
+      <div class="builds">
+        <div class="build">
+          <div><b translate="no">Apple silicon</b><span class="size" translate="no">{{SIZE testpilot-darwin-arm64.tar.gz}}</span><a class="btn" href="https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-darwin-arm64.tar.gz">Download</a></div>
+          <code translate="no">testpilot-darwin-arm64.tar.gz</code>
+          <p>macOS and Linux machines with Tart, two macOS ones at a time, with simulators for Apple devices inside.</p>
+        </div>
+        <div class="build">
+          <div><b translate="no">Intel</b><span class="size" translate="no">{{SIZE testpilot-darwin-amd64.tar.gz}}</span><a class="btn" href="https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-darwin-amd64.tar.gz">Download</a></div>
+          <code translate="no">testpilot-darwin-amd64.tar.gz</code>
+          <p>No macOS machines, as Tart needs Apple silicon. Linux and Windows machines run with QEMU.</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="card code"><div class="cap"><span>Or in a terminal</span></div><pre translate="no">curl -fsSL https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-darwin-arm64.tar.gz | tar xz</pre></div>
+        <p class="note">On Intel, write amd64 in place of arm64.</p>
+        <a class="setup" href="docs.html#setup-mac">Set it up on a Mac</a>
+      </div>
+    </div>
+
+    <div class="card system" data-os="windows">
+      <header>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M9 20h6M12 16v4"/></svg>
+        <h2 translate="no">Windows</h2>
+        <span class="yours" hidden>Your system</span>
+      </header>
+      <div class="builds">
+        <div class="build">
+          <div><b translate="no">x64</b><span class="size" translate="no">{{SIZE testpilot-windows-amd64.zip}}</span><a class="btn" href="https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-windows-amd64.zip">Download</a></div>
+          <code translate="no">testpilot-windows-amd64.zip</code>
+          <p>Linux and Windows machines with Hyper-V. The Linux build also runs in WSL2 on Windows 11.</p>
+        </div>
+        <div class="build">
+          <div><b translate="no">ARM64</b><span class="size" translate="no">{{SIZE testpilot-windows-arm64.zip}}</span><a class="btn" href="https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-windows-arm64.zip">Download</a></div>
+          <code translate="no">testpilot-windows-arm64.zip</code>
+          <p>The same program for Windows on ARM.</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="card code"><div class="cap"><span>Or in PowerShell</span></div><pre translate="no">curl.exe -fsSLO https://github.com/testpilot-ci/testpilot/releases/latest/download/testpilot-windows-amd64.zip</pre></div>
+        <p class="note">On ARM, write arm64 in place of amd64.</p>
+        <a class="setup" href="docs.html#setup-windows">Set it up on Windows</a>
+      </div>
+    </div>
+
+  </div>
+  <p class="label after">A download only unpacks Testpilot. The setup steps install it and start your first runners.</p>
+</section>
+
+<section class="band" id="check">
+  <div class="wrap check">
+    <h2>Check a download</h2>
+    <p>This shows that the file is the one Testpilot’s author signed, and that nobody changed it on the way to you.</p>
+
+    <details class="fold" data-os="linux" open>
+      <summary><span translate="no">Linux</span></summary>
+      <div>
+        <p>In a new folder, download the archive with the checksums, their signature and the key, and check them.</p>
+        <div class="card code"><div class="cap"><span>Terminal</span></div><pre translate="no">base=https://github.com/testpilot-ci/testpilot/releases/latest/download
+curl -fsSL --remote-name-all $base/testpilot-linux-amd64.tar.gz $base/checksums.txt $base/checksums.txt.asc
+curl -fsSLO https://testpilot.ci/key.gpg
+gpgv --keyring ./key.gpg checksums.txt.asc checksums.txt
+sha256sum -c --ignore-missing checksums.txt</pre></div>
+        <p>It should say Good signature, name the key below, and end with OK.</p>
+        <div class="card code said"><pre translate="no">gpgv:                using EDDSA key 56449EC587288155E9334E5B9C2F1D25C8B2BA06
+gpgv: Good signature from "Alex Gaetano Padula (Testpilot release signing)"
+testpilot-linux-amd64.tar.gz: OK</pre></div>
+        <p>Then unpack it with <code translate="no">tar xzf testpilot-linux-amd64.tar.gz</code>.</p>
+      </div>
+    </details>
+
+    <details class="fold" data-os="macos">
+      <summary><span translate="no">macOS</span></summary>
+      <div>
+        <p>Install GnuPG with <code translate="no">brew install gnupg</code>. Then, in a new folder, download and check the same way.</p>
+        <div class="card code"><div class="cap"><span>Terminal</span></div><pre translate="no">base=https://github.com/testpilot-ci/testpilot/releases/latest/download
+curl -fsSL --remote-name-all $base/testpilot-darwin-arm64.tar.gz $base/checksums.txt $base/checksums.txt.asc
+curl -fsSLO https://testpilot.ci/key.gpg
+gpgv --keyring ./key.gpg checksums.txt.asc checksums.txt
+grep testpilot-darwin-arm64.tar.gz checksums.txt | shasum -a 256 -c</pre></div>
+        <p>It should say Good signature, name the key below, and end with OK. Apple has also checked the program. To see that, unpack it and look at its signature.</p>
+        <div class="card code"><div class="cap"><span>Terminal</span></div><pre translate="no">tar xzf testpilot-darwin-arm64.tar.gz
+cd testpilot-darwin-arm64
+codesign -dv --verbose=2 testpilot
+codesign -vvvv -R=notarized --check-notarization testpilot</pre></div>
+        <p>The first should show this line, and the second should end with explicit requirement satisfied.</p>
+        <div class="card code said"><pre translate="no">Authority=Developer ID Application: Alex Padula (3T946GNZF6)</pre></div>
+        <p>On Intel, write amd64 in place of arm64.</p>
+      </div>
+    </details>
+
+    <details class="fold" data-os="windows">
+      <summary><span translate="no">Windows</span></summary>
+      <div>
+        <p>Unpack the zip, and look at the program’s signature in PowerShell. It is also under Digital Signatures in the file’s Properties.</p>
+        <div class="card code"><div class="cap"><span translate="no">PowerShell</span></div><pre translate="no">$s = Get-AuthenticodeSignature .\testpilot.exe
+$s.Status; $s.SignerCertificate.Subject</pre></div>
+        <p>It should say Valid, signed by <code translate="no">CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it.</p>
+        <p>Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above.</p>
+      </div>
+    </details>
+
+    <h3>The key</h3>
+    <p>Whoever could change a release could change key.gpg too. So make sure the key gpgv names has this fingerprint.</p>
+    <div class="card print" translate="no">56449EC587288155E9334E5B9C2F1D25C8B2BA06</div>
+    <p>You can compare it with <a href="https://github.com/testpilot-ci/testpilot#readme">Testpilot’s README on GitHub</a>, <a href="https://github.com/testpilot-ci/testpilot/blob/main/release/key.gpg">release/key.gpg</a> in its repository, <a href="docs.html#setup-checking-a-download">the docs</a>, and <a href="https://keyserver.ubuntu.com/pks/lookup?search=0x56449EC587288155E9334E5B9C2F1D25C8B2BA06&amp;op=index">keyserver.ubuntu.com</a>.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap more">
+    <div class="card">
+      <h3>Testpilot Cloud</h3>
+      <p>Cloud is not downloaded here. It is set up from <a href="https://cloud.testpilot.ci/">cloud.testpilot.ci</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Older versions</h3>
+      <p>Every earlier release is on <a href="https://github.com/testpilot-ci/testpilot/releases">the releases page on GitHub</a>.</p>
+    </div>
+  </div>
+</section>
+
+{{FOOTER}}
+<template id="copy"><button class="copy" type="button">Copy</button></template>
+<script src="copy.js"></script>
+<script>
+{
+  // Copy buttons, only where a script can use them.
+  document.querySelectorAll('.code .cap').forEach(c => c.append(document.getElementById('copy').content.cloneNode(true)));
+
+  // The reader's own system comes first, and its check is the one open.
+  const ua = navigator.userAgentData?.platform || navigator.userAgent;
+  const os = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ? '' : /Win/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'macos' : /Linux|X11/.test(ua) ? 'linux' : '';
+  const card = os && document.querySelector(`.system[data-os="${os}"]`);
+  if (card) {
+    card.classList.add('own');
+    card.querySelector('.yours').hidden = false;
+    document.querySelectorAll('.fold').forEach(f => f.open = f.dataset.os === os);
+  }
+}
+</script>
+</body>
+</html>

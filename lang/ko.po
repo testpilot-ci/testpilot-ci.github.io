@@ -4,9 +4,6 @@ msgstr "Language: ko\nX-Language-Name: 한국어\nContent-Type: text/plain; char
 msgid "Testpilot | Super fast CI runners on any machine or cloud"
 msgstr "Testpilot | 어떤 머신이나 클라우드에서도 매우 빠른 CI 러너"
 
-msgid "Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
-msgstr "GitHub Actions, GitLab, Forgejo 등 모든 Git 서비스를 위한 자체 호스팅 CI 러너입니다. 접근할 수 있는 머신이나 클라우드에서 실행합니다. 무료 오픈 소스입니다."
-
 msgid "New"
 msgstr "새 소식"
 
@@ -49,9 +46,6 @@ msgstr "메뉴"
 msgid "Your CI, on your own machines"
 msgstr "자신의 머신에서 돌리는 CI"
 
-msgid "Run GitHub Actions, GitLab and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
-msgstr "이미 가지고 있는 컴퓨터에서 GitHub Actions, GitLab, Forgejo 작업을 실행합니다. 모든 작업은 깨끗한 상태로 시작하며, 분 단위 요금은 없습니다."
-
 msgid "View on GitHub"
 msgstr "GitHub에서 보기"
 
@@ -76,14 +70,8 @@ msgstr "Testpilot은 무료 오픈 소스입니다. 가지고 있는 머신을 �
 msgid "Linux, Windows, macOS, Android, Apple devices and browsers"
 msgstr "Linux, Windows, macOS, Android, Apple 기기, 브라우저"
 
-msgid "GitHub Actions, GitLab and Forgejo"
-msgstr "GitHub Actions, GitLab, Forgejo"
-
 msgid "Have it run for you"
 msgstr "운영 맡기기"
-
-msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud or AWS account."
-msgstr "Testpilot Cloud는 같은 Testpilot을 자신의 Google Cloud 또는 AWS 계정에 명령 하나로 설치한 것입니다."
 
 msgid "A cache next door, and a daily limit on spending"
 msgstr "가까이에 있는 캐시, 지출에 대한 일일 한도"
@@ -127,9 +115,6 @@ msgstr "삭제"
 msgid "The machine is deleted, and the next one starts."
 msgstr "머신이 삭제되고 다음 머신이 시작됩니다."
 
-msgid "Built for the agentic era and the scale it requires"
-msgstr "에이전트 시대와 그에 필요한 규모를 위해 만들었습니다"
-
 msgid "Before they push"
 msgstr "푸시하기 전에"
 
@@ -147,12 +132,6 @@ msgstr "문서 내장"
 
 msgid "An agent can set up a host from <code>testpilot help</code> alone."
 msgstr "에이전트는 호스트를 설치할 때 <code>testpilot help</code> 하나면 충분합니다."
-
-msgid "Unlimited minutes"
-msgstr "실행 시간 무제한"
-
-msgid "Testpilot is free, so run as much as your machine can handle."
-msgstr "Testpilot은 무료이므로 머신이 감당하는 만큼 실행할 수 있습니다."
 
 msgid "Pick your platform"
 msgstr "플랫폼 선택"
@@ -430,16 +409,16 @@ msgstr "밝은 아바타"
 msgid "Colors"
 msgstr "색상"
 
-msgid "One blue and two greys, with white and black. Click one to copy it."
+msgid "One blue and two grays, with white and black. Click one to copy it."
 msgstr "파랑 하나와 회색 둘, 그리고 흰색과 검은색입니다. 누르면 복사됩니다."
 
 msgid "Blue"
 msgstr "파랑"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "밝은 회색"
 
-msgid "Dark grey"
+msgid "Dark gray"
 msgstr "어두운 회색"
 
 msgid "White"
@@ -526,7 +505,7 @@ msgstr "GitHub를 쓰지 않으시나요? 이름, 링크, 로고를 다음 주�
 msgid "The logo"
 msgstr "로고"
 
-msgid "It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is grey until someone points at it."
+msgid "It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is gray until someone points at it."
 msgstr "배경이 투명하고 도형만 들어 있는 20 kB 이하의 SVG여야 하므로 글자는 패스로 바꿔 주십시오. 여기 있는 로고는 가리키기 전까지 모두 회색이므로 한 가지 색이 가장 좋습니다."
 
 msgid "Coming off"
@@ -544,26 +523,11 @@ msgstr "요청한 곳만 올라갑니다. 요청한 분이 회사를 대표할 �
 msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
 msgstr "GitHub Actions, GitLab, Bitbucket, Forgejo 등 모든 Git 서비스를 위한 자체 호스팅 CI 러너입니다. 접근할 수 있는 머신이나 클라우드에서 실행합니다. 무료 오픈 소스입니다."
 
-msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
-msgstr "이미 가지고 있는 컴퓨터에서 GitHub Actions, GitLab, Bitbucket, Forgejo 작업을 실행합니다. 모든 작업은 깨끗한 상태로 시작하며, 분 단위 요금은 없습니다."
-
 msgid "GitHub Actions, GitLab, Bitbucket and Forgejo"
 msgstr "GitHub Actions, GitLab, Bitbucket, Forgejo"
 
-msgid "Teams that run their CI on Testpilot, and asked to be named here."
-msgstr "Testpilot에서 CI를 실행하며 이름 공개를 요청한 팀입니다."
-
-msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
-msgstr "요청한 곳만 올라갑니다. 요청한 분이 회사를 대표할 수 있는지 확인하며, 저희가 임의로 추가하는 곳은 없습니다."
-
-msgid "See them all"
-msgstr "모두 보기"
-
 msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud, AWS or Azure account."
 msgstr "Testpilot Cloud는 같은 Testpilot을 자신의 Google Cloud, AWS 또는 Azure 계정에 명령 하나로 설치한 것입니다."
-
-msgid "And from the same setup"
-msgstr "같은 설치로 이것도 됩니다"
 
 msgid "Failed jobs explained"
 msgstr "실패한 작업 설명"
@@ -574,18 +538,6 @@ msgstr "모든 작업과 비용 대시보드"
 msgid "Messages to your chat"
 msgstr "채팅 알림"
 
-msgid "Explains failed jobs"
-msgstr "실패한 작업을 설명합니다"
-
-msgid "Shows every job and dollar"
-msgstr "모든 작업과 비용을 보여 줍니다"
-
-msgid "Tells your chat"
-msgstr "채팅으로 알립니다"
-
-msgid "One command to set up, one price a month"
-msgstr "설치는 명령 하나, 요금은 월 하나"
-
 msgid "A new machine for every job from GitHub, GitLab, Codeberg or Bitbucket, deleted after"
 msgstr "GitHub, GitLab, Codeberg, Bitbucket의 작업마다 새 머신, 끝나면 삭제"
 
@@ -595,14 +547,128 @@ msgstr "모든 변경 사항 리뷰"
 msgid "Dependency scans of GitHub’s jobs"
 msgstr "GitHub 작업의 의존성 스캔"
 
-msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud or AWS account, and does the work around it."
-msgstr "Testpilot Cloud는 GitHub, GitLab, Codeberg, Bitbucket의 모든 작업을 자신의 Google Cloud 또는 AWS 계정의 새 머신에서 실행하고, 그 주변 일도 맡아 처리합니다."
+msgid "Download"
+msgstr "다운로드"
 
-msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud, AWS or Azure account, and does the work around it."
-msgstr "Testpilot Cloud는 GitHub, GitLab, Codeberg, Bitbucket의 모든 작업을 자신의 Google Cloud, AWS 또는 Azure 계정의 새 머신에서 실행하고, 그 주변 일도 맡아 처리합니다."
+msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, and it’s free, so run as much as your machines can take."
+msgstr "GitHub Actions, GitLab, Bitbucket, Forgejo 작업을 이미 가진 컴퓨터에서 실행하십시오. 모든 작업은 깨끗한 상태로 시작하고, 무료이니 머신이 감당하는 만큼 얼마든지 실행할 수 있습니다."
 
-msgid "Reviews every change"
-msgstr "모든 변경 사항을 리뷰합니다"
+msgid "Agents can use it too"
+msgstr "에이전트도 쓸 수 있습니다"
 
-msgid "Scans the dependencies of GitHub’s jobs"
-msgstr "GitHub 작업의 의존성을 스캔합니다"
+msgid "Download Testpilot"
+msgstr "Testpilot 다운로드"
+
+msgid "Download Testpilot for Linux, macOS or Windows, and check that the download is the one its author signed."
+msgstr "Linux, macOS, Windows용 Testpilot을 내려받고, 작성자가 서명한 파일인지 확인하십시오."
+
+msgid "The newest version, for Linux, macOS and Windows. See what changed in <a href=\"https://github.com/testpilot-ci/testpilot/releases/latest\">the release on GitHub</a>."
+msgstr "Linux, macOS, Windows용 최신 버전입니다. 바뀐 내용은 <a href=\"https://github.com/testpilot-ci/testpilot/releases/latest\">GitHub의 릴리스</a>에서 보십시오."
+
+msgid "Downloads"
+msgstr "다운로드 파일"
+
+msgid "Your system"
+msgstr "사용 중인 시스템"
+
+msgid "Containers with Docker, and Linux, Windows and Android machines with QEMU."
+msgstr "Docker 컨테이너, 그리고 QEMU로 실행하는 Linux, Windows, Android 머신."
+
+msgid "The same on an ARM server. Machines of the other kind run too, but slowly."
+msgstr "ARM 서버용 같은 프로그램입니다. 다른 종류의 머신도 실행되지만 느립니다."
+
+msgid "Or in a terminal"
+msgstr "터미널에서는"
+
+msgid "On ARM, write arm64 in place of amd64."
+msgstr "ARM에서는 amd64 대신 arm64를 쓰십시오."
+
+msgid "Set it up on Linux"
+msgstr "Linux에 설치하기"
+
+msgid "macOS and Linux machines with Tart, two macOS ones at a time, with simulators for Apple devices inside."
+msgstr "Tart로 실행하는 macOS와 Linux 머신. macOS는 한 번에 두 대까지이며, Apple 기기용 시뮬레이터가 들어 있습니다."
+
+msgid "No macOS machines, as Tart needs Apple silicon. Linux and Windows machines run with QEMU."
+msgstr "Tart에는 Apple silicon이 필요하므로 macOS 머신은 실행되지 않습니다. Linux와 Windows 머신은 QEMU로 실행됩니다."
+
+msgid "On Intel, write amd64 in place of arm64."
+msgstr "Intel에서는 arm64 대신 amd64를 쓰십시오."
+
+msgid "Set it up on a Mac"
+msgstr "Mac에 설치하기"
+
+msgid "Linux and Windows machines with Hyper-V. The Linux build also runs in WSL2 on Windows 11."
+msgstr "Hyper-V로 실행하는 Linux와 Windows 머신. Linux 버전은 Windows 11의 WSL2에서도 실행됩니다."
+
+msgid "The same program for Windows on ARM."
+msgstr "ARM용 Windows를 위한 같은 프로그램입니다."
+
+msgid "Or in PowerShell"
+msgstr "PowerShell에서는"
+
+msgid "Set it up on Windows"
+msgstr "Windows에 설치하기"
+
+msgid "A download only unpacks Testpilot. The setup steps install it and start your first runners."
+msgstr "내려받기만 하면 Testpilot의 압축이 풀릴 뿐입니다. 설치 단계를 따라야 설치되고 첫 러너가 시작됩니다."
+
+msgid "Check a download"
+msgstr "내려받은 파일 확인"
+
+msgid "This shows that the file is the one Testpilot’s author signed, and that nobody changed it on the way to you."
+msgstr "파일이 Testpilot 작성자가 서명한 것이며, 전달되는 동안 누구도 바꾸지 않았음을 확인합니다."
+
+msgid "In a new folder, download the archive with the checksums, their signature and the key, and check them."
+msgstr "새 폴더에 압축 파일과 체크섬, 그 서명, 키를 내려받아 확인합니다."
+
+msgid "Terminal"
+msgstr "터미널"
+
+msgid "It should say Good signature, name the key below, and end with OK."
+msgstr "Good signature라고 나오고, 아래 키를 가리키며, OK로 끝나야 합니다."
+
+msgid "It should say Good signature, name the key below, and end with OK. Apple has also checked the program. To see that, unpack it and look at its signature."
+msgstr "Good signature라고 나오고, 아래 키를 가리키며, OK로 끝나야 합니다. Apple도 프로그램을 확인했습니다. 이를 보려면 압축을 풀고 서명을 살펴보십시오."
+
+msgid "The first should show this line, and the second should end with explicit requirement satisfied."
+msgstr "첫 명령은 이 줄을 보여 주고, 두 번째 명령은 explicit requirement satisfied로 끝나야 합니다."
+
+msgid "Unpack the zip, and look at the program’s signature in PowerShell. It is also under Digital Signatures in the file’s Properties."
+msgstr "zip의 압축을 풀고 PowerShell에서 프로그램의 서명을 살펴보십시오. 파일 속성의 디지털 서명 탭에서도 볼 수 있습니다."
+
+msgid "Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above."
+msgstr "Windows에는 gpgv가 없으므로 zip 자체는 위와 같이 Linux나 Mac 컴퓨터에서 확인하십시오."
+
+msgid "The key"
+msgstr "키"
+
+msgid "Whoever could change a release could change key.gpg too. So make sure the key gpgv names has this fingerprint."
+msgstr "릴리스를 바꿀 수 있는 사람은 key.gpg도 바꿀 수 있습니다. 그러니 gpgv가 가리키는 키의 지문이 이것인지 확인하십시오."
+
+msgid "You can compare it with <a href=\"https://github.com/testpilot-ci/testpilot#readme\">Testpilot’s README on GitHub</a>, <a href=\"https://github.com/testpilot-ci/testpilot/blob/main/release/key.gpg\">release/key.gpg</a> in its repository, <a href=\"docs.html#setup-checking-a-download\">the docs</a>, and <a href=\"https://keyserver.ubuntu.com/pks/lookup?search=0x56449EC587288155E9334E5B9C2F1D25C8B2BA06&amp;op=index\">keyserver.ubuntu.com</a>."
+msgstr "<a href=\"https://github.com/testpilot-ci/testpilot#readme\">GitHub의 Testpilot README</a>, 저장소의 <a href=\"https://github.com/testpilot-ci/testpilot/blob/main/release/key.gpg\">release/key.gpg</a>, <a href=\"docs.html#setup-checking-a-download\">문서</a>, <a href=\"https://keyserver.ubuntu.com/pks/lookup?search=0x56449EC587288155E9334E5B9C2F1D25C8B2BA06&amp;op=index\">keyserver.ubuntu.com</a>과 대조할 수 있습니다."
+
+msgid "Testpilot Cloud"
+msgstr "Testpilot Cloud"
+
+msgid "Cloud is not downloaded here. It is set up from <a href=\"https://cloud.testpilot.ci/\">cloud.testpilot.ci</a>."
+msgstr "Cloud는 여기서 내려받지 않습니다. <a href=\"https://cloud.testpilot.ci/\">cloud.testpilot.ci</a>에서 설치합니다."
+
+msgid "Older versions"
+msgstr "이전 버전"
+
+msgid "Every earlier release is on <a href=\"https://github.com/testpilot-ci/testpilot/releases\">the releases page on GitHub</a>."
+msgstr "이전 릴리스는 모두 <a href=\"https://github.com/testpilot-ci/testpilot/releases\">GitHub의 릴리스 페이지</a>에 있습니다."
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Run jobs"
+msgstr "작업 실행"
+
+msgid "Look after it"
+msgstr "운영"
+
+msgid "More"
+msgstr "더 보기"

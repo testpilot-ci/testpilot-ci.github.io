@@ -4,9 +4,6 @@ msgstr "Language: pt-BR\nX-Language-Name: Português (Brasil)\nContent-Type: tex
 msgid "Testpilot | Super fast CI runners on any machine or cloud"
 msgstr "Testpilot | Runners de CI superrápidos em qualquer máquina ou nuvem"
 
-msgid "Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
-msgstr "Runners de CI auto-hospedados para GitHub Actions, GitLab, Forgejo ou qualquer serviço git, em máquinas que você alcança ou na nuvem. Grátis e de código aberto."
-
 msgid "New"
 msgstr "Novo"
 
@@ -49,9 +46,6 @@ msgstr "Menu"
 msgid "Your CI, on your own machines"
 msgstr "Seu CI, nas suas próprias máquinas"
 
-msgid "Run GitHub Actions, GitLab and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
-msgstr "Execute jobs do GitHub Actions, GitLab e Forgejo nos computadores que você já tem. Cada job começa limpo, sem cobrança por minuto."
-
 msgid "View on GitHub"
 msgstr "Ver no GitHub"
 
@@ -76,14 +70,8 @@ msgstr "O Testpilot é grátis e de código aberto. Ele transforma as máquinas 
 msgid "Linux, Windows, macOS, Android, Apple devices and browsers"
 msgstr "Linux, Windows, macOS, Android, dispositivos Apple e navegadores"
 
-msgid "GitHub Actions, GitLab and Forgejo"
-msgstr "GitHub Actions, GitLab e Forgejo"
-
 msgid "Have it run for you"
 msgstr "Deixe que rodem para você"
-
-msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud or AWS account."
-msgstr "O Testpilot Cloud é o mesmo Testpilot, configurado com um comando na sua própria conta do Google Cloud ou da AWS."
 
 msgid "A cache next door, and a daily limit on spending"
 msgstr "Um cache ao lado e um limite diário de gasto"
@@ -127,9 +115,6 @@ msgstr "Apagar"
 msgid "The machine is deleted, and the next one starts."
 msgstr "A máquina é apagada, e a próxima inicia."
 
-msgid "Built for the agentic era and the scale it requires"
-msgstr "Feito para a era dos agentes e para a escala que ela exige"
-
 msgid "Before they push"
 msgstr "Antes do push"
 
@@ -147,12 +132,6 @@ msgstr "Docs incluídas"
 
 msgid "An agent can set up a host from <code>testpilot help</code> alone."
 msgstr "Um agente consegue configurar um host só com <code>testpilot help</code>."
-
-msgid "Unlimited minutes"
-msgstr "Minutos ilimitados"
-
-msgid "Testpilot is free, so run as much as your machine can handle."
-msgstr "O Testpilot é grátis, então execute o quanto a sua máquina aguentar."
 
 msgid "Pick your platform"
 msgstr "Escolha sua plataforma"
@@ -430,17 +409,8 @@ msgstr "Avatar claro"
 msgid "Colors"
 msgstr "Cores"
 
-msgid "One blue and two greys, with white and black. Click one to copy it."
-msgstr "Um azul e dois cinzas, com branco e preto. Clique em uma cor para copiá-la."
-
 msgid "Blue"
 msgstr "Azul"
-
-msgid "Light grey"
-msgstr "Cinza claro"
-
-msgid "Dark grey"
-msgstr "Cinza escuro"
 
 msgid "White"
 msgstr "Branco"
@@ -526,9 +496,6 @@ msgstr "Não usa o GitHub? Envie o seu nome, link e logo para <a href=\"mailto:p
 msgid "The logo"
 msgstr "O logo"
 
-msgid "It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is grey until someone points at it."
-msgstr "É um SVG de 20 kB ou menos, com fundo transparente e só formas, então converta o texto em caminhos. Uma cor fica melhor, já que todo logo aqui é cinza até alguém apontar para ele."
-
 msgid "Coming off"
 msgstr "Para sair"
 
@@ -544,26 +511,11 @@ msgstr "Só quem pede. Conferimos se quem pede pode falar pela empresa, e não i
 msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
 msgstr "Runners de CI auto-hospedados para GitHub Actions, GitLab, Bitbucket, Forgejo ou qualquer serviço git, em máquinas que você alcança ou na nuvem. Grátis e de código aberto."
 
-msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
-msgstr "Execute jobs do GitHub Actions, GitLab, Bitbucket e Forgejo nos computadores que você já tem. Cada job começa limpo, sem cobrança por minuto."
-
 msgid "GitHub Actions, GitLab, Bitbucket and Forgejo"
 msgstr "GitHub Actions, GitLab, Bitbucket e Forgejo"
 
-msgid "Teams that run their CI on Testpilot, and asked to be named here."
-msgstr "Equipes que rodam o CI no Testpilot e pediram para ser citadas aqui."
-
-msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
-msgstr "Só quem pede. Conferimos se quem pede pode falar pela empresa, e não incluímos ninguém por conta própria."
-
-msgid "See them all"
-msgstr "Ver todas"
-
 msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud, AWS or Azure account."
 msgstr "O Testpilot Cloud é o mesmo Testpilot, configurado com um comando na sua própria conta do Google Cloud, da AWS ou do Azure."
-
-msgid "And from the same setup"
-msgstr "E, na mesma configuração"
 
 msgid "Failed jobs explained"
 msgstr "Jobs com falha explicados"
@@ -574,19 +526,6 @@ msgstr "Um painel de cada job e cada dólar"
 msgid "Messages to your chat"
 msgstr "Mensagens no seu chat"
 
-msgid "Explains failed jobs"
-msgstr "Explica jobs com falha"
-
-msgid "Shows every job and dollar"
-msgstr "Mostra cada job e cada dólar"
-
-msgid "Tells your chat"
-msgstr "Avisa o seu chat"
-
-msgid "One command to set up, one price a month"
-msgstr "Um comando para configurar, um preço por mês"
-
-
 msgid "A new machine for every job from GitHub, GitLab, Codeberg or Bitbucket, deleted after"
 msgstr "Uma máquina nova para cada job do GitHub, GitLab, Codeberg ou Bitbucket, apagada depois"
 
@@ -596,14 +535,140 @@ msgstr "Revisões de cada alteração"
 msgid "Dependency scans of GitHub’s jobs"
 msgstr "Análises de dependências dos jobs do GitHub"
 
-msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud or AWS account, and does the work around it."
-msgstr "O Testpilot Cloud executa cada job do GitHub, GitLab, Codeberg ou Bitbucket em uma máquina nova, na sua própria conta do Google Cloud ou da AWS, e cuida do trabalho ao redor."
+msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, and it’s free, so run as much as your machines can take."
+msgstr "Execute jobs do GitHub Actions, GitLab, Bitbucket e Forgejo nos computadores que você já tem. Cada job começa limpo, e é grátis, então execute o quanto as suas máquinas aguentarem."
 
-msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud, AWS or Azure account, and does the work around it."
-msgstr "O Testpilot Cloud executa cada job do GitHub, GitLab, Codeberg ou Bitbucket em uma máquina nova, na sua própria conta do Google Cloud, da AWS ou do Azure, e cuida do trabalho ao redor."
+msgid "Agents can use it too"
+msgstr "Os agentes também podem usar"
 
-msgid "Reviews every change"
-msgstr "Revisa cada alteração"
+msgid "One blue and two grays, with white and black. Click one to copy it."
+msgstr "Um azul e dois cinzas, com branco e preto. Clique em uma cor para copiá-la."
 
-msgid "Scans the dependencies of GitHub’s jobs"
-msgstr "Analisa as dependências dos jobs do GitHub"
+msgid "Light gray"
+msgstr "Cinza claro"
+
+msgid "Dark gray"
+msgstr "Cinza escuro"
+
+msgid "It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is gray until someone points at it."
+msgstr "É um SVG de 20 kB ou menos, com fundo transparente e só formas, então converta o texto em caminhos. Uma cor fica melhor, já que todo logo aqui é cinza até alguém apontar para ele."
+
+msgid "Start"
+msgstr "Primeiros passos"
+
+msgid "Run jobs"
+msgstr "Executar jobs"
+
+msgid "Look after it"
+msgstr "Manutenção"
+
+msgid "More"
+msgstr "Mais"
+
+msgid "Download"
+msgstr "Baixar"
+
+msgid "Download Testpilot"
+msgstr "Baixar o Testpilot"
+
+msgid "Download Testpilot for Linux, macOS or Windows, and check that the download is the one its author signed."
+msgstr "Baixe o Testpilot para Linux, macOS ou Windows, e confira se o download é o mesmo que o autor assinou."
+
+msgid "The newest version, for Linux, macOS and Windows. See what changed in <a href=\"https://github.com/testpilot-ci/testpilot/releases/latest\">the release on GitHub</a>."
+msgstr "A versão mais recente, para Linux, macOS e Windows. Veja o que mudou <a href=\"https://github.com/testpilot-ci/testpilot/releases/latest\">na versão no GitHub</a>."
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Your system"
+msgstr "Seu sistema"
+
+msgid "Containers with Docker, and Linux, Windows and Android machines with QEMU."
+msgstr "Contêineres com Docker, e máquinas Linux, Windows e Android com QEMU."
+
+msgid "The same on an ARM server. Machines of the other kind run too, but slowly."
+msgstr "O mesmo num servidor ARM. Máquinas do outro tipo também funcionam, mas devagar."
+
+msgid "Or in a terminal"
+msgstr "Ou num terminal"
+
+msgid "On ARM, write arm64 in place of amd64."
+msgstr "Em ARM, escreva arm64 no lugar de amd64."
+
+msgid "Set it up on Linux"
+msgstr "Configurar no Linux"
+
+msgid "macOS and Linux machines with Tart, two macOS ones at a time, with simulators for Apple devices inside."
+msgstr "Máquinas macOS e Linux com Tart, duas de macOS por vez, com simuladores de dispositivos Apple dentro."
+
+msgid "No macOS machines, as Tart needs Apple silicon. Linux and Windows machines run with QEMU."
+msgstr "Sem máquinas macOS, porque o Tart precisa de Apple silicon. As máquinas Linux e Windows funcionam com QEMU."
+
+msgid "On Intel, write amd64 in place of arm64."
+msgstr "Em Intel, escreva amd64 no lugar de arm64."
+
+msgid "Set it up on a Mac"
+msgstr "Configurar num Mac"
+
+msgid "Linux and Windows machines with Hyper-V. The Linux build also runs in WSL2 on Windows 11."
+msgstr "Máquinas Linux e Windows com Hyper-V. A versão para Linux também funciona no WSL2 do Windows 11."
+
+msgid "The same program for Windows on ARM."
+msgstr "O mesmo programa para Windows em ARM."
+
+msgid "Or in PowerShell"
+msgstr "Ou no PowerShell"
+
+msgid "Set it up on Windows"
+msgstr "Configurar no Windows"
+
+msgid "A download only unpacks Testpilot. The setup steps install it and start your first runners."
+msgstr "O download só traz o Testpilot descompactado. As etapas de configuração o instalam e iniciam os seus primeiros runners."
+
+msgid "Check a download"
+msgstr "Verificar um download"
+
+msgid "This shows that the file is the one Testpilot’s author signed, and that nobody changed it on the way to you."
+msgstr "Isto mostra que o arquivo é o mesmo que o autor do Testpilot assinou, e que ninguém o alterou no caminho até você."
+
+msgid "In a new folder, download the archive with the checksums, their signature and the key, and check them."
+msgstr "Numa pasta nova, baixe o arquivo compactado com os checksums, a assinatura deles e a chave, e verifique tudo."
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "It should say Good signature, name the key below, and end with OK."
+msgstr "Ele deve dizer Good signature, citar a chave abaixo e terminar com OK."
+
+msgid "It should say Good signature, name the key below, and end with OK. Apple has also checked the program. To see that, unpack it and look at its signature."
+msgstr "Ele deve dizer Good signature, citar a chave abaixo e terminar com OK. A Apple também verificou o programa. Para ver isso, descompacte-o e veja a assinatura dele."
+
+msgid "The first should show this line, and the second should end with explicit requirement satisfied."
+msgstr "O primeiro deve mostrar esta linha, e o segundo deve terminar com explicit requirement satisfied."
+
+msgid "Unpack the zip, and look at the program’s signature in PowerShell. It is also under Digital Signatures in the file’s Properties."
+msgstr "Descompacte o zip e veja a assinatura do programa no PowerShell. Ela também aparece em Digital Signatures, nas Properties do arquivo."
+
+msgid "Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above."
+msgstr "O Windows não tem gpgv, então verifique o próprio zip num computador Linux ou Mac, como acima."
+
+msgid "The key"
+msgstr "A chave"
+
+msgid "Whoever could change a release could change key.gpg too. So make sure the key gpgv names has this fingerprint."
+msgstr "Quem pudesse alterar uma versão poderia alterar também o key.gpg. Então confira se a chave que o gpgv cita tem esta impressão digital."
+
+msgid "You can compare it with <a href=\"https://github.com/testpilot-ci/testpilot#readme\">Testpilot’s README on GitHub</a>, <a href=\"https://github.com/testpilot-ci/testpilot/blob/main/release/key.gpg\">release/key.gpg</a> in its repository, <a href=\"docs.html#setup-checking-a-download\">the docs</a>, and <a href=\"https://keyserver.ubuntu.com/pks/lookup?search=0x56449EC587288155E9334E5B9C2F1D25C8B2BA06&amp;op=index\">keyserver.ubuntu.com</a>."
+msgstr "Você pode compará-la com <a href=\"https://github.com/testpilot-ci/testpilot#readme\">o README do Testpilot no GitHub</a>, <a href=\"https://github.com/testpilot-ci/testpilot/blob/main/release/key.gpg\">release/key.gpg</a> no repositório, <a href=\"docs.html#setup-checking-a-download\">a documentação</a> e <a href=\"https://keyserver.ubuntu.com/pks/lookup?search=0x56449EC587288155E9334E5B9C2F1D25C8B2BA06&amp;op=index\">keyserver.ubuntu.com</a>."
+
+msgid "Testpilot Cloud"
+msgstr "Testpilot Cloud"
+
+msgid "Cloud is not downloaded here. It is set up from <a href=\"https://cloud.testpilot.ci/\">cloud.testpilot.ci</a>."
+msgstr "O Cloud não é baixado aqui. Ele é configurado a partir de <a href=\"https://cloud.testpilot.ci/\">cloud.testpilot.ci</a>."
+
+msgid "Older versions"
+msgstr "Versões anteriores"
+
+msgid "Every earlier release is on <a href=\"https://github.com/testpilot-ci/testpilot/releases\">the releases page on GitHub</a>."
+msgstr "Todas as versões anteriores estão <a href=\"https://github.com/testpilot-ci/testpilot/releases\">na página de releases do GitHub</a>."
