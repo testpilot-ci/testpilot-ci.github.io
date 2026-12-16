@@ -18,9 +18,9 @@ The site is then at http://localhost:8000. `bins` holds one Testpilot for each v
 
 ## Languages
 
-Each file in `lang` is one language. Whatever it leaves out stays in English, so a partial one is welcome. The docs are translated in [Testpilot itself](https://github.com/testpilot-ci/testpilot/blob/main/CONTRIBUTING.md).
+Each file in `lang` is one language, of the seven the menu names in its order, English, Português (Brasil), Español (América Latina), 日本語, 한국어, Français and Deutsch. The build stops for a language that lacks a piece of text or holds one another does not, so a language is shown only once it is whole, and all of them change together. The docs are translated in [Testpilot itself](https://github.com/testpilot-ci/testpilot/blob/main/CONTRIBUTING.md). The translations are ours, not reviewed by native speakers, and each page in another language says so.
 
-To add a language, save [template.pot](https://testpilot.ci/template.pot) as `lang/CODE.po`, such as `lang/fr.po` for French. Give the language's name at the top, fill in each empty `msgstr`, keep any tags such as `<code>` as they are, and open a pull request. [Poedit](https://poedit.net) can edit these files, and update one from the template when the English changes.
+[template.pot](https://testpilot.ci/template.pot) lists every piece of text there is. Keep any tags such as `<code>` as they are. The privacy page stays in English, which binds, with one line in each language saying so.
 
 ## Used by
 

@@ -4,9 +4,10 @@
     translate.py _site https://testpilot.ci
 
 Each lang/CODE.po holds the English text of the site, with a translation
-below each piece. It becomes the pages in _site/CODE. Text with no
-translation stays in English. The docs are translated in Testpilot itself.
-_site/template.pot lists all the text there is to translate.
+below each piece. It becomes the pages in _site/CODE. The build stops for a
+language that lacks a piece, or holds one that another does not. The docs
+are translated in Testpilot itself. _site/template.pot lists all the text
+there is to translate.
 """
 import json
 import re
@@ -15,7 +16,12 @@ from pathlib import Path
 
 out, site = Path(sys.argv[1]), sys.argv[2]
 pages = ["index.html", "docs.html", "brand.html", "privacy.html", "users.html"]
-right_to_left = {"ar", "fa", "he", "ur"}
+# The languages, in the order of the menu.
+order = ["en", "pt-BR", "es", "ja", "ko", "fr", "de"]
+# Each page in another language says this once, and the privacy page that its
+# English binds.
+notice = '<div class="wrap legal"><p>This translation is ours and has not been reviewed by a native speaker. Tell us of a mistake at <a href="mailto:product@testpilot.ci">product@testpilot.ci</a>. Some messages of the programs and the blog’s articles are in English only.</p></div>'
+binding = "<p>The English text below is the one that binds. It is not translated, as nobody who speaks this language has read a translation.</p>"
 
 # Code, drawings, the help and anything marked translate="no" are left alone.
 skip = re.compile(r'(<!--help-->.*?<!--/help-->|<(script|style|pre|svg)\b.*?</\2>|<(\w+)[^>]* translate="no".*?</\3>)', re.S)
@@ -61,7 +67,16 @@ def read(path):
     return words, name[1].strip()
 
 
-languages = {p.stem: read(p) for p in sorted(Path("lang").glob("*.po"))}
+for p in Path("lang").glob("*.po"):
+    if p.stem not in order[1:]:
+        sys.exit(f"{p} is not one of the languages, which are {', '.join(order[1:])}")
+languages = {code: read(Path(f"lang/{code}.po")) for code in order[1:] if Path(f"lang/{code}.po").exists()}
+
+
+def menu_of(options, here):
+    sign = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>'
+    chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.500 6 7.500 9 4.500"/></svg>'
+    return f'<details class="pick sel" translate="no"><summary aria-label="Language">{sign}{here}{chev}</summary><div><nav>{options}</nav></div></details>'
 
 
 def finish(html, page, here):
@@ -79,15 +94,22 @@ def finish(html, page, here):
             links += f'<link rel="alternate" hreflang="{code}" href="{url}">\n'
             if code == "en":
                 links += f'<link rel="alternate" hreflang="x-default" href="{url}">\n'
-        sign = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>'
-        chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.500 6 7.500 9 4.500"/></svg>'
-        menu = f'<details class="pick sel" translate="no"><summary aria-label="Language">{sign}{names[here]}{chev}</summary><div><nav>{options}</nav></div></details>'
+        menu = menu_of(options, names[here])
+    html = html.replace("{{NOTICE}}", notice if here != "en" else "").replace("{{BINDING}}", binding if here != "en" else "")
     return html.replace("{{LANGUAGES}}", menu).replace("</head>", links + "</head>", 1)
 
 
 english, found = {p: (out / p).read_text() for p in pages}, {}
 for page, html in english.items():
-    translate(html, lambda s: found.setdefault(s, s))
+    translate(finish(html, page, next(iter(languages), "en")), lambda s: found.setdefault(s, s))
+
+# Every language has every piece, and holds what the others hold.
+for code, (words, _) in languages.items():
+    if missing := [s for s in found if s not in words]:
+        sys.exit(f"lang/{code}.po has no translation of\n  " + "\n  ".join(missing))
+    for other, (theirs, _) in languages.items():
+        if extra := sorted(set(words) - set(theirs)):
+            sys.exit(f"lang/{code}.po translates what lang/{other}.po does not\n  " + "\n  ".join(extra))
 
 for code, (words, _) in languages.items():
     (out / code).mkdir(exist_ok=True)
@@ -95,20 +117,26 @@ for code, (words, _) in languages.items():
         if (out / code / page).exists():
             html = (out / code / page).read_text()
         html = translate(finish(html, page, code), lambda s: words.get(s, s))
-        direction = ' dir="rtl"' if code in right_to_left else ""
-        html = html.replace('<html lang="en">', f'<html lang="{code}"{direction}>')
+        html = html.replace('<html lang="en">', f'<html lang="{code}">')
         html = re.sub(r'((?:href|src|value)=")(assets/|style\.css|\w+\.js|docs-v|blog/)', r"\1../\2", html)
         html = re.sub(rf'((?:rel="canonical" href|og:url" content)="{re.escape(site)}/)', rf"\1{code}/", html)
         (out / code / page).write_text(html)
-    print(f"{code} has {sum(s in words for s in found)} of {len(found)} texts translated")
 
 for path in out.glob("*.html"):
     if path.name == "404.html":
         # It answers for every language, so it offers no other.
-        path.write_text(path.read_text().replace("{{LANGUAGES}}", ""))
+        path.write_text(path.read_text().replace("{{LANGUAGES}}", "").replace("{{NOTICE}}", ""))
         continue
     page = path.name if path.name in pages else "docs.html"
     path.write_text(finish(path.read_text(), page, "en"))
+
+# The blog stays in English for good, and its menu says so, and leads to the
+# site in each other language.
+names = {code: name for code, (_, name) in languages.items()}
+options = '<p class="only">The blog is in English only.</p><a href="../" lang="en" aria-current="true">English</a>'
+options += "".join(f'<a href="../{code}/" lang="{code}">{name}</a>' for code, name in names.items())
+for path in (out / "blog").glob("*.html"):
+    path.write_text(path.read_text().replace("{{LANGUAGES}}", menu_of(options, "English") if languages else ""))
 
 header = "Language: CODE\nX-Language-Name: the language's name, in that language\nContent-Type: text/plain; charset=UTF-8\n"
 entries = [f'msgid ""\nmsgstr {json.dumps(header)}'] + [f'msgid {json.dumps(s, ensure_ascii=False)}\nmsgstr ""' for s in found]
