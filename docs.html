@@ -72,8 +72,25 @@ article td:first-child code{padding:0;border:0;background:none}
 .ver summary:hover{background:var(--line2)}
 .ver summary path{fill:none;stroke:currentColor;stroke-width:1.5}
 .ver>div{inset-inline:0 auto}
+.toc .grp{padding:16px 10px 4px;font-size:12px;font-weight:600;color:var(--mute)}
+.toc .grp:first-child{padding-top:0}
+/* Setup shows one system at a time, picked from tabs. */
+.tabs{display:flex;gap:4px;margin-top:40px;border-bottom:1px solid var(--line)}
+.tabs button{padding:8px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--soft);font:500 15px var(--sans);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{border-bottom-color:var(--link);color:var(--ink)}
+.pane>h3{display:none}
+.pane>:nth-child(2){margin-top:16px}
+/* Parts few need on a first read are folded under their heading. */
+article .fold{margin-top:40px}
+article .fold summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer}
+article .fold summary::-webkit-details-marker{display:none}
+article .fold summary::before{content:"";flex:none;width:7px;height:7px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+article .fold[open] summary::before{transform:rotate(45deg)}
+article .fold summary h3{margin:0}
+article .fold summary:hover h3{color:var(--link)}
 @media(max-width:1080px){.docs{grid-template-columns:184px minmax(0,1fr)}.here{display:none}}
-@media(max-width:800px){.docs{grid-template-columns:minmax(0,1fr);gap:0}html{scroll-padding-top:140px}.toc{z-index:4;display:flex;min-height:0;overflow-x:auto;margin-inline:calc(-1*clamp(16px,2vw,24px));padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:var(--bg)}.toc a{flex:none;white-space:nowrap}}
+@media(max-width:800px){.toc .grp{display:none}.docs{grid-template-columns:minmax(0,1fr);gap:0}html{scroll-padding-top:140px}.toc{z-index:4;display:flex;min-height:0;overflow-x:auto;margin-inline:calc(-1*clamp(16px,2vw,24px));padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:var(--bg)}.toc a{flex:none;white-space:nowrap}}
 @media(max-width:600px){article .card pre{margin:0;padding:14px 16px;font-size:12px}article .copy{display:none}article tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}article td{display:block;padding:3px 0;border:0}}
 </style>
 </head>
@@ -117,9 +134,33 @@ article td:first-child code{padding:0;border:0;background:none}
       here.querySelector('nav').replaceChildren(...heads.filter(x => s.contains(x.h)).map(x => link(x.h, x.name)));
       here.classList.toggle('none', !here.querySelector('a'));
     }
-    const h = passed([...s.querySelectorAll('h3[id]')]);
+    const h = passed([...s.querySelectorAll('h3[id]')].filter(e => e.offsetParent));
     here.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + h?.id));
   };
+  // Setup shows Linux, Mac and Windows as tabs, with the reader's own system
+  // first picked. Without them, or without this script, all three show.
+  const systems = ['setup-linux', 'setup-mac', 'setup-windows'].map(id => document.getElementById(id));
+  const show = {};
+  if (systems.every(h => h && h.parentNode === systems[0].parentNode)) {
+    const bar = Object.assign(document.createElement('div'), {className: 'tabs', role: 'tablist'});
+    systems[0].before(bar);
+    const panes = systems.map(h => {
+      const pane = Object.assign(document.createElement('div'), {className: 'pane', role: 'tabpanel'});
+      let n = h; const nodes = [];
+      do { nodes.push(n); n = n.nextElementSibling } while (n && n.tagName !== 'H3' && !n.matches('details'));
+      h.before(pane); pane.append(...nodes);
+      const b = Object.assign(document.createElement('button'), {type: 'button', role: 'tab', textContent: h.firstChild.textContent});
+      bar.append(b);
+      return {h, pane, b};
+    });
+    panes.forEach((x, i) => show[x.h.id] = () => panes.forEach(y => { y.pane.hidden = y !== x; y.b.setAttribute('aria-selected', y === x) }));
+    panes.forEach(x => x.b.addEventListener('click', show[x.h.id]));
+    const ua = navigator.userAgent;
+    show[/Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'setup-mac' : /Windows/.test(ua) ? 'setup-windows' : 'setup-linux']();
+  }
+  // A link into a folded part opens it.
+  const unfold = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); t?.closest('details.fold')?.setAttribute('open', ''); show[t?.id]?.(); if (t && show[t.id]) document.querySelector('.tabs').scrollIntoView() };
+  addEventListener('hashchange', unfold); unfold();
   addEventListener('scroll', follow, {passive: true});
   follow();
 }

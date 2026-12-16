@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 out, site = Path(sys.argv[1]), sys.argv[2]
-pages = ["index.html", "docs.html", "brand.html", "privacy.html", "users.html"]
+pages = ["index.html", "docs.html", "download.html", "brand.html", "privacy.html", "users.html"]
 # The languages, in the order of the menu.
 order = ["en", "pt-BR", "es", "ja", "ko", "fr", "de"]
 # Each page in another language says this once, and the privacy page that its

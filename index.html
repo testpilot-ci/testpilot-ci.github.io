@@ -50,7 +50,7 @@
 .lane+.lane{margin-top:10px}
 .lane i{height:24px;border-radius:var(--r);background:var(--panel2);overflow:hidden}
 .lane u{display:block;height:100%;background:var(--blue);width:calc(100%*var(--t))}
-.lane+.lane u{background:var(--github);width:calc(33.3%*var(--t))}
+.lane+.lane u{background:var(--github);width:calc(var(--lost,33.3%)*var(--t))}
 .lane b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fine{padding:14px 20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .fine a{color:var(--ink);text-underline-offset:3px}
@@ -67,7 +67,7 @@
 .ticks li{position:relative;margin-top:8px;padding-inline-start:26px}
 .ticks li::before{content:"";position:absolute;inset-inline-start:3px;top:.42em;width:10px;height:5px;border:solid var(--blue);border-width:0 0 2px 2px;rotate:-45deg}
 .parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.ticks+.parts{margin:8px 0 0 26px}
+.ticks+.parts{margin-top:16px}
 .parts span{padding:2px 8px;border:1px solid var(--line2);border-radius:var(--r);color:var(--soft);font-size:13px;line-height:20px}
 .go{display:inline-block;margin-top:20px;color:var(--ink);font-size:15px;font-weight:500;text-underline-offset:3px;text-decoration-color:var(--line2)}
 @media(max-width:900px){.cols.two{grid-template-columns:minmax(0,1fr)}}
@@ -139,13 +139,14 @@
 <header class="hero">
   <div class="wrap center">
     <h1>Your CI, on your own machines</h1>
-    <p class="lead">Run GitHub Actions, GitLab<!--when bitbucket-->, Bitbucket<!--/when--> and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute.</p>
+    <p class="lead">Run GitHub Actions, GitLab<!--when bitbucket-->, Bitbucket<!--/when--> and Forgejo jobs on the computers you already have. Every job starts clean, and it’s free, so run as much as your machines can take.</p>
     <div class="ctas">
       <a class="btn big solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
       <a class="btn big" href="https://github.com/testpilot-ci/testpilot">View on GitHub</a>
     </div>
   </div>
   <div class="paper"><div class="wrap">
+<!--unless race2-->
     <div class="box race won">
       <div class="top"><h2>Compiling the Linux kernel</h2><p class="tag">3x faster</p></div>
       <div class="in">
@@ -154,6 +155,17 @@
       </div>
       <p class="fine">A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href="blog/compiling-linux-3x-faster-than-github-actions.html">See every run</a></p>
     </div>
+<!--/unless-->
+<!--when race2-->
+    <div class="box race won" data-done="239" style="--lost:50.5%">
+      <div class="top"><h2>Building the Linux kernel</h2><p class="tag">About 2x faster</p></div>
+      <div class="in">
+        <div class="lane"><span translate="no">Testpilot</span><i><u></u></i><b>3:59</b></div>
+        <div class="lane"><span translate="no">GitHub</span><i><u></u></i><b>3:54 to go</b></div>
+      </div>
+      <p class="fine">From start to end, with the wait for a new machine, on 8 cores at Google Cloud, against GitHub’s free runner with 4. <a href="blog/testpilot-cloud-is-generally-available.html">See every run</a></p>
+    </div>
+<!--/when-->
   </div></div>
 </header>
 
@@ -178,9 +190,6 @@
       <ul class="ticks">
         <li>A new machine for every job from GitHub, GitLab, Codeberg or Bitbucket, deleted after</li>
         <li>A cache next door, and a daily limit on spending</li>
-<!--when review-->
-        <li>And from the same setup</li>
-<!--/when-->
       </ul>
 <!--when review-->
       <div class="parts">
@@ -298,7 +307,7 @@ jobs:
 </section>
 
 <section class="band" id="agents">
-  <div class="wrap center"><h2>Built for the agentic era and the scale it requires</h2></div>
+  <div class="wrap center"><h2>Agents can use it too</h2></div>
 <!--when v090-->
   <div class="wrap"><div class="swap"><div class="card code">
     <div class="cap">AGENTS.md<button class="copy" type="button">Copy</button></div>
@@ -309,13 +318,6 @@ jobs:
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.700"/></svg><h3>Before they push</h3><p><code>testpilot try</code> tests an agent's work with nothing to commit.</p></div>
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.500"/><rect x="3" y="13" width="18" height="7" rx="1.500"/><path d="M7 7.500h.01M7 16.500h.01"/></svg><h3>Side by side</h3><p>One line sets how many jobs run at once, so agents don't wait for each other.</p></div>
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.500"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><h3>Docs included</h3><p>An agent can set up a host from <code>testpilot help</code> alone.</p></div>
-  </div>
-</section>
-
-<section class="band" id="cost">
-  <div class="wrap center">
-    <h2>Unlimited minutes</h2>
-    <p class="lead">Testpilot is free, so run as much as your machine can handle.</p>
   </div>
 </section>
 
