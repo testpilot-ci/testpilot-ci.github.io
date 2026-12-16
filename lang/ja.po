@@ -1,0 +1,608 @@
+msgid ""
+msgstr "Language: ja\nX-Language-Name: 日本語\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "Testpilot | Super fast CI runners on any machine or cloud"
+msgstr "Testpilot | あらゆるマシンとクラウドで動く、高速な CI ランナー"
+
+msgid "Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
+msgstr "GitHub Actions、GitLab、Forgejo などあらゆる Git サービスのためのセルフホスト CI ランナーです。手元のマシンでもクラウドでも動きます。無料のオープンソースです。"
+
+msgid "New"
+msgstr "新着"
+
+msgid "Testpilot Cloud is now generally available."
+msgstr "Testpilot Cloud が一般提供になりました。"
+
+msgid "Announcement"
+msgstr "お知らせ"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "How it works"
+msgstr "しくみ"
+
+msgid "Platforms"
+msgstr "プラットフォーム"
+
+msgid "Docs"
+msgstr "ドキュメント"
+
+msgid "Blog"
+msgstr "ブログ"
+
+msgid "Cloud"
+msgstr "Cloud"
+
+msgid "Testpilot home"
+msgstr "Testpilot ホーム"
+
+msgid "Testpilot on GitHub"
+msgstr "GitHub の Testpilot"
+
+msgid "Get started"
+msgstr "はじめる"
+
+msgid "Menu"
+msgstr "メニュー"
+
+msgid "Your CI, on your own machines"
+msgstr "CI を、手元のマシンで"
+
+msgid "Run GitHub Actions, GitLab and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
+msgstr "GitHub Actions、GitLab、Forgejo のジョブを、今あるコンピューターで実行します。ジョブは毎回きれいな状態で始まり、分単位の課金もありません。"
+
+msgid "View on GitHub"
+msgstr "GitHub で見る"
+
+msgid "Compiling the Linux kernel"
+msgstr "Linux カーネルのコンパイル"
+
+msgid "3x faster"
+msgstr "3倍高速"
+
+msgid "5:55 to go"
+msgstr "あと 5:55"
+
+msgid "A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">See every run</a>"
+msgstr "Google の 8 コアのマシンでのクリーンビルドを、4 コアの GitHub の無料ランナーと比べました。<a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">すべての実行を見る</a>"
+
+msgid "Run it yourself"
+msgstr "自分で動かす"
+
+msgid "Testpilot is free and open source. It turns the machines you have into runners, and you keep them running."
+msgstr "Testpilot は無料のオープンソースです。お手持ちのマシンをランナーに変え、その運用はご自身で行います。"
+
+msgid "Linux, Windows, macOS, Android, Apple devices and browsers"
+msgstr "Linux、Windows、macOS、Android、Apple のデバイス、ブラウザー"
+
+msgid "GitHub Actions, GitLab and Forgejo"
+msgstr "GitHub Actions、GitLab、Forgejo"
+
+msgid "Have it run for you"
+msgstr "運用を任せる"
+
+msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud or AWS account."
+msgstr "Testpilot Cloud は同じ Testpilot を、ご自身の Google Cloud または AWS のアカウントに、1つのコマンドでセットアップしたものです。"
+
+msgid "A cache next door, and a daily limit on spending"
+msgstr "すぐ近くにキャッシュがあり、支出には1日の上限があります"
+
+msgid "See Testpilot Cloud"
+msgstr "Testpilot Cloud を見る"
+
+msgid "Not another CI"
+msgstr "新しい CI ではありません"
+
+msgid "Your workflows, logs and checks stay where they are."
+msgstr "ワークフロー、ログ、チェックは今の場所にそのまま残ります。"
+
+msgid "Git service"
+msgstr "Git サービス"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Ask"
+msgstr "依頼"
+
+msgid "Testpilot asks your git service for a runner."
+msgstr "Testpilot が Git サービスにランナーを依頼します。"
+
+msgid "Boot"
+msgstr "起動"
+
+msgid "A container or virtual machine starts."
+msgstr "コンテナーまたは仮想マシンが起動します。"
+
+msgid "Run"
+msgstr "実行"
+
+msgid "The runner does one job."
+msgstr "ランナーが1つのジョブを実行します。"
+
+msgid "Destroy"
+msgstr "破棄"
+
+msgid "The machine is deleted, and the next one starts."
+msgstr "マシンは削除され、次のマシンが起動します。"
+
+msgid "Built for the agentic era and the scale it requires"
+msgstr "エージェントの時代と、そこで求められる規模のために"
+
+msgid "Before they push"
+msgstr "プッシュする前に"
+
+msgid "<code>testpilot try</code> tests an agent's work with nothing to commit."
+msgstr "<code>testpilot try</code> は、コミットなしでエージェントの作業をテストします。"
+
+msgid "Side by side"
+msgstr "並行して実行"
+
+msgid "One line sets how many jobs run at once, so agents don't wait for each other."
+msgstr "1行の設定で同時に実行するジョブの数を決められるので、エージェント同士が待たされません。"
+
+msgid "Docs included"
+msgstr "ドキュメント付き"
+
+msgid "An agent can set up a host from <code>testpilot help</code> alone."
+msgstr "エージェントは <code>testpilot help</code> だけでホストをセットアップできます。"
+
+msgid "Unlimited minutes"
+msgstr "時間無制限"
+
+msgid "Testpilot is free, so run as much as your machine can handle."
+msgstr "Testpilot は無料です。マシンが耐えられる限り実行できます。"
+
+msgid "Pick your platform"
+msgstr "プラットフォームを選ぶ"
+
+msgid "The marked lines are all that changes."
+msgstr "変わるのは印のついた行だけです。"
+
+msgid "Platform"
+msgstr "プラットフォーム"
+
+msgid "Browser"
+msgstr "ブラウザ"
+
+msgid "iPhone"
+msgstr "iPhone"
+
+msgid "iPad"
+msgstr "iPad"
+
+msgid "Watch"
+msgstr "ウォッチ"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "Vision"
+msgstr "Vision"
+
+msgid "Phone"
+msgstr "スマホ"
+
+msgid "Tablet"
+msgstr "タブレット"
+
+msgid "Car"
+msgstr "車載"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "Containers or virtual machines on a Linux server, ready in seconds."
+msgstr "Linux サーバー上のコンテナーまたは仮想マシンが、数秒で使えます。"
+
+msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
+msgstr "Linux サーバーでは KVM、Windows PC では Hyper-V、Mac では Windows on ARM の仮想マシンを使います。"
+
+msgid "Virtual machines on a Mac with Apple silicon, two at a time."
+msgstr "Apple シリコンの Mac 上の仮想マシンを、同時に2台まで使えます。"
+
+msgid "Simulators inside your macOS machines, with no extra pool."
+msgstr "macOS のマシンの中のシミュレーターを使うので、追加のプールは要りません。"
+
+msgid "Emulators inside virtual machines on a Linux server."
+msgstr "Linux サーバー上の仮想マシンの中のエミュレーターを使います。"
+
+msgid "A fresh Chrome for every job, in the Linux image with more tools. Good for agents, screenshots and Playwright."
+msgstr "ジョブごとに新しい Chrome を、ツールが多めの Linux イメージで用意します。エージェント、スクリーンショット、Playwright に向いています。"
+
+msgid "Safe by default"
+msgstr "標準で安全"
+
+msgid "Keys stay put"
+msgstr "キーは外に出ません"
+
+msgid "Jobs never see the key to your git service."
+msgstr "ジョブが Git サービスのキーを目にすることはありません。"
+
+msgid "No open ports"
+msgstr "開いたポートなし"
+
+msgid "Testpilot only calls out, so it works behind any firewall or home router."
+msgstr "Testpilot は外へ接続するだけなので、どのファイアウォールや家庭用ルーターの内側でも動きます。"
+
+msgid "Fenced in"
+msgstr "隔離"
+
+msgid "On Linux, a firewall keeps jobs off your local network and off the host."
+msgstr "Linux では、ファイアウォールがジョブをローカルネットワークとホストから遠ざけます。"
+
+msgid "Everything logged"
+msgstr "すべてをログに記録"
+
+msgid "<code>testpilot why</code> shows what went wrong, and you can keep a failed job's machine."
+msgstr "<code>testpilot why</code> で問題の原因を確認できます。失敗したジョブのマシンを残しておくこともできます。"
+
+msgid "A badge for your project"
+msgstr "プロジェクトのバッジ"
+
+msgid "It follows your tests, and only counts jobs run on Testpilot."
+msgstr "バッジはテストの結果に連動し、Testpilot で実行したジョブだけを数えます。"
+
+msgid "Paste a link to your GitHub project"
+msgstr "GitHub プロジェクトのリンクを貼り付け"
+
+msgid "Copy badge"
+msgstr "バッジをコピー"
+
+msgid "<img alt=\"\" height=\"26\"><span>Now paste it into your README.</span>"
+msgstr "<img alt=\"\" height=\"26\"><span>README に貼り付けてください。</span>"
+
+msgid "GitHub has no public project with a workflow there."
+msgstr "ワークフローを持つ公開プロジェクトが GitHub に見つかりません。"
+
+msgid "In your README"
+msgstr "README に表示"
+
+msgid "They passed"
+msgstr "成功した"
+
+msgid "They are running"
+msgstr "実行中"
+
+msgid "One failed"
+msgstr "失敗したものがある"
+
+msgid "None ran on Testpilot"
+msgstr "Testpilot で動いたものはない"
+
+msgid "On every pull request"
+msgstr "すべてのプルリクエストに表示"
+
+msgid "Passed 4 jobs on Testpilot"
+msgstr "Testpilot で 4 ジョブが成功"
+
+msgid "Start with one machine"
+msgstr "まずは1台から"
+
+msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "Linux では、<code>testpilot remove</code> でホストから Testpilot を取り除けます。"
+
+msgid "Join others discussing Testpilot."
+msgstr "Testpilot について話す仲間に加わりましょう。"
+
+msgid "Brand"
+msgstr "ブランド"
+
+msgid "Used by"
+msgstr "利用者"
+
+msgid "Privacy"
+msgstr "プライバシー"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "This translation is ours and has not been reviewed by a native speaker. Tell us of a mistake at <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>. Some messages of the programs and the blog’s articles are in English only."
+msgstr "この翻訳は私たちが行ったもので、ネイティブスピーカーによる確認は受けていません。誤りを見つけたら <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a> までお知らせください。プログラムの一部のメッセージとブログの記事は英語のみです。"
+
+msgid "GitHub, GitLab, Bitbucket, Forgejo, Codeberg, Google, Google Cloud, Microsoft, Windows, Apple, macOS, Linux, Android, Docker, Discord and every other name of a company or product on these pages are trademarks of their owners. They and their brand colors are used only to identify them. Testpilot is not affiliated with any of them or endorsed by them."
+msgstr "GitHub、GitLab、Bitbucket、Forgejo、Codeberg、Google、Google Cloud、Microsoft、Windows、Apple、macOS、Linux、Android、Docker、Discord、およびこれらのページに登場するその他の企業名や製品名は、各所有者の商標です。名称とブランドカラーは、それらを示すためにだけ使っています。Testpilot はこれらのいずれとも提携しておらず、承認も受けていません。"
+
+msgid "Light or dark"
+msgstr "ライトまたはダーク"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "May we count your visit with Google Analytics? <a href=\"privacy.html\">Privacy</a>"
+msgstr "Google Analytics で訪問を集計してもよろしいですか。<a href=\"privacy.html\">プライバシー</a>"
+
+msgid "No thanks"
+msgstr "許可しない"
+
+msgid "Allow"
+msgstr "許可する"
+
+msgid "Analytics"
+msgstr "アナリティクス"
+
+msgid "Testpilot docs"
+msgstr "Testpilot ドキュメント"
+
+msgid "Set up Testpilot on your machines, connect GitHub, GitLab, Forgejo or your own git service, build images for your jobs, and read the run logs."
+msgstr "マシンに Testpilot をセットアップし、GitHub、GitLab、Forgejo、または独自の Git サービスに接続します。ジョブ用のイメージを作り、実行ログを読む方法も説明します。"
+
+msgid "Overview"
+msgstr "概要"
+
+msgid "Setup"
+msgstr "セットアップ"
+
+msgid "Backends"
+msgstr "バックエンド"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Images"
+msgstr "イメージ"
+
+msgid "Labels"
+msgstr "ラベル"
+
+msgid "Logs"
+msgstr "ログ"
+
+msgid "Security"
+msgstr "セキュリティ"
+
+msgid "Agents"
+msgstr "エージェント"
+
+msgid "Badge"
+msgstr "バッジ"
+
+msgid "Config"
+msgstr "設定"
+
+msgid "Documentation"
+msgstr "ドキュメント"
+
+msgid "Sections"
+msgstr "セクション"
+
+msgid "Latest"
+msgstr "最新"
+
+msgid "Run <code>testpilot help</code> to read these in your terminal."
+msgstr "<code>testpilot help</code> を実行すると、ターミナルでこれらを読めます。"
+
+msgid "On this page"
+msgstr "このページの内容"
+
+msgid "Testpilot logo, colors and fonts"
+msgstr "Testpilot のロゴ、色、フォント"
+
+msgid "Download the Testpilot logo in SVG and PNG, with banners, avatars, colors and fonts, for articles, talks and posts."
+msgstr "Testpilot のロゴを SVG と PNG でダウンロードできます。記事、講演、投稿に使えるバナー、アバター、色、フォントも含みます。"
+
+msgid "The Testpilot logo, colors and type, for anyone writing about it or sharing it."
+msgstr "Testpilot について書いたり紹介したりする方のための、ロゴ、色、書体です。"
+
+msgid "Download everything"
+msgstr "すべてダウンロード"
+
+msgid "Logo"
+msgstr "ロゴ"
+
+msgid "Use white on dark and black on light, with some room around it."
+msgstr "暗い背景には白、明るい背景には黒を使い、周囲に余白をとってください。"
+
+msgid "For dark backgrounds"
+msgstr "暗い背景用"
+
+msgid "For light backgrounds"
+msgstr "明るい背景用"
+
+msgid "Stacked, for dark backgrounds"
+msgstr "縦組み、暗い背景用"
+
+msgid "Stacked, for light backgrounds"
+msgstr "縦組み、明るい背景用"
+
+msgid "Pictures"
+msgstr "画像"
+
+msgid "Banners for posts and links, and avatars for profiles."
+msgstr "投稿やリンク用のバナーと、プロフィール用のアバターです。"
+
+msgid "Dark banner"
+msgstr "ダークバナー"
+
+msgid "Light banner"
+msgstr "ライトバナー"
+
+msgid "Dark avatar"
+msgstr "ダークアバター"
+
+msgid "Light avatar"
+msgstr "ライトアバター"
+
+msgid "Colors"
+msgstr "色"
+
+msgid "One blue and two greys, with white and black. Click one to copy it."
+msgstr "青1色とグレー2色、そして白と黒です。クリックするとコピーできます。"
+
+msgid "Blue"
+msgstr "ブルー"
+
+msgid "Light grey"
+msgstr "ライトグレー"
+
+msgid "Dark grey"
+msgstr "ダークグレー"
+
+msgid "White"
+msgstr "ホワイト"
+
+msgid "Black"
+msgstr "ブラック"
+
+msgid "Type"
+msgstr "書体"
+
+msgid "All three are free to use. The name in the logo is a drawing, so use the file and don't type it."
+msgstr "3つとも無料で使えます。ロゴの名前は描かれた図形なので、文字で入力せず、ファイルを使ってください。"
+
+msgid "For the name in the logo, in bold."
+msgstr "ロゴの名前に使う太字です。"
+
+msgid "Get Albert Sans"
+msgstr "Albert Sans を入手"
+
+msgid "For headings and text."
+msgstr "見出しと本文用です。"
+
+msgid "Get Geist"
+msgstr "Geist を入手"
+
+msgid "For code and commands."
+msgstr "コードとコマンド用です。"
+
+msgid "Get Geist Mono"
+msgstr "Geist Mono を入手"
+
+msgid "Please"
+msgstr "お願い"
+
+msgid "Write Testpilot as one word, with a capital T."
+msgstr "Testpilot は、大文字の T で始まる1語で書いてください。"
+
+msgid "Link to testpilot.ci where you can."
+msgstr "可能な場合は testpilot.ci にリンクしてください。"
+
+msgid "Keep the logo as it is, with no stretching, new colors or effects."
+msgstr "ロゴは、引き伸ばしたり、色を変えたり、効果を加えたりせず、そのまま使ってください。"
+
+msgid "Don't use it as your own logo, or in a way that says we made or approved your work."
+msgstr "ご自身のロゴとして使ったり、私たちが作った、または承認したと受け取れる使い方をしたりしないでください。"
+
+msgid "Testpilot privacy"
+msgstr "Testpilot のプライバシー"
+
+msgid "What the Testpilot website collects, and how to change your choice."
+msgstr "Testpilot のウェブサイトが集める情報と、選択の変更方法です。"
+
+msgid "The English text below is the one that binds. It is not translated, as nobody who speaks this language has read a translation."
+msgstr "以下の英語の文章が正式なものです。ネイティブスピーカーが確認した翻訳がないため、翻訳していません。"
+
+msgid "Who uses Testpilot"
+msgstr "Testpilot の利用者"
+
+msgid "Teams that run their CI on Testpilot and asked to be named, and how to add yours or take it off."
+msgstr "Testpilot で CI を動かし、名前の掲載を希望したチームです。掲載の追加方法と削除方法も説明します。"
+
+msgid "Nobody is named here yet. If your team runs its CI on Testpilot, it can be the first."
+msgstr "まだ掲載されているチームはありません。Testpilot で CI を動かしているなら、最初のチームになれます。"
+
+msgid "Add yours"
+msgstr "掲載を追加する"
+
+msgid "It takes one pull request to <a href=\"https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users\">the users folder</a> of this website."
+msgstr "このウェブサイトの<a href=\"https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users\">users フォルダ</a>へのプルリクエストを1つ送るだけです。"
+
+msgid "Add your logo to the folder, as an SVG."
+msgstr "ロゴを SVG としてフォルダに追加します。"
+
+msgid "Add a line to the end of <code>list.tsv</code> with your name, your link and the name of the logo's file."
+msgstr "<code>list.tsv</code> の末尾に、名前、リンク、ロゴのファイル名を書いた行を追加します。"
+
+msgid "Open a pull request, and tick the line that says you can speak for your company."
+msgstr "プルリクエストを作成し、会社を代表して依頼できることを示す項目にチェックを入れます。"
+
+msgid "Not on GitHub? Send your name, link and logo to <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>."
+msgstr "GitHub を使っていない場合は、名前、リンク、ロゴを <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a> に送ってください。"
+
+msgid "The logo"
+msgstr "ロゴについて"
+
+msgid "It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is grey until someone points at it."
+msgstr "ロゴは 20 kB 以下の SVG で、背景は透明にし、図形だけで作ってください。文字はパスに変換します。ここではポインターを重ねるまですべてのロゴがグレーで表示されるので、1色のロゴが最もきれいに見えます。"
+
+msgid "Coming off"
+msgstr "掲載の削除"
+
+msgid "Ask in a pull request or an email, and you are taken off. You need not say why."
+msgstr "プルリクエストまたはメールで依頼していただければ、削除します。理由は不要です。"
+
+msgid "Who gets on"
+msgstr "掲載の対象"
+
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves, customers of Testpilot Cloud included."
+msgstr "依頼があったチームだけです。依頼者が会社を代表できることを確認します。Testpilot Cloud のお客様も含め、こちらから勝手に追加することはありません。"
+
+msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
+msgstr "GitHub Actions、GitLab、Bitbucket、Forgejo などあらゆる Git サービスのためのセルフホスト CI ランナーです。手元のマシンでもクラウドでも動きます。無料のオープンソースです。"
+
+msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
+msgstr "GitHub Actions、GitLab、Bitbucket、Forgejo のジョブを、今あるコンピューターで実行します。ジョブは毎回きれいな状態で始まり、分単位の課金もありません。"
+
+msgid "GitHub Actions, GitLab, Bitbucket and Forgejo"
+msgstr "GitHub Actions、GitLab、Bitbucket、Forgejo"
+
+msgid "Teams that run their CI on Testpilot, and asked to be named here."
+msgstr "Testpilot で CI を動かし、名前の掲載を希望したチームです。"
+
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
+msgstr "依頼があったチームだけです。依頼者が会社を代表できることを確認します。こちらから勝手に追加することはありません。"
+
+msgid "See them all"
+msgstr "すべて見る"
+
+msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud, AWS or Azure account."
+msgstr "Testpilot Cloud は同じ Testpilot を、ご自身の Google Cloud、AWS、Azure のアカウントに、1つのコマンドでセットアップしたものです。"
+
+msgid "And from the same setup"
+msgstr "同じセットアップで、さらにこちらも"
+
+msgid "Failed jobs explained"
+msgstr "失敗したジョブの説明"
+
+msgid "A dashboard of every job and dollar"
+msgstr "すべてのジョブと費用のダッシュボード"
+
+msgid "Messages to your chat"
+msgstr "チャットへの通知"
+
+msgid "Explains failed jobs"
+msgstr "失敗したジョブを説明"
+
+msgid "Shows every job and dollar"
+msgstr "すべてのジョブと費用を表示"
+
+msgid "Tells your chat"
+msgstr "チャットに通知"
+
+msgid "One command to set up, one price a month"
+msgstr "セットアップは1つのコマンド、料金は月額1つ"
+
+msgid "A new machine for every job from GitHub, GitLab, Codeberg or Bitbucket, deleted after"
+msgstr "GitHub、GitLab、Codeberg、Bitbucket のジョブごとに新しいマシンを用意し、終わったら削除します"
+
+msgid "Reviews of every change"
+msgstr "すべての変更のレビュー"
+
+msgid "Dependency scans of GitHub’s jobs"
+msgstr "GitHub のジョブの依存関係のスキャン"
+
+msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud or AWS account, and does the work around it."
+msgstr "Testpilot Cloud は、GitHub、GitLab、Codeberg、Bitbucket のジョブをすべて、ご自身の Google Cloud または AWS のアカウントの新しいマシンで実行し、その周りの作業も引き受けます。"
+
+msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud, AWS or Azure account, and does the work around it."
+msgstr "Testpilot Cloud は、GitHub、GitLab、Codeberg、Bitbucket のジョブをすべて、ご自身の Google Cloud、AWS、Azure のアカウントの新しいマシンで実行し、その周りの作業も引き受けます。"
+
+msgid "Reviews every change"
+msgstr "すべての変更をレビュー"
+
+msgid "Scans the dependencies of GitHub’s jobs"
+msgstr "GitHub のジョブの依存関係をスキャン"

@@ -43,7 +43,11 @@ jobs:
       - run: git -C tool checkout -q origin/main
       - run: pip install -qr blog/requirements.txt
       - run: ./users_test.py
+      # LIVE names the parts of the pages that are out, between <!--when NAME-->
+      # and <!--/when-->. Each release is live by itself, as v100.
       - run: ./build.sh _site bins tool/brand
+        env:
+          LIVE: cloud bitbucket azure review explain scan dashboard chat
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

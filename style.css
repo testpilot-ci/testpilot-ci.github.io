@@ -57,7 +57,19 @@ code,pre{font-family:var(--mono);font-size:13.5px}
 :not(pre)>code{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:1px 6px;overflow-wrap:anywhere}
 pre{margin:0;overflow-x:auto;line-height:1.7}
 
-nav.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+/* A notice above the menu, which scrolls away with the page. */
+.bar{display:flex;height:36px;background:var(--panel);border-bottom:1px solid var(--line);color:var(--soft);font-size:14px;line-height:20px}
+.bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding-inline-start:36px;white-space:nowrap;text-decoration:none}
+.bar :is(a,button):focus-visible{outline-offset:-3px}
+.bar span{overflow:hidden;text-overflow:ellipsis}
+.bar b{flex:none;padding:0 7px;border-radius:var(--r);background:var(--blue);color:#fff;font-size:12px;font-weight:500}
+.bar svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75}
+.bar a:hover,.bar button:hover{color:var(--ink)}
+.bar button{flex:none;display:grid;place-items:center;width:36px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}
+@media(max-width:700px){.bar{font-size:13px}.bar a{justify-content:flex-start;padding-inline-start:16px}.bar a svg{display:none}}
+
+/* The phone's menu opens under the menu bar, wherever the notice has left it. */
+nav.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);anchor-name:--nav}
 nav.top .wrap{display:flex;align-items:center;gap:20px;max-width:1280px;height:68px;padding-inline:clamp(16px,2vw,24px)}
 .brand{display:flex;align-items:center;text-decoration:none;flex:none}
 .brand img{display:block;height:auto;translate:0 -1.5px}
@@ -125,6 +137,7 @@ footer .discord:hover{background:var(--line2)}
 .pick nav :is(a,button):hover{background:var(--panel2);color:var(--ink)}
 .pick nav [aria-current]{color:var(--ink)}
 .pick nav [aria-current]::after{content:"";width:6px;height:11px;margin:-4px 4px 0 auto;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pick nav .only{margin:0;padding:6px 10px;color:var(--mute);font-size:12px;line-height:16px}
 .pick nav b{margin-inline-start:auto;font-size:11px;color:var(--mute);font-weight:400}
 .pick nav a:has(b)::after{margin-inline-start:2px}
 
@@ -147,7 +160,7 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
 @media(max-width:1144px){body::before{border:0}}
-@media(max-width:860px){nav.top .wrap{gap:8px}nav.top .gh{margin-inline-start:auto}.burger{display:grid}.links{display:none}.links:popover-open{display:grid;align-items:stretch;position:fixed;inset:68px 0 auto;width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}}
+@media(max-width:860px){nav.top .wrap{gap:8px}nav.top .gh{margin-inline-start:auto}.burger{display:grid}.links{display:none}.links:popover-open{display:grid;align-items:stretch;position:fixed;inset:68px 0 auto;position-anchor:--nav;top:anchor(bottom);width:100%;gap:0;margin:0;padding:8px max(4vw,16px) 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:20px}.links a{padding-block:14px}}
 @media(max-width:600px){.code .cap{font-size:11px;overflow-wrap:anywhere}.copy{flex:none}pre{font-size:12px}nav.top .start{display:none}table{font-size:14px}}
 
 /* The question about analytics. */
@@ -156,3 +169,6 @@ footer a:hover{color:var(--ink)}
 .consent a{color:var(--mute);text-underline-offset:3px}
 .consent div{display:flex;gap:10px;margin-top:16px}
 .consent .btn{flex:1;justify-content:center}
+
+/* Korean breaks between words, not inside them */
+:lang(ko) { word-break: keep-all; }

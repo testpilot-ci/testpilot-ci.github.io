@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Language: es\nX-Language-Name: Español\nContent-Type: text/plain; charset=UTF-8\n"
+msgstr "Language: es\nX-Language-Name: Español (América Latina)\nContent-Type: text/plain; charset=UTF-8\n"
 
 msgid "Testpilot | Super fast CI runners on any machine or cloud"
 msgstr "Testpilot | Runners de CI rápidos en tu máquina o la nube"
@@ -22,6 +22,18 @@ msgstr "Inicio de Testpilot"
 msgid "Testpilot on GitHub"
 msgstr "Testpilot en GitHub"
 
+msgid "Announcement"
+msgstr "Anuncio"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "Testpilot Cloud is now generally available."
+msgstr "Testpilot Cloud ya está disponible."
+
+msgid "Close"
+msgstr "Cerrar"
+
 msgid "Menu"
 msgstr "Menú"
 
@@ -31,11 +43,11 @@ msgstr "Tu CI, en tus propias máquinas"
 msgid "Get started"
 msgstr "Empezar"
 
-msgid "Keep your CI. Bring the machines."
-msgstr "Conserva tu CI. Trae las máquinas."
+msgid "Not another CI"
+msgstr "No es otra CI"
 
-msgid "Testpilot is not another CI. Your workflows, logs and checks stay where they are."
-msgstr "Testpilot no es otra CI. Tus flujos de trabajo, registros y comprobaciones siguen donde están."
+msgid "Your workflows, logs and checks stay where they are."
+msgstr "Tus flujos de trabajo, registros y comprobaciones siguen donde están."
 
 msgid "Copy"
 msgstr "Copiar"
@@ -220,41 +232,20 @@ msgstr "Privacidad de Testpilot"
 msgid "What the Testpilot website collects, and how to change your choice."
 msgstr "Qué recoge el sitio web de Testpilot y cómo cambiar tu elección."
 
-msgid "If you allow it, we count visits with Google Analytics. It sees the pages you open, how far you scroll, the links you follow, your browser and device, and roughly where you are. It keeps cookies that start with <code>_ga</code>."
-msgstr "Si lo permites, contamos las visitas con Google Analytics. Ve las páginas que abres, hasta dónde bajas, los enlaces que sigues, tu navegador y dispositivo, y tu ubicación aproximada. Guarda cookies que empiezan por <code>_ga</code>."
-
-msgid "If you say no, it never loads. A browser that sends Global Privacy Control counts as a no."
-msgstr "Si dices que no, nunca se carga. Un navegador que envía Global Privacy Control cuenta como un no."
-
-msgid "Google explains what it does with this in its <a href=\"https://policies.google.com/privacy\">privacy policy</a>."
-msgstr "Google explica qué hace con esto en su <a href=\"https://policies.google.com/privacy\">política de privacidad</a>."
-
-msgid "Change your choice"
-msgstr "Cambiar tu elección"
-
-msgid "This website"
-msgstr "Este sitio web"
-
-msgid "GitHub hosts it, so it sees your IP address. The fonts come from this site too. Your browser remembers your choice about analytics. There are no accounts or forms."
-msgstr "GitHub lo aloja, así que ve tu dirección IP. Las fuentes también salen de este sitio. Tu navegador recuerda tu elección sobre la analítica. No hay cuentas ni formularios."
-
-msgid "The program"
-msgstr "El programa"
-
-msgid "Testpilot runs on your machines and sends us nothing."
-msgstr "Testpilot funciona en tus máquinas y no nos envía nada."
-
-msgid "Questions"
-msgstr "Preguntas"
-
-msgid "Open an <a href=\"https://github.com/testpilot-ci/testpilot/issues\">issue on GitHub</a>. Everyone can read it, so leave out anything private."
-msgstr "Abre una <a href=\"https://github.com/testpilot-ci/testpilot/issues\">incidencia en GitHub</a>. Todo el mundo puede leerla, así que no incluyas nada privado."
-
 msgid "The marked lines are all that changes."
 msgstr "Solo cambian las líneas marcadas."
 
 msgid "Git service"
 msgstr "Servicio git"
+
+msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
+msgstr "Runners de CI propios para GitHub Actions, GitLab, Bitbucket, Forgejo o cualquier servicio git, en tus máquinas o en la nube. Gratis y de código abierto."
+
+msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
+msgstr "Ejecuta tareas de GitHub Actions, GitLab, Bitbucket y Forgejo en los ordenadores que ya tienes. Cada tarea empieza limpia, sin factura por minuto."
+
+msgid "GitHub Actions, GitLab, Bitbucket and Forgejo"
+msgstr "GitHub Actions, GitLab, Bitbucket y Forgejo"
 
 msgid "Browser"
 msgstr "Web"
@@ -283,23 +274,23 @@ msgstr "GitHub no tiene ahí un proyecto público con un flujo de trabajo."
 msgid "In your README"
 msgstr "En tu README"
 
+msgid "They passed"
+msgstr "Pasaron"
+
+msgid "They are running"
+msgstr "Se están ejecutando"
+
+msgid "One failed"
+msgstr "Alguna falló"
+
+msgid "None ran on Testpilot"
+msgstr "Ninguna se ejecutó en Testpilot"
+
 msgid "On every pull request"
 msgstr "En cada pull request"
 
 msgid "Passed 4 jobs on Testpilot"
 msgstr "4 tareas pasaron en Testpilot"
-
-msgid "The badge and the app"
-msgstr "La insignia y la app"
-
-msgid "A README badge tells Google Cloud, which hosts it, which repository it is for. GitHub usually fetches it for your readers, so we see GitHub and not them. To make one, your browser asks GitHub about the project you paste."
-msgstr "La insignia de un README indica a Google Cloud, donde se aloja, de qué repositorio es. Normalmente GitHub la pide por tus lectores, así que vemos a GitHub y no a ellos. Para crear una, tu navegador pregunta a GitHub por el proyecto que pegas."
-
-msgid "If you install the Testpilot app, GitHub tells us about your jobs, such as their names and whether they passed, so that we can show the result. We cannot see your code."
-msgstr "Si instalas la app de Testpilot, GitHub nos informa de tus tareas, como sus nombres y si pasaron, para que podamos mostrar el resultado. No podemos ver tu código."
-
-msgid "Google Cloud logs each request to the badge and the app, with its IP address, for 30 days. Beyond that we keep nothing."
-msgstr "Google Cloud registra cada petición a la insignia y a la app, con su dirección IP, durante 30 días. Aparte de eso no guardamos nada."
 
 msgid "Badge"
 msgstr "Insignia"
@@ -451,6 +442,9 @@ msgstr "Quién aparece"
 msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
 msgstr "Solo quien lo pide. Comprobamos que quien lo pide puede hablar en nombre de la empresa, y no añadimos a nadie por nuestra cuenta."
 
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves, customers of Testpilot Cloud included."
+msgstr "Solo quien lo pide. Comprobamos que quien lo pide puede hablar en nombre de la empresa, y no añadimos a nadie por nuestra cuenta, tampoco a los clientes de Testpilot Cloud."
+
 msgid "See them all"
 msgstr "Ver todos"
 
@@ -484,6 +478,57 @@ msgstr "Una insignia para tu proyecto"
 msgid "Start with one machine"
 msgstr "Empieza con una máquina"
 
+msgid "Run it yourself"
+msgstr "Ejecútalo tú"
+
+msgid "Testpilot is free and open source. It turns the machines you have into runners, and you keep them running."
+msgstr "Testpilot es gratis y de código abierto. Convierte las máquinas que tienes en runners, y tú las mantienes en marcha."
+
+msgid "Linux, Windows, macOS, Android, Apple devices and browsers"
+msgstr "Linux, Windows, macOS, Android, dispositivos Apple y navegadores"
+
+msgid "GitHub Actions, GitLab and Forgejo"
+msgstr "GitHub Actions, GitLab y Forgejo"
+
+msgid "Have it run for you"
+msgstr "Deja que lo haga por ti"
+
+msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud or AWS account."
+msgstr "Testpilot Cloud es el mismo Testpilot, instalado con un solo comando en tu propia cuenta de Google Cloud o AWS."
+
+msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud, AWS or Azure account."
+msgstr "Testpilot Cloud es el mismo Testpilot, instalado con un solo comando en tu propia cuenta de Google Cloud, AWS o Azure."
+
+msgid "A cache next door, and a daily limit on spending"
+msgstr "Una caché al lado y un límite de gasto diario"
+
+msgid "And from the same setup"
+msgstr "Y con la misma instalación"
+
+msgid "Failed jobs explained"
+msgstr "Explicación de tareas fallidas"
+
+msgid "A dashboard of every job and dollar"
+msgstr "Un panel con cada tarea y cada dólar"
+
+msgid "Messages to your chat"
+msgstr "Avisos en tu chat"
+
+msgid "Explains failed jobs"
+msgstr "Explica las tareas fallidas"
+
+msgid "Shows every job and dollar"
+msgstr "Muestra cada tarea y cada dólar"
+
+msgid "Tells your chat"
+msgstr "Avisa en tu chat"
+
+msgid "One command to set up, one price a month"
+msgstr "Un comando para instalarlo, un precio al mes"
+
+msgid "See Testpilot Cloud"
+msgstr "Ver Testpilot Cloud"
+
 msgid "On this page"
 msgstr "En esta página"
 
@@ -510,3 +555,54 @@ msgstr "Claro"
 
 msgid "Dark"
 msgstr "Oscuro"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "iPhone"
+msgstr "iPhone"
+
+msgid "iPad"
+msgstr "iPad"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "Vision"
+msgstr "Vision"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Backends"
+msgstr "Backends"
+
+msgid "This translation is ours and has not been reviewed by a native speaker. Tell us of a mistake at <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>. Some messages of the programs and the blog’s articles are in English only."
+msgstr "Esta traducción es nuestra y no la ha revisado un hablante nativo. Si encuentras un error, avísanos en <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>. Algunos mensajes de los programas y los artículos del blog están solo en inglés."
+
+msgid "The English text below is the one that binds. It is not translated, as nobody who speaks this language has read a translation."
+msgstr "El texto en inglés que sigue es el que vale. No está traducido, porque ningún hablante nativo ha revisado una traducción."
+
+msgid "Cloud"
+msgstr "Cloud"
+
+msgid "A new machine for every job from GitHub, GitLab, Codeberg or Bitbucket, deleted after"
+msgstr "Una máquina nueva para cada tarea de GitHub, GitLab, Codeberg o Bitbucket, que después se elimina"
+
+msgid "Reviews of every change"
+msgstr "Revisiones de cada cambio"
+
+msgid "Dependency scans of GitHub’s jobs"
+msgstr "Análisis de dependencias de las tareas de GitHub"
+
+msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud or AWS account, and does the work around it."
+msgstr "Testpilot Cloud ejecuta cada tarea de GitHub, GitLab, Codeberg o Bitbucket en una máquina nueva, en tu propia cuenta de Google Cloud o AWS, y se ocupa de lo que la rodea."
+
+msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud, AWS or Azure account, and does the work around it."
+msgstr "Testpilot Cloud ejecuta cada tarea de GitHub, GitLab, Codeberg o Bitbucket en una máquina nueva, en tu propia cuenta de Google Cloud, AWS o Azure, y se ocupa de lo que la rodea."
+
+msgid "Reviews every change"
+msgstr "Revisa cada cambio"
+
+msgid "Scans the dependencies of GitHub’s jobs"
+msgstr "Analiza las dependencias de las tareas de GitHub"

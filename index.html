@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testpilot | Super fast CI runners on any machine or cloud</title>
-<meta name="description" content="Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source.">
+<meta name="description" content="Self-hosted CI runners for GitHub Actions, GitLab,<!--when bitbucket--> Bitbucket,<!--/when--> Forgejo or any git service, on machines you can reach or in the cloud. Free and open source.">
 <link rel="canonical" href="{{SITE}}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Testpilot">
 <meta property="og:title" content="Testpilot | Super fast CI runners on any machine or cloud">
-<meta property="og:description" content="Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source.">
+<meta property="og:description" content="Self-hosted CI runners for GitHub Actions, GitLab,<!--when bitbucket--> Bitbucket,<!--/when--> Forgejo or any git service, on machines you can reach or in the cloud. Free and open source.">
 <meta property="og:url" content="{{SITE}}/">
 <meta property="og:image" content="{{SITE}}/assets/og.png">
 <meta property="og:image:width" content="1280">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","description":"Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","description":"Self-hosted CI runners for GitHub Actions, GitLab,<!--when bitbucket--> Bitbucket,<!--/when--> Forgejo or any git service, on machines you can reach or in the cloud. Free and open source.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -55,6 +55,22 @@
 .fine{padding:14px 20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .fine a{color:var(--ink);text-underline-offset:3px}
 @media(max-width:600px){.lane{grid-template-columns:1fr auto;gap:6px}.lane i{grid-row:2;grid-column:1/-1}}
+
+/* Two ways to run it, side by side, each under a row of squares. */
+.ways{padding-block:0}
+.cols.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:0;border-top:0}
+.cols.two>div{padding:40px clamp(16px,4vw,48px) 44px}
+.art{display:block;width:138px;margin-bottom:22px;fill:var(--ink)}
+.lent rect{fill:none;stroke:var(--line2);stroke-width:1.5;stroke-dasharray:2.500 2}
+.lent .on{fill:var(--blue);stroke:none}
+.ticks{margin:16px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px;line-height:1.5}
+.ticks li{position:relative;margin-top:8px;padding-inline-start:26px}
+.ticks li::before{content:"";position:absolute;inset-inline-start:3px;top:.42em;width:10px;height:5px;border:solid var(--blue);border-width:0 0 2px 2px;rotate:-45deg}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ticks+.parts{margin:8px 0 0 26px}
+.parts span{padding:2px 8px;border:1px solid var(--line2);border-radius:var(--r);color:var(--soft);font-size:13px;line-height:20px}
+.go{display:inline-block;margin-top:20px;color:var(--ink);font-size:15px;font-weight:500;text-underline-offset:3px;text-decoration-color:var(--line2)}
+@media(max-width:900px){.cols.two{grid-template-columns:minmax(0,1fr)}}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
 /* Columns that run edge to edge, with lines between them. */
@@ -99,12 +115,20 @@
 .maker img{border-radius:var(--r)}
 .label{color:var(--mute);font-size:14px}
 .row{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;font-size:14px}
-.row+.label{margin-top:24px}
+.row+.label,.hand+.label{margin-top:24px}
 .row b{font-weight:500}
 .row svg{flex:none;fill:none;stroke:var(--github);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .row img{flex:none}
 .row .mark{filter:brightness(0) invert(calc(1 - var(--light)))}
 .row span{color:var(--mute)}
+/* The four badges a README can show, held as a hand of cards that overlap,
+   each a little lower, further right and more turned than the one before. */
+.hand{position:relative;height:206px;margin-top:8px}
+.hand>div{position:absolute;top:calc(var(--i,0) * 46px);left:calc(var(--i,0) * 14px);rotate:calc(var(--i,0) * .8deg - 1.2deg);display:flex;align-items:flex-start;gap:12px;width:min(100% - 42px,330px);height:64px;padding:12px 14px;box-shadow:0 1px 3px #00000014;color:var(--soft);font-size:14px;line-height:20px}
+.hand>:nth-child(2){--i:1}
+.hand>:nth-child(3){--i:2}
+.hand>:nth-child(4){--i:3}
+.hand img{flex:none}
 @media(max-width:900px){.split,.cols,.cols.four{grid-template-columns:minmax(0,1fr)}.cols>div+div{border-inline-start:0;border-top:1px solid var(--line)}.cols>div{padding-block:24px}}
 @media(max-width:600px){.swap pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}}
 </style>
@@ -115,7 +139,7 @@
 <header class="hero">
   <div class="wrap center">
     <h1>Your CI, on your own machines</h1>
-    <p class="lead">Run GitHub Actions, GitLab and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute.</p>
+    <p class="lead">Run GitHub Actions, GitLab<!--when bitbucket-->, Bitbucket<!--/when--> and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute.</p>
     <div class="ctas">
       <a class="btn big solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
       <a class="btn big" href="https://github.com/testpilot-ci/testpilot">View on GitHub</a>
@@ -133,16 +157,91 @@
   </div></div>
 </header>
 
+<!--when cloud-->
+<section class="band ways">
+  <div class="cols two">
+    <div>
+      <svg class="art" viewBox="0 0 110 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="2" opacity="0.8"/><rect x="17" y="1" width="12" height="12" rx="2" opacity="0.45"/><rect x="33" y="1" width="12" height="12" rx="2" opacity="0.8"/><rect x="49" y="1" width="12" height="12" rx="2" opacity="0.2"/><rect x="65" y="1" width="12" height="12" rx="2" opacity="0.45"/><rect x="81" y="1" width="12" height="12" rx="2" opacity="0.8"/></svg>
+      <h3>Run it yourself</h3>
+      <p>Testpilot is free and open source. It turns the machines you have into runners, and you keep them running.</p>
+      <ul class="ticks">
+        <li>Linux, Windows, macOS, Android, Apple devices and browsers</li>
+        <li>GitHub Actions, GitLab<!--when bitbucket-->, Bitbucket<!--/when--> and Forgejo</li>
+      </ul>
+      <a class="go" href="docs.html#setup">Get started</a>
+    </div>
+    <div>
+      <svg class="art lent" viewBox="0 0 110 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="2" /><rect x="17" y="1" width="12" height="12" rx="2" class="on"/><rect x="33" y="1" width="12" height="12" rx="2" /><rect x="49" y="1" width="12" height="12" rx="2" /><rect x="65" y="1" width="12" height="12" rx="2" class="on"/><rect x="81" y="1" width="12" height="12" rx="2" /></svg>
+      <h3>Have it run for you</h3>
+<!--unless wording2-->
+      <p>Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud<!--unless azure--> or AWS<!--/unless--><!--when azure-->, AWS or Azure<!--/when--> account.</p>
+      <ul class="ticks">
+        <li>A new machine for every job from GitHub, GitLab, Codeberg or Bitbucket, deleted after</li>
+        <li>A cache next door, and a daily limit on spending</li>
+<!--when review-->
+        <li>And from the same setup</li>
+<!--/when-->
+      </ul>
+<!--when review-->
+      <div class="parts">
+        <span>Reviews of every change</span>
+<!--when explain-->
+        <span>Failed jobs explained</span>
+<!--/when-->
+<!--when scan-->
+        <span>Dependency scans of GitHub’s jobs</span>
+<!--/when-->
+<!--when dashboard-->
+        <span>A dashboard of every job and dollar</span>
+<!--/when-->
+<!--when chat-->
+        <span>Messages to your chat</span>
+<!--/when-->
+      </div>
+<!--/when-->
+<!--/unless-->
+<!--when wording2-->
+      <p>Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud<!--unless azure--> or AWS<!--/unless--><!--when azure-->, AWS or Azure<!--/when--> account, and does the work around it.</p>
+<!--when review-->
+      <div class="parts">
+        <span>Reviews every change</span>
+<!--when explain-->
+        <span>Explains failed jobs</span>
+<!--/when-->
+<!--when scan-->
+        <span>Scans the dependencies of GitHub’s jobs</span>
+<!--/when-->
+<!--when dashboard-->
+        <span>Shows every job and dollar</span>
+<!--/when-->
+<!--when chat-->
+        <span>Tells your chat</span>
+<!--/when-->
+      </div>
+<!--/when-->
+      <ul class="ticks">
+        <li>A cache next door, and a daily limit on spending</li>
+        <li>One command to set up, one price a month</li>
+      </ul>
+<!--/when-->
+      <a class="go" href="https://cloud.testpilot.ci/">See Testpilot Cloud</a>
+    </div>
+  </div>
+</section>
+<!--/when-->
 <section class="band">
   <div class="wrap split">
     <div>
-      <h2>Keep your CI. Bring the machines.</h2>
-      <p class="lead">Testpilot is not another CI. Your workflows, logs and checks stay where they are.</p>
+      <h2>Not another CI</h2>
+      <p class="lead">Your workflows, logs and checks stay where they are.</p>
     </div>
     <div id="workflow">
       <div class="tabs" role="tablist" aria-label="Git service">
         <button type="button" class="tab" translate="no" role="tab" aria-selected="true" data-git="github">GitHub</button>
         <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-git="gitlab">GitLab</button>
+<!--when bitbucket-->
+        <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-git="bitbucket">Bitbucket</button>
+<!--/when-->
         <button type="button" class="tab" translate="no" role="tab" aria-selected="false" data-git="forgejo">Forgejo</button>
       </div>
       <div class="card code" data-git="github">
@@ -163,6 +262,17 @@
   tags: [self-hosted, linux]
   script: make test</pre>
       </div>
+<!--when bitbucket-->
+      <div class="card code" data-git="bitbucket" hidden>
+        <div class="cap">bitbucket-pipelines.yml<button class="copy" type="button">Copy</button></div>
+<pre>pipelines:
+  default:
+    - step:
+        runs-on: [self.hosted, linux.shell, x64]
+        script:
+          - make test</pre>
+      </div>
+<!--/when-->
       <div class="card code" data-git="forgejo" hidden>
         <div class="cap">.forgejo/workflows/test.yml<button class="copy" type="button">Copy</button></div>
 <pre>on: push
@@ -170,7 +280,7 @@ jobs:
   test:
     runs-on: [self-hosted, linux]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: make test</pre>
       </div>
     </div>
@@ -273,7 +383,12 @@ jobs:
     </div>
     <div>
       <p class="label">In your README</p>
-      <div class="card row"><img src="assets/badge-green.svg" alt="" width="122" height="28"></div>
+      <div class="hand">
+        <div class="card"><img src="assets/badge-green.svg" alt="" width="87" height="20"><span>They passed</span></div>
+        <div class="card"><img src="assets/badge-yellow.svg" alt="" width="87" height="20"><span>They are running</span></div>
+        <div class="card"><img src="assets/badge-red.svg" alt="" width="87" height="20"><span>One failed</span></div>
+        <div class="card"><img src="assets/badge-gray.svg" alt="" width="87" height="20"><span>None ran on Testpilot</span></div>
+      </div>
       <p class="label">On every pull request</p>
       <div class="card row"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 4.75 6 11.75 2.75 8.5"/></svg><img class="mark" src="assets/testpilot-helmet-mark.svg" alt="" width="28" height="28"><div><b translate="no">testpilot / test</b> <span>Passed 4 jobs on Testpilot</span></div></div>
     </div>
@@ -307,8 +422,8 @@ jobs:
   // One pool file for every system. Only the marked lines change. Apple
   // devices and browsers run inside other machines, so they show a workflow
   // instead.
-  const pool = (size, cpus, memory, labels, run, image) =>
-    `POOL=runners\nSIZE=<mark>${size}</mark>\nCPUS=<mark>${cpus}</mark>\nMEMORY=<mark>${memory}</mark>\nLABELS=<mark>${labels}</mark>\nRUN=<mark>${run}</mark>\n<mark>${image}</mark>`;
+  const pool = (size, cpus, memory, labels, backend, image) =>
+    `POOL=runners\nSIZE=<mark>${size}</mark>\nCPUS=<mark>${cpus}</mark>\nMEMORY=<mark>${memory}</mark>\nLABELS=<mark>${labels}</mark>\nBACKEND=<mark>${backend}</mark>\n<mark>${image}</mark>`;
   const linux = '/opt/testpilot/backends/';
   const files = {
     linux: () => pool(2, 2, '4GB', 'linux,x64', linux + 'docker.sh', 'IMAGE=testpilot/runner-linux'),

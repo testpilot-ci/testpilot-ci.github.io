@@ -1,0 +1,608 @@
+msgid ""
+msgstr "Language: ko\nX-Language-Name: 한국어\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "Testpilot | Super fast CI runners on any machine or cloud"
+msgstr "Testpilot | 어떤 머신이나 클라우드에서도 매우 빠른 CI 러너"
+
+msgid "Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
+msgstr "GitHub Actions, GitLab, Forgejo 등 모든 Git 서비스를 위한 자체 호스팅 CI 러너입니다. 접근할 수 있는 머신이나 클라우드에서 실행합니다. 무료 오픈 소스입니다."
+
+msgid "New"
+msgstr "새 소식"
+
+msgid "Testpilot Cloud is now generally available."
+msgstr "Testpilot Cloud를 이제 정식으로 사용할 수 있습니다."
+
+msgid "Announcement"
+msgstr "공지"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "How it works"
+msgstr "작동 방식"
+
+msgid "Platforms"
+msgstr "플랫폼"
+
+msgid "Docs"
+msgstr "문서"
+
+msgid "Blog"
+msgstr "블로그"
+
+msgid "Cloud"
+msgstr "Cloud"
+
+msgid "Testpilot home"
+msgstr "Testpilot 홈"
+
+msgid "Testpilot on GitHub"
+msgstr "GitHub의 Testpilot"
+
+msgid "Get started"
+msgstr "시작하기"
+
+msgid "Menu"
+msgstr "메뉴"
+
+msgid "Your CI, on your own machines"
+msgstr "자신의 머신에서 돌리는 CI"
+
+msgid "Run GitHub Actions, GitLab and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
+msgstr "이미 가지고 있는 컴퓨터에서 GitHub Actions, GitLab, Forgejo 작업을 실행합니다. 모든 작업은 깨끗한 상태로 시작하며, 분 단위 요금은 없습니다."
+
+msgid "View on GitHub"
+msgstr "GitHub에서 보기"
+
+msgid "Compiling the Linux kernel"
+msgstr "Linux 커널 컴파일"
+
+msgid "3x faster"
+msgstr "3배 빠름"
+
+msgid "5:55 to go"
+msgstr "5:55 남음"
+
+msgid "A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">See every run</a>"
+msgstr "Google의 8코어 머신에서 한 깨끗한 빌드를 GitHub의 4코어 무료 러너와 비교했습니다. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">모든 실행 보기</a>"
+
+msgid "Run it yourself"
+msgstr "직접 실행하기"
+
+msgid "Testpilot is free and open source. It turns the machines you have into runners, and you keep them running."
+msgstr "Testpilot은 무료 오픈 소스입니다. 가지고 있는 머신을 러너로 바꿔 줍니다. 머신은 직접 운영합니다."
+
+msgid "Linux, Windows, macOS, Android, Apple devices and browsers"
+msgstr "Linux, Windows, macOS, Android, Apple 기기, 브라우저"
+
+msgid "GitHub Actions, GitLab and Forgejo"
+msgstr "GitHub Actions, GitLab, Forgejo"
+
+msgid "Have it run for you"
+msgstr "운영 맡기기"
+
+msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud or AWS account."
+msgstr "Testpilot Cloud는 같은 Testpilot을 자신의 Google Cloud 또는 AWS 계정에 명령 하나로 설치한 것입니다."
+
+msgid "A cache next door, and a daily limit on spending"
+msgstr "가까이에 있는 캐시, 지출에 대한 일일 한도"
+
+msgid "See Testpilot Cloud"
+msgstr "Testpilot Cloud 보기"
+
+msgid "Not another CI"
+msgstr "또 하나의 CI가 아닙니다"
+
+msgid "Your workflows, logs and checks stay where they are."
+msgstr "워크플로, 로그, 검사는 있던 자리에 그대로 있습니다."
+
+msgid "Git service"
+msgstr "Git 서비스"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Ask"
+msgstr "요청"
+
+msgid "Testpilot asks your git service for a runner."
+msgstr "Testpilot이 Git 서비스에 러너를 요청합니다."
+
+msgid "Boot"
+msgstr "시작"
+
+msgid "A container or virtual machine starts."
+msgstr "컨테이너나 가상 머신이 시작됩니다."
+
+msgid "Run"
+msgstr "실행"
+
+msgid "The runner does one job."
+msgstr "러너가 작업 하나를 처리합니다."
+
+msgid "Destroy"
+msgstr "삭제"
+
+msgid "The machine is deleted, and the next one starts."
+msgstr "머신이 삭제되고 다음 머신이 시작됩니다."
+
+msgid "Built for the agentic era and the scale it requires"
+msgstr "에이전트 시대와 그에 필요한 규모를 위해 만들었습니다"
+
+msgid "Before they push"
+msgstr "푸시하기 전에"
+
+msgid "<code>testpilot try</code> tests an agent's work with nothing to commit."
+msgstr "<code>testpilot try</code> 명령은 커밋할 것 없이 에이전트의 작업을 테스트합니다."
+
+msgid "Side by side"
+msgstr "나란히"
+
+msgid "One line sets how many jobs run at once, so agents don't wait for each other."
+msgstr "한 줄로 동시에 실행할 작업 수를 정하므로 에이전트가 서로 기다리지 않습니다."
+
+msgid "Docs included"
+msgstr "문서 내장"
+
+msgid "An agent can set up a host from <code>testpilot help</code> alone."
+msgstr "에이전트는 호스트를 설치할 때 <code>testpilot help</code> 하나면 충분합니다."
+
+msgid "Unlimited minutes"
+msgstr "실행 시간 무제한"
+
+msgid "Testpilot is free, so run as much as your machine can handle."
+msgstr "Testpilot은 무료이므로 머신이 감당하는 만큼 실행할 수 있습니다."
+
+msgid "Pick your platform"
+msgstr "플랫폼 선택"
+
+msgid "The marked lines are all that changes."
+msgstr "표시된 줄만 바뀝니다."
+
+msgid "Platform"
+msgstr "플랫폼"
+
+msgid "Browser"
+msgstr "브라우저"
+
+msgid "iPhone"
+msgstr "iPhone"
+
+msgid "iPad"
+msgstr "iPad"
+
+msgid "Watch"
+msgstr "워치"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "Vision"
+msgstr "Vision"
+
+msgid "Phone"
+msgstr "휴대폰"
+
+msgid "Tablet"
+msgstr "태블릿"
+
+msgid "Car"
+msgstr "자동차"
+
+msgid "Device"
+msgstr "기기"
+
+msgid "Containers or virtual machines on a Linux server, ready in seconds."
+msgstr "Linux 서버의 컨테이너 또는 가상 머신이며, 몇 초 만에 준비됩니다."
+
+msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
+msgstr "Linux 서버의 KVM 가상 머신, Windows PC의 Hyper-V, 또는 Mac의 Windows on ARM을 사용합니다."
+
+msgid "Virtual machines on a Mac with Apple silicon, two at a time."
+msgstr "Apple silicon을 탑재한 Mac의 가상 머신이며, 한 번에 두 대까지 실행합니다."
+
+msgid "Simulators inside your macOS machines, with no extra pool."
+msgstr "macOS 머신 안의 시뮬레이터이며 별도의 풀이 필요 없습니다."
+
+msgid "Emulators inside virtual machines on a Linux server."
+msgstr "Linux 서버의 가상 머신 안에서 에뮬레이터를 실행합니다."
+
+msgid "A fresh Chrome for every job, in the Linux image with more tools. Good for agents, screenshots and Playwright."
+msgstr "작업마다 새 Chrome을 제공하며, 도구가 더 많은 Linux 이미지에 들어 있습니다. 에이전트, 스크린샷, Playwright에 적합합니다."
+
+msgid "Safe by default"
+msgstr "기본적으로 안전"
+
+msgid "Keys stay put"
+msgstr "키는 밖으로 나가지 않음"
+
+msgid "Jobs never see the key to your git service."
+msgstr "작업은 Git 서비스의 키를 볼 수 없습니다."
+
+msgid "No open ports"
+msgstr "열린 포트 없음"
+
+msgid "Testpilot only calls out, so it works behind any firewall or home router."
+msgstr "Testpilot은 밖으로만 연결하므로 어떤 방화벽이나 가정용 공유기 뒤에서도 작동합니다."
+
+msgid "Fenced in"
+msgstr "격리됨"
+
+msgid "On Linux, a firewall keeps jobs off your local network and off the host."
+msgstr "Linux에서는 방화벽이 작업이 로컬 네트워크와 호스트에 접근하지 못하게 막습니다."
+
+msgid "Everything logged"
+msgstr "모두 기록"
+
+msgid "<code>testpilot why</code> shows what went wrong, and you can keep a failed job's machine."
+msgstr "<code>testpilot why</code> 명령이 무엇이 잘못됐는지 보여 주며, 실패한 작업의 머신을 보관할 수도 있습니다."
+
+msgid "A badge for your project"
+msgstr "프로젝트용 배지"
+
+msgid "It follows your tests, and only counts jobs run on Testpilot."
+msgstr "테스트 결과를 따라가며, Testpilot에서 실행한 작업만 집계합니다."
+
+msgid "Paste a link to your GitHub project"
+msgstr "GitHub 프로젝트 링크를 붙여 넣으세요"
+
+msgid "Copy badge"
+msgstr "배지 복사"
+
+msgid "<img alt=\"\" height=\"26\"><span>Now paste it into your README.</span>"
+msgstr "<img alt=\"\" height=\"26\"><span>이제 README에 붙여 넣으세요.</span>"
+
+msgid "GitHub has no public project with a workflow there."
+msgstr "GitHub에 워크플로가 있는 공개 프로젝트가 없습니다."
+
+msgid "In your README"
+msgstr "README에서"
+
+msgid "They passed"
+msgstr "통과했음"
+
+msgid "They are running"
+msgstr "실행 중임"
+
+msgid "One failed"
+msgstr "하나가 실패했음"
+
+msgid "None ran on Testpilot"
+msgstr "Testpilot에서 실행된 것이 없음"
+
+msgid "On every pull request"
+msgstr "모든 풀 리퀘스트에"
+
+msgid "Passed 4 jobs on Testpilot"
+msgstr "Testpilot에서 작업 4개 통과"
+
+msgid "Start with one machine"
+msgstr "머신 하나로 시작하기"
+
+msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "Linux에서는 <code>testpilot remove</code> 명령으로 호스트에서 Testpilot을 다시 제거할 수 있습니다."
+
+msgid "Join others discussing Testpilot."
+msgstr "Testpilot을 이야기하는 사람들과 함께하세요."
+
+msgid "Brand"
+msgstr "브랜드"
+
+msgid "Used by"
+msgstr "사용처"
+
+msgid "Privacy"
+msgstr "개인정보"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "This translation is ours and has not been reviewed by a native speaker. Tell us of a mistake at <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>. Some messages of the programs and the blog’s articles are in English only."
+msgstr "이 번역은 저희가 직접 한 것으로, 원어민의 검토를 거치지 않았습니다. 오류를 발견하시면 <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>로 알려 주십시오. 프로그램의 일부 메시지와 블로그 글은 영어로만 제공됩니다."
+
+msgid "GitHub, GitLab, Bitbucket, Forgejo, Codeberg, Google, Google Cloud, Microsoft, Windows, Apple, macOS, Linux, Android, Docker, Discord and every other name of a company or product on these pages are trademarks of their owners. They and their brand colors are used only to identify them. Testpilot is not affiliated with any of them or endorsed by them."
+msgstr "GitHub, GitLab, Bitbucket, Forgejo, Codeberg, Google, Google Cloud, Microsoft, Windows, Apple, macOS, Linux, Android, Docker, Discord 및 이 페이지에 나오는 그 밖의 모든 회사와 제품의 이름은 각 소유자의 상표입니다. 이 이름과 브랜드 색상은 해당 제품을 구별하는 데에만 사용합니다. Testpilot은 이들과 제휴 관계가 없으며 이들의 보증을 받지 않았습니다."
+
+msgid "Light or dark"
+msgstr "라이트 또는 다크"
+
+msgid "Light"
+msgstr "라이트"
+
+msgid "Dark"
+msgstr "다크"
+
+msgid "May we count your visit with Google Analytics? <a href=\"privacy.html\">Privacy</a>"
+msgstr "Google Analytics로 방문을 집계해도 될까요? <a href=\"privacy.html\">개인정보 처리</a>"
+
+msgid "No thanks"
+msgstr "거부"
+
+msgid "Allow"
+msgstr "허용"
+
+msgid "Analytics"
+msgstr "분석"
+
+msgid "Testpilot docs"
+msgstr "Testpilot 문서"
+
+msgid "Set up Testpilot on your machines, connect GitHub, GitLab, Forgejo or your own git service, build images for your jobs, and read the run logs."
+msgstr "머신에 Testpilot을 설치하고, GitHub, GitLab, Forgejo 또는 자체 Git 서비스를 연결하고, 작업용 이미지를 만들고, 실행 로그를 읽는 방법을 설명합니다."
+
+msgid "Overview"
+msgstr "개요"
+
+msgid "Setup"
+msgstr "설치"
+
+msgid "Backends"
+msgstr "백엔드"
+
+msgid "Services"
+msgstr "서비스"
+
+msgid "Images"
+msgstr "이미지"
+
+msgid "Labels"
+msgstr "레이블"
+
+msgid "Logs"
+msgstr "로그"
+
+msgid "Security"
+msgstr "보안"
+
+msgid "Agents"
+msgstr "에이전트"
+
+msgid "Badge"
+msgstr "배지"
+
+msgid "Config"
+msgstr "설정"
+
+msgid "Documentation"
+msgstr "문서"
+
+msgid "Sections"
+msgstr "섹션"
+
+msgid "Latest"
+msgstr "최신"
+
+msgid "Run <code>testpilot help</code> to read these in your terminal."
+msgstr "<code>testpilot help</code> 명령을 실행하면 터미널에서 이 내용을 읽을 수 있습니다."
+
+msgid "On this page"
+msgstr "이 페이지 내용"
+
+msgid "Testpilot logo, colors and fonts"
+msgstr "Testpilot 로고, 색상, 글꼴"
+
+msgid "Download the Testpilot logo in SVG and PNG, with banners, avatars, colors and fonts, for articles, talks and posts."
+msgstr "글, 발표, 게시물에 쓸 수 있도록 Testpilot 로고를 SVG와 PNG로, 배너, 아바타, 색상, 글꼴과 함께 내려받으세요."
+
+msgid "The Testpilot logo, colors and type, for anyone writing about it or sharing it."
+msgstr "Testpilot을 다루거나 알리는 분들을 위한 로고, 색상, 글꼴입니다."
+
+msgid "Download everything"
+msgstr "모두 내려받기"
+
+msgid "Logo"
+msgstr "로고"
+
+msgid "Use white on dark and black on light, with some room around it."
+msgstr "어두운 배경에는 흰색, 밝은 배경에는 검은색을 쓰고, 주위에 여백을 두세요."
+
+msgid "For dark backgrounds"
+msgstr "어두운 배경용"
+
+msgid "For light backgrounds"
+msgstr "밝은 배경용"
+
+msgid "Stacked, for dark backgrounds"
+msgstr "세로형, 어두운 배경용"
+
+msgid "Stacked, for light backgrounds"
+msgstr "세로형, 밝은 배경용"
+
+msgid "Pictures"
+msgstr "그림"
+
+msgid "Banners for posts and links, and avatars for profiles."
+msgstr "게시물과 링크용 배너, 프로필용 아바타입니다."
+
+msgid "Dark banner"
+msgstr "어두운 배너"
+
+msgid "Light banner"
+msgstr "밝은 배너"
+
+msgid "Dark avatar"
+msgstr "어두운 아바타"
+
+msgid "Light avatar"
+msgstr "밝은 아바타"
+
+msgid "Colors"
+msgstr "색상"
+
+msgid "One blue and two greys, with white and black. Click one to copy it."
+msgstr "파랑 하나와 회색 둘, 그리고 흰색과 검은색입니다. 누르면 복사됩니다."
+
+msgid "Blue"
+msgstr "파랑"
+
+msgid "Light grey"
+msgstr "밝은 회색"
+
+msgid "Dark grey"
+msgstr "어두운 회색"
+
+msgid "White"
+msgstr "흰색"
+
+msgid "Black"
+msgstr "검은색"
+
+msgid "Type"
+msgstr "글꼴"
+
+msgid "All three are free to use. The name in the logo is a drawing, so use the file and don't type it."
+msgstr "세 글꼴 모두 무료로 쓸 수 있습니다. 로고의 이름은 그림이므로 직접 입력하지 말고 파일을 쓰세요."
+
+msgid "For the name in the logo, in bold."
+msgstr "로고의 이름용이며 굵게 씁니다."
+
+msgid "Get Albert Sans"
+msgstr "Albert Sans 받기"
+
+msgid "For headings and text."
+msgstr "제목과 본문용입니다."
+
+msgid "Get Geist"
+msgstr "Geist 받기"
+
+msgid "For code and commands."
+msgstr "코드와 명령용입니다."
+
+msgid "Get Geist Mono"
+msgstr "Geist Mono 받기"
+
+msgid "Please"
+msgstr "부탁드립니다"
+
+msgid "Write Testpilot as one word, with a capital T."
+msgstr "Testpilot은 한 단어로, 대문자 T로 씁니다."
+
+msgid "Link to testpilot.ci where you can."
+msgstr "가능하면 testpilot.ci로 링크해 주십시오."
+
+msgid "Keep the logo as it is, with no stretching, new colors or effects."
+msgstr "로고를 늘이거나 색을 바꾸거나 효과를 넣지 말고 그대로 써 주십시오."
+
+msgid "Don't use it as your own logo, or in a way that says we made or approved your work."
+msgstr "자신의 로고로 쓰거나, 저희가 작업을 만들었거나 승인했다는 인상을 주는 방식으로 쓰지 마십시오."
+
+msgid "Testpilot privacy"
+msgstr "Testpilot 개인정보 처리"
+
+msgid "What the Testpilot website collects, and how to change your choice."
+msgstr "Testpilot 웹사이트가 수집하는 정보와 선택을 바꾸는 방법입니다."
+
+msgid "The English text below is the one that binds. It is not translated, as nobody who speaks this language has read a translation."
+msgstr "아래 영어 원문이 효력을 갖습니다. 원어민이 검토한 번역이 없어 번역하지 않았습니다."
+
+msgid "Who uses Testpilot"
+msgstr "Testpilot을 쓰는 곳"
+
+msgid "Teams that run their CI on Testpilot and asked to be named, and how to add yours or take it off."
+msgstr "CI를 Testpilot에서 실행하며 이름 공개를 요청한 팀, 그리고 팀을 추가하거나 제외하는 방법입니다."
+
+msgid "Nobody is named here yet. If your team runs its CI on Testpilot, it can be the first."
+msgstr "아직 이름이 올라온 곳이 없습니다. 팀이 CI를 Testpilot에서 실행한다면 첫 번째가 될 수 있습니다."
+
+msgid "Add yours"
+msgstr "우리 팀 추가하기"
+
+msgid "It takes one pull request to <a href=\"https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users\">the users folder</a> of this website."
+msgstr "이 웹사이트의 <a href=\"https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users\">users 폴더</a> 안에 올리는 풀 리퀘스트 하나면 됩니다."
+
+msgid "Add your logo to the folder, as an SVG."
+msgstr "로고를 SVG로 폴더에 추가합니다."
+
+msgid "Add a line to the end of <code>list.tsv</code> with your name, your link and the name of the logo's file."
+msgstr "이름, 링크, 로고 파일 이름을 적은 줄을 <code>list.tsv</code> 끝에 추가합니다."
+
+msgid "Open a pull request, and tick the line that says you can speak for your company."
+msgstr "풀 리퀘스트를 열고, 회사를 대표해 말할 수 있다는 항목에 체크합니다."
+
+msgid "Not on GitHub? Send your name, link and logo to <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>."
+msgstr "GitHub를 쓰지 않으시나요? 이름, 링크, 로고를 다음 주소로 보내 주십시오. <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>"
+
+msgid "The logo"
+msgstr "로고"
+
+msgid "It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is grey until someone points at it."
+msgstr "배경이 투명하고 도형만 들어 있는 20 kB 이하의 SVG여야 하므로 글자는 패스로 바꿔 주십시오. 여기 있는 로고는 가리키기 전까지 모두 회색이므로 한 가지 색이 가장 좋습니다."
+
+msgid "Coming off"
+msgstr "제외 요청"
+
+msgid "Ask in a pull request or an email, and you are taken off. You need not say why."
+msgstr "풀 리퀘스트나 이메일로 요청하면 제외해 드립니다. 이유는 말씀하지 않으셔도 됩니다."
+
+msgid "Who gets on"
+msgstr "올라가는 곳"
+
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves, customers of Testpilot Cloud included."
+msgstr "요청한 곳만 올라갑니다. 요청한 분이 회사를 대표할 수 있는지 확인하며, Testpilot Cloud 고객을 포함해 저희가 임의로 추가하는 곳은 없습니다."
+
+msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
+msgstr "GitHub Actions, GitLab, Bitbucket, Forgejo 등 모든 Git 서비스를 위한 자체 호스팅 CI 러너입니다. 접근할 수 있는 머신이나 클라우드에서 실행합니다. 무료 오픈 소스입니다."
+
+msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
+msgstr "이미 가지고 있는 컴퓨터에서 GitHub Actions, GitLab, Bitbucket, Forgejo 작업을 실행합니다. 모든 작업은 깨끗한 상태로 시작하며, 분 단위 요금은 없습니다."
+
+msgid "GitHub Actions, GitLab, Bitbucket and Forgejo"
+msgstr "GitHub Actions, GitLab, Bitbucket, Forgejo"
+
+msgid "Teams that run their CI on Testpilot, and asked to be named here."
+msgstr "Testpilot에서 CI를 실행하며 이름 공개를 요청한 팀입니다."
+
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
+msgstr "요청한 곳만 올라갑니다. 요청한 분이 회사를 대표할 수 있는지 확인하며, 저희가 임의로 추가하는 곳은 없습니다."
+
+msgid "See them all"
+msgstr "모두 보기"
+
+msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud, AWS or Azure account."
+msgstr "Testpilot Cloud는 같은 Testpilot을 자신의 Google Cloud, AWS 또는 Azure 계정에 명령 하나로 설치한 것입니다."
+
+msgid "And from the same setup"
+msgstr "같은 설치로 이것도 됩니다"
+
+msgid "Failed jobs explained"
+msgstr "실패한 작업 설명"
+
+msgid "A dashboard of every job and dollar"
+msgstr "모든 작업과 비용 대시보드"
+
+msgid "Messages to your chat"
+msgstr "채팅 알림"
+
+msgid "Explains failed jobs"
+msgstr "실패한 작업을 설명합니다"
+
+msgid "Shows every job and dollar"
+msgstr "모든 작업과 비용을 보여 줍니다"
+
+msgid "Tells your chat"
+msgstr "채팅으로 알립니다"
+
+msgid "One command to set up, one price a month"
+msgstr "설치는 명령 하나, 요금은 월 하나"
+
+msgid "A new machine for every job from GitHub, GitLab, Codeberg or Bitbucket, deleted after"
+msgstr "GitHub, GitLab, Codeberg, Bitbucket의 작업마다 새 머신, 끝나면 삭제"
+
+msgid "Reviews of every change"
+msgstr "모든 변경 사항 리뷰"
+
+msgid "Dependency scans of GitHub’s jobs"
+msgstr "GitHub 작업의 의존성 스캔"
+
+msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud or AWS account, and does the work around it."
+msgstr "Testpilot Cloud는 GitHub, GitLab, Codeberg, Bitbucket의 모든 작업을 자신의 Google Cloud 또는 AWS 계정의 새 머신에서 실행하고, 그 주변 일도 맡아 처리합니다."
+
+msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud, AWS or Azure account, and does the work around it."
+msgstr "Testpilot Cloud는 GitHub, GitLab, Codeberg, Bitbucket의 모든 작업을 자신의 Google Cloud, AWS 또는 Azure 계정의 새 머신에서 실행하고, 그 주변 일도 맡아 처리합니다."
+
+msgid "Reviews every change"
+msgstr "모든 변경 사항을 리뷰합니다"
+
+msgid "Scans the dependencies of GitHub’s jobs"
+msgstr "GitHub 작업의 의존성을 스캔합니다"

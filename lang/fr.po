@@ -1,0 +1,609 @@
+msgid ""
+msgstr "Language: fr\nX-Language-Name: Français\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "Testpilot | Super fast CI runners on any machine or cloud"
+msgstr "Testpilot | Des runners CI ultra rapides sur toute machine ou tout cloud"
+
+msgid "Self-hosted CI runners for GitHub Actions, GitLab, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
+msgstr "Des runners CI auto-hébergés pour GitHub Actions, GitLab, Forgejo ou tout service git, sur des machines à votre portée ou dans le cloud. Gratuit et open source."
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "Testpilot Cloud is now generally available."
+msgstr "Testpilot Cloud est maintenant disponible pour tous."
+
+msgid "Announcement"
+msgstr "Annonce"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "How it works"
+msgstr "Comment ça marche"
+
+msgid "Platforms"
+msgstr "Plateformes"
+
+msgid "Docs"
+msgstr "Docs"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Cloud"
+msgstr "Cloud"
+
+msgid "Testpilot home"
+msgstr "Accueil de Testpilot"
+
+msgid "Testpilot on GitHub"
+msgstr "Testpilot sur GitHub"
+
+msgid "Get started"
+msgstr "Commencer"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Your CI, on your own machines"
+msgstr "Votre CI, sur vos propres machines"
+
+msgid "Run GitHub Actions, GitLab and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
+msgstr "Exécutez des jobs GitHub Actions, GitLab et Forgejo sur les ordinateurs que vous avez déjà. Chaque job démarre à neuf, sans facture à la minute."
+
+msgid "View on GitHub"
+msgstr "Voir sur GitHub"
+
+msgid "Compiling the Linux kernel"
+msgstr "Compiler le noyau Linux"
+
+msgid "3x faster"
+msgstr "3 fois plus vite"
+
+msgid "5:55 to go"
+msgstr "reste 5:55"
+
+msgid "A clean build on an 8-core machine from Google, against GitHub’s free runner with 4. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">See every run</a>"
+msgstr "Un build propre sur une machine à 8 cœurs de Google, contre le runner gratuit de GitHub à 4 cœurs. <a href=\"blog/compiling-linux-3x-faster-than-github-actions.html\">Voir toutes les exécutions</a>"
+
+msgid "Run it yourself"
+msgstr "Lancez-le vous-même"
+
+msgid "Testpilot is free and open source. It turns the machines you have into runners, and you keep them running."
+msgstr "Testpilot est gratuit et open source. Il transforme les machines que vous avez en runners, et vous les gardez en marche."
+
+msgid "Linux, Windows, macOS, Android, Apple devices and browsers"
+msgstr "Linux, Windows, macOS, Android, appareils Apple et navigateurs"
+
+msgid "GitHub Actions, GitLab and Forgejo"
+msgstr "GitHub Actions, GitLab et Forgejo"
+
+msgid "Have it run for you"
+msgstr "Faites-le tourner pour vous"
+
+msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud or AWS account."
+msgstr "Testpilot Cloud est le même Testpilot, installé avec une commande dans votre propre compte Google Cloud ou AWS."
+
+msgid "A cache next door, and a daily limit on spending"
+msgstr "Un cache juste à côté, et une limite quotidienne de dépenses"
+
+msgid "See Testpilot Cloud"
+msgstr "Découvrir Testpilot Cloud"
+
+msgid "Not another CI"
+msgstr "Pas une autre CI"
+
+msgid "Your workflows, logs and checks stay where they are."
+msgstr "Vos workflows, vos journaux et vos vérifications restent où ils sont."
+
+msgid "Git service"
+msgstr "Service git"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Ask"
+msgstr "Demander"
+
+msgid "Testpilot asks your git service for a runner."
+msgstr "Testpilot demande un runner à votre service git."
+
+msgid "Boot"
+msgstr "Démarrer"
+
+msgid "A container or virtual machine starts."
+msgstr "Un conteneur ou une machine virtuelle démarre."
+
+msgid "Run"
+msgstr "Exécuter"
+
+msgid "The runner does one job."
+msgstr "Le runner fait un seul job."
+
+msgid "Destroy"
+msgstr "Détruire"
+
+msgid "The machine is deleted, and the next one starts."
+msgstr "La machine est supprimée, et la suivante démarre."
+
+msgid "Built for the agentic era and the scale it requires"
+msgstr "Conçu pour l'ère des agents et l'échelle qu'elle demande"
+
+msgid "Before they push"
+msgstr "Avant leur push"
+
+msgid "<code>testpilot try</code> tests an agent's work with nothing to commit."
+msgstr "<code>testpilot try</code> teste le travail d'un agent sans rien à commiter."
+
+msgid "Side by side"
+msgstr "Côte à côte"
+
+msgid "One line sets how many jobs run at once, so agents don't wait for each other."
+msgstr "Une ligne fixe combien de jobs tournent à la fois, pour que les agents ne s'attendent pas."
+
+msgid "Docs included"
+msgstr "Docs incluses"
+
+msgid "An agent can set up a host from <code>testpilot help</code> alone."
+msgstr "Un agent peut installer un hôte avec <code>testpilot help</code> seul."
+
+msgid "Unlimited minutes"
+msgstr "Minutes illimitées"
+
+msgid "Testpilot is free, so run as much as your machine can handle."
+msgstr "Testpilot est gratuit, alors exécutez autant que votre machine le permet."
+
+msgid "Pick your platform"
+msgstr "Choisissez votre plateforme"
+
+msgid "The marked lines are all that changes."
+msgstr "Les lignes marquées sont les seules qui changent."
+
+msgid "Platform"
+msgstr "Plateforme"
+
+msgid "Browser"
+msgstr "Navigateur"
+
+msgid "iPhone"
+msgstr "iPhone"
+
+msgid "iPad"
+msgstr "iPad"
+
+msgid "Watch"
+msgstr "Montre"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "Vision"
+msgstr "Vision"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Tablet"
+msgstr "Tablette"
+
+msgid "Car"
+msgstr "Voiture"
+
+msgid "Device"
+msgstr "Appareil"
+
+msgid "Containers or virtual machines on a Linux server, ready in seconds."
+msgstr "Des conteneurs ou des machines virtuelles sur un serveur Linux, prêts en quelques secondes."
+
+msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
+msgstr "Des machines virtuelles avec KVM sur un serveur Linux, Hyper-V sur un PC Windows, ou Windows sur ARM sur un Mac."
+
+msgid "Virtual machines on a Mac with Apple silicon, two at a time."
+msgstr "Des machines virtuelles sur un Mac avec puce Apple, deux à la fois."
+
+msgid "Simulators inside your macOS machines, with no extra pool."
+msgstr "Des simulateurs dans vos machines macOS, sans pool en plus."
+
+msgid "Emulators inside virtual machines on a Linux server."
+msgstr "Des émulateurs dans des machines virtuelles sur un serveur Linux."
+
+msgid "A fresh Chrome for every job, in the Linux image with more tools. Good for agents, screenshots and Playwright."
+msgstr "Un Chrome neuf pour chaque job, dans l'image Linux qui a plus d'outils. Idéal pour les agents, les captures d'écran et Playwright."
+
+msgid "Safe by default"
+msgstr "Sûr par défaut"
+
+msgid "Keys stay put"
+msgstr "Clés protégées"
+
+msgid "Jobs never see the key to your git service."
+msgstr "Les jobs ne voient jamais la clé de votre service git."
+
+msgid "No open ports"
+msgstr "Aucun port ouvert"
+
+msgid "Testpilot only calls out, so it works behind any firewall or home router."
+msgstr "Testpilot ne fait que des appels sortants, donc il marche derrière tout pare-feu ou routeur domestique."
+
+msgid "Fenced in"
+msgstr "Bien enfermés"
+
+msgid "On Linux, a firewall keeps jobs off your local network and off the host."
+msgstr "Sous Linux, un pare-feu tient les jobs à l'écart de votre réseau local et de l'hôte."
+
+msgid "Everything logged"
+msgstr "Tout est journalisé"
+
+msgid "<code>testpilot why</code> shows what went wrong, and you can keep a failed job's machine."
+msgstr "<code>testpilot why</code> montre ce qui a mal tourné, et vous pouvez garder la machine d'un job en échec."
+
+msgid "A badge for your project"
+msgstr "Un badge pour votre projet"
+
+msgid "It follows your tests, and only counts jobs run on Testpilot."
+msgstr "Il suit vos tests, et ne compte que les jobs exécutés sur Testpilot."
+
+msgid "Paste a link to your GitHub project"
+msgstr "Collez un lien vers votre projet GitHub"
+
+msgid "Copy badge"
+msgstr "Copier le badge"
+
+msgid "<img alt=\"\" height=\"26\"><span>Now paste it into your README.</span>"
+msgstr "<img alt=\"\" height=\"26\"><span>Collez-le maintenant dans votre README.</span>"
+
+msgid "GitHub has no public project with a workflow there."
+msgstr "GitHub n'a aucun projet public avec un workflow à cet endroit."
+
+msgid "In your README"
+msgstr "Dans votre README"
+
+msgid "They passed"
+msgstr "Ils ont réussi"
+
+msgid "They are running"
+msgstr "Ils tournent"
+
+msgid "One failed"
+msgstr "L'un a échoué"
+
+msgid "None ran on Testpilot"
+msgstr "Aucun n'a tourné sur Testpilot"
+
+msgid "On every pull request"
+msgstr "Sur chaque pull request"
+
+msgid "Passed 4 jobs on Testpilot"
+msgstr "4 jobs réussis sur Testpilot"
+
+msgid "Start with one machine"
+msgstr "Commencez avec une machine"
+
+msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "Sous Linux, <code>testpilot remove</code> retire Testpilot de l'hôte."
+
+msgid "Join others discussing Testpilot."
+msgstr "Rejoignez ceux qui parlent de Testpilot."
+
+msgid "Brand"
+msgstr "Marque"
+
+msgid "Used by"
+msgstr "Utilisé par"
+
+msgid "Privacy"
+msgstr "Vie privée"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "This translation is ours and has not been reviewed by a native speaker. Tell us of a mistake at <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>. Some messages of the programs and the blog’s articles are in English only."
+msgstr "Cette traduction est la nôtre et n'a pas été relue par une personne de langue maternelle. Si vous trouvez une erreur, écrivez-nous à <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>. Certains messages des programmes et les articles du blog ne sont qu'en anglais."
+
+msgid "GitHub, GitLab, Bitbucket, Forgejo, Codeberg, Google, Google Cloud, Microsoft, Windows, Apple, macOS, Linux, Android, Docker, Discord and every other name of a company or product on these pages are trademarks of their owners. They and their brand colors are used only to identify them. Testpilot is not affiliated with any of them or endorsed by them."
+msgstr "GitHub, GitLab, Bitbucket, Forgejo, Codeberg, Google, Google Cloud, Microsoft, Windows, Apple, macOS, Linux, Android, Docker, Discord et tous les autres noms d'entreprises ou de produits sur ces pages sont des marques de leurs propriétaires. Ils et leurs couleurs de marque servent seulement à les identifier. Testpilot n'est affilié à aucun d'eux et n'est approuvé par aucun d'eux."
+
+msgid "Light or dark"
+msgstr "Clair ou sombre"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "May we count your visit with Google Analytics? <a href=\"privacy.html\">Privacy</a>"
+msgstr "Pouvons-nous compter votre visite avec Google Analytics ? <a href=\"privacy.html\">Vie privée</a>"
+
+msgid "No thanks"
+msgstr "Non merci"
+
+msgid "Allow"
+msgstr "Autoriser"
+
+msgid "Analytics"
+msgstr "Analytics"
+
+msgid "Testpilot docs"
+msgstr "Docs de Testpilot"
+
+msgid "Set up Testpilot on your machines, connect GitHub, GitLab, Forgejo or your own git service, build images for your jobs, and read the run logs."
+msgstr "Installez Testpilot sur vos machines, connectez GitHub, GitLab, Forgejo ou votre propre service git, créez des images pour vos jobs et lisez les journaux d'exécution."
+
+msgid "Overview"
+msgstr "Vue d'ensemble"
+
+msgid "Setup"
+msgstr "Installation"
+
+msgid "Backends"
+msgstr "Backends"
+
+msgid "Services"
+msgstr "Services"
+
+msgid "Images"
+msgstr "Images"
+
+msgid "Labels"
+msgstr "Étiquettes"
+
+msgid "Logs"
+msgstr "Journaux"
+
+msgid "Security"
+msgstr "Sécurité"
+
+msgid "Agents"
+msgstr "Agents"
+
+msgid "Badge"
+msgstr "Badge"
+
+msgid "Config"
+msgstr "Config"
+
+msgid "Documentation"
+msgstr "Documentation"
+
+msgid "Sections"
+msgstr "Sections"
+
+msgid "Latest"
+msgstr "Dernière"
+
+msgid "Run <code>testpilot help</code> to read these in your terminal."
+msgstr "Exécutez <code>testpilot help</code> pour les lire dans votre terminal."
+
+msgid "On this page"
+msgstr "Sur cette page"
+
+msgid "Testpilot logo, colors and fonts"
+msgstr "Logo, couleurs et polices de Testpilot"
+
+msgid "Download the Testpilot logo in SVG and PNG, with banners, avatars, colors and fonts, for articles, talks and posts."
+msgstr "Téléchargez le logo Testpilot en SVG et PNG, avec bannières, avatars, couleurs et polices, pour vos articles, présentations et publications."
+
+msgid "The Testpilot logo, colors and type, for anyone writing about it or sharing it."
+msgstr "Le logo, les couleurs et la typographie de Testpilot, pour quiconque écrit à son sujet ou le partage."
+
+msgid "Download everything"
+msgstr "Tout télécharger"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Use white on dark and black on light, with some room around it."
+msgstr "Utilisez du blanc sur fond sombre et du noir sur fond clair, avec un peu d'espace autour."
+
+msgid "For dark backgrounds"
+msgstr "Pour fonds sombres"
+
+msgid "For light backgrounds"
+msgstr "Pour fonds clairs"
+
+msgid "Stacked, for dark backgrounds"
+msgstr "Empilé, pour fonds sombres"
+
+msgid "Stacked, for light backgrounds"
+msgstr "Empilé, pour fonds clairs"
+
+msgid "Pictures"
+msgstr "Images"
+
+msgid "Banners for posts and links, and avatars for profiles."
+msgstr "Des bannières pour les publications et les liens, et des avatars pour les profils."
+
+msgid "Dark banner"
+msgstr "Bannière sombre"
+
+msgid "Light banner"
+msgstr "Bannière claire"
+
+msgid "Dark avatar"
+msgstr "Avatar sombre"
+
+msgid "Light avatar"
+msgstr "Avatar clair"
+
+msgid "Colors"
+msgstr "Couleurs"
+
+msgid "One blue and two greys, with white and black. Click one to copy it."
+msgstr "Un bleu et deux gris, avec du blanc et du noir. Cliquez sur l'un pour le copier."
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Light grey"
+msgstr "Gris clair"
+
+msgid "Dark grey"
+msgstr "Gris foncé"
+
+msgid "White"
+msgstr "Blanc"
+
+msgid "Black"
+msgstr "Noir"
+
+msgid "Type"
+msgstr "Typographie"
+
+msgid "All three are free to use. The name in the logo is a drawing, so use the file and don't type it."
+msgstr "Les trois sont libres d'usage. Le nom dans le logo est un dessin, alors utilisez le fichier et ne le tapez pas."
+
+msgid "For the name in the logo, in bold."
+msgstr "Pour le nom dans le logo, en gras."
+
+msgid "Get Albert Sans"
+msgstr "Obtenir Albert Sans"
+
+msgid "For headings and text."
+msgstr "Pour les titres et le texte."
+
+msgid "Get Geist"
+msgstr "Obtenir Geist"
+
+msgid "For code and commands."
+msgstr "Pour le code et les commandes."
+
+msgid "Get Geist Mono"
+msgstr "Obtenir Geist Mono"
+
+msgid "Please"
+msgstr "Merci de"
+
+msgid "Write Testpilot as one word, with a capital T."
+msgstr "Écrivez Testpilot en un seul mot, avec un T majuscule."
+
+msgid "Link to testpilot.ci where you can."
+msgstr "Faites un lien vers testpilot.ci quand vous le pouvez."
+
+msgid "Keep the logo as it is, with no stretching, new colors or effects."
+msgstr "Gardez le logo tel quel, sans l'étirer, ni changer ses couleurs, ni ajouter d'effets."
+
+msgid "Don't use it as your own logo, or in a way that says we made or approved your work."
+msgstr "Ne l'utilisez pas comme votre propre logo, ni d'une façon qui laisse croire que nous avons fait ou approuvé votre travail."
+
+msgid "Testpilot privacy"
+msgstr "Vie privée de Testpilot"
+
+msgid "What the Testpilot website collects, and how to change your choice."
+msgstr "Ce que le site de Testpilot collecte, et comment changer votre choix."
+
+msgid "The English text below is the one that binds. It is not translated, as nobody who speaks this language has read a translation."
+msgstr "Le texte anglais ci-dessous est celui qui fait foi. Il n'est pas traduit, car aucune traduction n'a été relue par une personne de langue maternelle."
+
+msgid "Who uses Testpilot"
+msgstr "Qui utilise Testpilot"
+
+msgid "Teams that run their CI on Testpilot and asked to be named, and how to add yours or take it off."
+msgstr "Les équipes qui font tourner leur CI sur Testpilot et ont demandé à être nommées, et comment ajouter la vôtre ou la retirer."
+
+msgid "Nobody is named here yet. If your team runs its CI on Testpilot, it can be the first."
+msgstr "Personne n'est encore nommé ici. Si votre équipe fait tourner sa CI sur Testpilot, elle peut être la première."
+
+msgid "Add yours"
+msgstr "Ajouter la vôtre"
+
+msgid "It takes one pull request to <a href=\"https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users\">the users folder</a> of this website."
+msgstr "Il suffit d'une pull request vers <a href=\"https://github.com/testpilot-ci/testpilot-ci.github.io/tree/main/users\">le dossier users</a> de ce site."
+
+msgid "Add your logo to the folder, as an SVG."
+msgstr "Ajoutez votre logo au dossier, en SVG."
+
+msgid "Add a line to the end of <code>list.tsv</code> with your name, your link and the name of the logo's file."
+msgstr "Ajoutez à la fin de <code>list.tsv</code> une ligne avec votre nom, votre lien et le nom du fichier du logo."
+
+msgid "Open a pull request, and tick the line that says you can speak for your company."
+msgstr "Ouvrez une pull request, et cochez la ligne qui dit que vous pouvez parler au nom de votre entreprise."
+
+msgid "Not on GitHub? Send your name, link and logo to <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>."
+msgstr "Pas sur GitHub ? Envoyez votre nom, votre lien et votre logo à <a href=\"mailto:product@testpilot.ci\">product@testpilot.ci</a>."
+
+msgid "The logo"
+msgstr "Le logo"
+
+msgid "It is an SVG of 20 kB or less with a clear background and nothing but shapes in it, so turn its text into paths. One color looks best, as every logo here is grey until someone points at it."
+msgstr "C'est un SVG de 20 ko ou moins, avec un fond transparent et rien que des formes, alors convertissez son texte en tracés. Une seule couleur rend mieux, car chaque logo ici est gris jusqu'à ce que quelqu'un le survole."
+
+msgid "Coming off"
+msgstr "Retrait"
+
+msgid "Ask in a pull request or an email, and you are taken off. You need not say why."
+msgstr "Demandez dans une pull request ou par e-mail, et vous êtes retiré. Vous n'avez pas à dire pourquoi."
+
+msgid "Who gets on"
+msgstr "Qui est ajouté"
+
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves, customers of Testpilot Cloud included."
+msgstr "Seulement ceux qui le demandent. Nous vérifions que la personne peut parler au nom de l'entreprise, et nous n'ajoutons personne de notre côté, pas même les clients de Testpilot Cloud."
+
+msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
+msgstr "Des runners CI auto-hébergés pour GitHub Actions, GitLab, Bitbucket, Forgejo ou tout service git, sur des machines à votre portée ou dans le cloud. Gratuit et open source."
+
+msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, with no bill by the minute."
+msgstr "Exécutez des jobs GitHub Actions, GitLab, Bitbucket et Forgejo sur les ordinateurs que vous avez déjà. Chaque job démarre à neuf, sans facture à la minute."
+
+msgid "GitHub Actions, GitLab, Bitbucket and Forgejo"
+msgstr "GitHub Actions, GitLab, Bitbucket et Forgejo"
+
+msgid "Teams that run their CI on Testpilot, and asked to be named here."
+msgstr "Les équipes qui font tourner leur CI sur Testpilot et ont demandé à être nommées ici."
+
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
+msgstr "Seulement ceux qui le demandent. Nous vérifions que la personne peut parler au nom de l'entreprise, et nous n'ajoutons personne de notre côté."
+
+msgid "See them all"
+msgstr "Voir toutes"
+
+msgid "Testpilot Cloud is the same Testpilot, set up with one command in your own Google Cloud, AWS or Azure account."
+msgstr "Testpilot Cloud est le même Testpilot, installé avec une commande dans votre propre compte Google Cloud, AWS ou Azure."
+
+msgid "And from the same setup"
+msgstr "Et avec la même installation"
+
+msgid "Failed jobs explained"
+msgstr "Jobs en échec expliqués"
+
+msgid "A dashboard of every job and dollar"
+msgstr "Un tableau de bord de chaque job et de chaque dollar"
+
+msgid "Messages to your chat"
+msgstr "Messages dans votre chat"
+
+msgid "Explains failed jobs"
+msgstr "Explique les jobs en échec"
+
+msgid "Shows every job and dollar"
+msgstr "Affiche chaque job et chaque dollar"
+
+msgid "Tells your chat"
+msgstr "Prévient votre chat"
+
+msgid "One command to set up, one price a month"
+msgstr "Une commande pour installer, un prix par mois"
+
+
+msgid "A new machine for every job from GitHub, GitLab, Codeberg or Bitbucket, deleted after"
+msgstr "Une machine neuve pour chaque job de GitHub, GitLab, Codeberg ou Bitbucket, supprimée ensuite"
+
+msgid "Reviews of every change"
+msgstr "Revues de chaque modification"
+
+msgid "Dependency scans of GitHub’s jobs"
+msgstr "Analyses des dépendances des jobs de GitHub"
+
+msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud or AWS account, and does the work around it."
+msgstr "Testpilot Cloud exécute chaque job de GitHub, GitLab, Codeberg ou Bitbucket sur une nouvelle machine, dans votre propre compte Google Cloud ou AWS, et s'occupe de tout ce qui l'entoure."
+
+msgid "Testpilot Cloud runs every job from GitHub, GitLab, Codeberg or Bitbucket on a new machine in your own Google Cloud, AWS or Azure account, and does the work around it."
+msgstr "Testpilot Cloud exécute chaque job de GitHub, GitLab, Codeberg ou Bitbucket sur une nouvelle machine, dans votre propre compte Google Cloud, AWS ou Azure, et s'occupe de tout ce qui l'entoure."
+
+msgid "Reviews every change"
+msgstr "Relit chaque modification"
+
+msgid "Scans the dependencies of GitHub’s jobs"
+msgstr "Analyse les dépendances des jobs de GitHub"

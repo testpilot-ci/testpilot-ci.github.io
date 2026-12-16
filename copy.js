@@ -4,8 +4,9 @@
   menu.addEventListener('click', e => e.target.closest('a') && menu.matches(':popover-open') && menu.hidePopover());
 }
 
-// Links to other sites open in a new tab.
-for (const a of document.links) if (a.protocol.startsWith('http') && a.host !== location.host) a.target = '_blank';
+// Links to other sites open in a new tab. The rest of testpilot.ci is not
+// another site.
+for (const a of document.links) if (a.protocol.startsWith('http') && a.host !== location.host && !a.host.endsWith('.testpilot.ci')) a.target = '_blank';
 
 // Copy buttons on code blocks.
 {

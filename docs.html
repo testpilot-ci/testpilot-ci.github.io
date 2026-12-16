@@ -27,6 +27,8 @@
 <style>
 /* The topics on the left, the words, and what is on this page on the right. */
 body::before{display:none}
+/* Nobody reading these wants a notice. */
+.bar{display:none}
 html{scroll-padding-top:92px}
 .docs{display:grid;grid-template-columns:208px minmax(0,720px) 176px;justify-content:space-between;gap:clamp(32px,4vw,64px);max-width:1280px;margin:auto;padding-inline:clamp(16px,2vw,24px)}
 .toc,.here{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 68px);overflow-y:auto;scrollbar-width:none;padding-block:40px;font-size:14px;line-height:20px}
