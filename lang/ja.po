@@ -544,9 +544,6 @@ msgstr "GitHub、GitLab、Codeberg、Bitbucket のジョブごとに新しいマ
 msgid "Reviews of every change"
 msgstr "すべての変更のレビュー"
 
-msgid "Dependency scans of GitHub’s jobs"
-msgstr "GitHub のジョブの依存関係のスキャン"
-
 msgid "Download"
 msgstr "ダウンロード"
 
@@ -672,3 +669,9 @@ msgstr "運用する"
 
 msgid "More"
 msgstr "その他"
+
+msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines, or in your own Google Cloud, AWS or Azure with Testpilot Cloud."
+msgstr "GitHub Actions、GitLab、Bitbucket、Forgejoに対応した無料でオープンソースのCIランナー。自分のマシンで、またはTestpilot Cloudで自分のGoogle Cloud、AWS、Azureのアカウントで動きます。"
+
+msgid "Dependency scans"
+msgstr "依存関係のスキャン"

@@ -532,9 +532,6 @@ msgstr "Uma máquina nova para cada job do GitHub, GitLab, Codeberg ou Bitbucket
 msgid "Reviews of every change"
 msgstr "Revisões de cada alteração"
 
-msgid "Dependency scans of GitHub’s jobs"
-msgstr "Análises de dependências dos jobs do GitHub"
-
 msgid "Run GitHub Actions, GitLab, Bitbucket and Forgejo jobs on the computers you already have. Every job starts clean, and it’s free, so run as much as your machines can take."
 msgstr "Execute jobs do GitHub Actions, GitLab, Bitbucket e Forgejo nos computadores que você já tem. Cada job começa limpo, e é grátis, então execute o quanto as suas máquinas aguentarem."
 
@@ -672,3 +669,9 @@ msgstr "Versões anteriores"
 
 msgid "Every earlier release is on <a href=\"https://github.com/testpilot-ci/testpilot/releases\">the releases page on GitHub</a>."
 msgstr "Todas as versões anteriores estão <a href=\"https://github.com/testpilot-ci/testpilot/releases\">na página de releases do GitHub</a>."
+
+msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines, or in your own Google Cloud, AWS or Azure with Testpilot Cloud."
+msgstr "Runners de CI gratuitos e de código aberto para GitHub Actions, GitLab, Bitbucket e Forgejo nas suas máquinas, ou na sua conta do Google Cloud, AWS ou Azure com o Testpilot Cloud."
+
+msgid "Dependency scans"
+msgstr "Análises de dependências"
