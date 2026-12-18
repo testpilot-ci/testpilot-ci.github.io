@@ -208,8 +208,8 @@ msgstr "O Testpilot só faz conexões de saída, então funciona atrás de qualq
 msgid "Fenced in"
 msgstr "Isolado"
 
-msgid "On Linux, a firewall keeps jobs off your local network and off the host."
-msgstr "No Linux, um firewall mantém os jobs longe da sua rede local e do host."
+msgid "On Linux, Windows and a Mac, jobs are kept off your local network, and on Linux and Windows off the host too."
+msgstr "No Linux, no Windows e em um Mac, os jobs ficam longe da sua rede local e, no Linux e no Windows, também do host."
 
 msgid "Everything logged"
 msgstr "Tudo registrado"

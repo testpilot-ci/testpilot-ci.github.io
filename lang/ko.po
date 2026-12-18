@@ -208,8 +208,8 @@ msgstr "Testpilot은 밖으로만 연결하므로 어떤 방화벽이나 가정�
 msgid "Fenced in"
 msgstr "격리됨"
 
-msgid "On Linux, a firewall keeps jobs off your local network and off the host."
-msgstr "Linux에서는 방화벽이 작업이 로컬 네트워크와 호스트에 접근하지 못하게 막습니다."
+msgid "On Linux, Windows and a Mac, jobs are kept off your local network, and on Linux and Windows off the host too."
+msgstr "Linux, Windows, Mac에서는 작업이 로컬 네트워크에 접근하지 못합니다. Linux와 Windows에서는 호스트에도 접근하지 못합니다."
 
 msgid "Everything logged"
 msgstr "모두 기록"

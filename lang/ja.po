@@ -208,8 +208,8 @@ msgstr "Testpilot は外へ接続するだけなので、どのファイアウ�
 msgid "Fenced in"
 msgstr "隔離"
 
-msgid "On Linux, a firewall keeps jobs off your local network and off the host."
-msgstr "Linux では、ファイアウォールがジョブをローカルネットワークとホストから遠ざけます。"
+msgid "On Linux, Windows and a Mac, jobs are kept off your local network, and on Linux and Windows off the host too."
+msgstr "Linux、Windows、Mac では、ジョブをローカルネットワークから遠ざけます。Linux と Windows ではホストからも遠ざけます。"
 
 msgid "Everything logged"
 msgstr "すべてをログに記録"
