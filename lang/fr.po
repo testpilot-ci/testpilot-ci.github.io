@@ -259,8 +259,8 @@ msgstr "4 jobs réussis sur Testpilot"
 msgid "Start with one machine"
 msgstr "Commencez avec une machine"
 
-msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
-msgstr "Sous Linux, <code>testpilot remove</code> retire Testpilot de l'hôte."
+msgid "On Linux, a Mac and Windows, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "Sous Linux, sur un Mac et sous Windows, <code>testpilot remove</code> retire Testpilot de l'hôte."
 
 msgid "Join others discussing Testpilot."
 msgstr "Rejoignez ceux qui parlent de Testpilot."

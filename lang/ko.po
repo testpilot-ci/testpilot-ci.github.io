@@ -259,8 +259,8 @@ msgstr "Testpilot에서 작업 4개 통과"
 msgid "Start with one machine"
 msgstr "머신 하나로 시작하기"
 
-msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
-msgstr "Linux에서는 <code>testpilot remove</code> 명령으로 호스트에서 Testpilot을 다시 제거할 수 있습니다."
+msgid "On Linux, a Mac and Windows, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "Linux, Mac, Windows에서는 <code>testpilot remove</code> 명령으로 호스트에서 Testpilot을 다시 제거할 수 있습니다."
 
 msgid "Join others discussing Testpilot."
 msgstr "Testpilot을 이야기하는 사람들과 함께하세요."

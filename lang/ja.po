@@ -259,8 +259,8 @@ msgstr "Testpilot で 4 ジョブが成功"
 msgid "Start with one machine"
 msgstr "まずは1台から"
 
-msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
-msgstr "Linux では、<code>testpilot remove</code> でホストから Testpilot を取り除けます。"
+msgid "On Linux, a Mac and Windows, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "Linux、Mac、Windows では、<code>testpilot remove</code> でホストから Testpilot を取り除けます。"
 
 msgid "Join others discussing Testpilot."
 msgstr "Testpilot について話す仲間に加わりましょう。"
