@@ -172,8 +172,8 @@ msgstr "자동차"
 msgid "Device"
 msgstr "기기"
 
-msgid "Containers or virtual machines on a Linux server, ready in seconds."
-msgstr "Linux 서버의 컨테이너 또는 가상 머신이며, 몇 초 만에 준비됩니다."
+msgid "Docker, rootless Podman or virtual machines on a Linux server, ready in seconds."
+msgstr "Linux 서버의 Docker, 루트리스 Podman 또는 가상 머신이며, 몇 초 만에 준비됩니다."
 
 msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
 msgstr "Linux 서버의 KVM 가상 머신, Windows PC의 Hyper-V, 또는 Mac의 Windows on ARM을 사용합니다."
@@ -568,8 +568,8 @@ msgstr "다운로드 파일"
 msgid "Your system"
 msgstr "사용 중인 시스템"
 
-msgid "Containers with Docker, and Linux, Windows and Android machines with QEMU."
-msgstr "Docker 컨테이너, 그리고 QEMU로 실행하는 Linux, Windows, Android 머신."
+msgid "Containers with Docker or rootless Podman, and Linux, Windows and Android machines with QEMU."
+msgstr "Docker 또는 루트리스 Podman 컨테이너, 그리고 QEMU로 실행하는 Linux, Windows, Android 머신."
 
 msgid "The same on an ARM server. Machines of the other kind run too, but slowly."
 msgstr "ARM 서버용 같은 프로그램입니다. 다른 종류의 머신도 실행되지만 느립니다."

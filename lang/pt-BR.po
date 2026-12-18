@@ -172,8 +172,8 @@ msgstr "Carro"
 msgid "Device"
 msgstr "Dispositivo"
 
-msgid "Containers or virtual machines on a Linux server, ready in seconds."
-msgstr "Contêineres ou máquinas virtuais em um servidor Linux, prontos em segundos."
+msgid "Docker, rootless Podman or virtual machines on a Linux server, ready in seconds."
+msgstr "Docker, Podman rootless ou máquinas virtuais em um servidor Linux, prontos em segundos."
 
 msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
 msgstr "Máquinas virtuais com KVM em um servidor Linux, Hyper-V em um PC com Windows ou Windows on ARM em um Mac."
@@ -580,8 +580,8 @@ msgstr "Downloads"
 msgid "Your system"
 msgstr "Seu sistema"
 
-msgid "Containers with Docker, and Linux, Windows and Android machines with QEMU."
-msgstr "Contêineres com Docker, e máquinas Linux, Windows e Android com QEMU."
+msgid "Containers with Docker or rootless Podman, and Linux, Windows and Android machines with QEMU."
+msgstr "Contêineres com Docker ou Podman rootless, e máquinas Linux, Windows e Android com QEMU."
 
 msgid "The same on an ARM server. Machines of the other kind run too, but slowly."
 msgstr "O mesmo num servidor ARM. Máquinas do outro tipo também funcionam, mas devagar."
