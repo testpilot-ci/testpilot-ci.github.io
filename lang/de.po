@@ -175,11 +175,11 @@ msgstr "Gerät"
 msgid "Docker, rootless Podman or virtual machines on a Linux server, ready in seconds."
 msgstr "Docker, Rootless Podman oder virtuelle Maschinen auf einem Linux-Server, in Sekunden bereit."
 
-msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
-msgstr "Virtuelle Maschinen mit KVM auf einem Linux-Server, Hyper-V auf einem Windows-PC oder Windows on ARM auf einem Mac."
+msgid "Virtual machines on Linux, Windows or a Mac. Forgejo’s runner has no Windows build."
+msgstr "Virtuelle Maschinen unter Linux, Windows oder auf einem Mac. Den Runner von Forgejo gibt es nicht für Windows."
 
-msgid "Virtual machines on a Mac with Apple silicon, two at a time."
-msgstr "Virtuelle Maschinen auf einem Mac mit Apple Silicon, zwei gleichzeitig."
+msgid "Virtual machines on a Mac with Apple silicon, two at a time, for every service but Forgejo."
+msgstr "Virtuelle Maschinen auf einem Mac mit Apple Silicon, zwei gleichzeitig, für jeden Dienst außer Forgejo."
 
 msgid "Simulators inside your macOS machines, with no extra pool."
 msgstr "Simulatoren in deinen macOS-Maschinen, ohne zusätzlichen Pool."

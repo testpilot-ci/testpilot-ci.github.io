@@ -175,11 +175,11 @@ msgstr "기기"
 msgid "Docker, rootless Podman or virtual machines on a Linux server, ready in seconds."
 msgstr "Linux 서버의 Docker, 루트리스 Podman 또는 가상 머신이며, 몇 초 만에 준비됩니다."
 
-msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
-msgstr "Linux 서버의 KVM 가상 머신, Windows PC의 Hyper-V, 또는 Mac의 Windows on ARM을 사용합니다."
+msgid "Virtual machines on Linux, Windows or a Mac. Forgejo’s runner has no Windows build."
+msgstr "Linux, Windows 또는 Mac의 가상 머신을 사용합니다. Forgejo의 러너에는 Windows 빌드가 없습니다."
 
-msgid "Virtual machines on a Mac with Apple silicon, two at a time."
-msgstr "Apple silicon을 탑재한 Mac의 가상 머신이며, 한 번에 두 대까지 실행합니다."
+msgid "Virtual machines on a Mac with Apple silicon, two at a time, for every service but Forgejo."
+msgstr "Apple silicon을 탑재한 Mac의 가상 머신이며, 한 번에 두 대까지 실행합니다. Forgejo를 제외한 모든 서비스에서 쓸 수 있습니다."
 
 msgid "Simulators inside your macOS machines, with no extra pool."
 msgstr "macOS 머신 안의 시뮬레이터이며 별도의 풀이 필요 없습니다."

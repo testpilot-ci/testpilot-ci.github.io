@@ -175,11 +175,11 @@ msgstr "デバイス"
 msgid "Docker, rootless Podman or virtual machines on a Linux server, ready in seconds."
 msgstr "Linux サーバー上の Docker、ルートレスPodman、または仮想マシンが、数秒で使えます。"
 
-msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
-msgstr "Linux サーバーでは KVM、Windows PC では Hyper-V、Mac では Windows on ARM の仮想マシンを使います。"
+msgid "Virtual machines on Linux, Windows or a Mac. Forgejo’s runner has no Windows build."
+msgstr "Linux、Windows、Mac 上の仮想マシンを使います。Forgejo のランナーには Windows 版がありません。"
 
-msgid "Virtual machines on a Mac with Apple silicon, two at a time."
-msgstr "Apple シリコンの Mac 上の仮想マシンを、同時に2台まで使えます。"
+msgid "Virtual machines on a Mac with Apple silicon, two at a time, for every service but Forgejo."
+msgstr "Apple シリコンの Mac 上の仮想マシンを、同時に2台まで使えます。Forgejo 以外のすべてのサービスで使えます。"
 
 msgid "Simulators inside your macOS machines, with no extra pool."
 msgstr "macOS のマシンの中のシミュレーターを使うので、追加のプールは要りません。"
