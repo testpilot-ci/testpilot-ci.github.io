@@ -200,6 +200,9 @@ done
 # sizes out.
 sizes=$(curl -fsS --max-time 20 "https://api.github.com/repos/testpilot-ci/testpilot/releases/tags/v$latest" |
   python3 -c 'import json, sys; [print(a["name"], "%.1f MB" % (a["size"] / 1e6)) for a in json.load(sys.stdin)["assets"]]') || sizes=
+# A release whose Windows programs have no Authenticode signature lists
+# windows-unsigned.txt, and the download page says so while it is the newest.
+grep -q '^windows-unsigned.txt ' <<<"$sizes" && live+=" unsigned"
 VERSION=$latest SIZES=$sizes perl -pi -e 'my %size = $ENV{SIZES} =~ /^(\S+) (.+)$/mg;
   s/\{\{VERSION\}\}/$ENV{VERSION}/g; s/\{\{SIZE (\S+)\}\}/$size{$1} \/\/ ""/ge' "$out/download.html"
 

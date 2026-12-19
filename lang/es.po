@@ -661,6 +661,15 @@ msgstr "Instala GnuPG con <code>brew install gnupg</code>. Luego, en una carpeta
 msgid "It should say Valid, signed by <code>CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it."
 msgstr "Debe decir Valid, firmado por <code>CN=Alex Gaetano Padula</code>. Windows aún puede advertir sobre un programa nuevo hasta que lo ejecute suficiente gente."
 
+msgid "In a release with <code>windows-unsigned.txt</code>, PowerShell says NotSigned, and that check of the zip is the only proof. Windows may name an unknown publisher, and a PC with Smart App Control on may refuse the program."
+msgstr "En una versión con <code>windows-unsigned.txt</code>, PowerShell dice NotSigned, y esa verificación del zip es la única prueba. Windows puede indicar un editor desconocido, y una PC con Control Inteligente de Aplicaciones activado puede rechazar el programa."
+
+msgid "The newest release has <code>windows-unsigned.txt</code>."
+msgstr "La versión más reciente tiene <code>windows-unsigned.txt</code>."
+
+msgid "On Windows alone, these lines must show the same hash. That proves only that the zip is the one GitHub serves."
+msgstr "Solo en Windows, estas líneas deben mostrar el mismo hash. Eso prueba solo que el zip es el que entrega GitHub."
+
 msgid "The key"
 msgstr "La clave"
 
