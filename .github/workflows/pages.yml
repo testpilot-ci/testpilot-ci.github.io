@@ -43,11 +43,17 @@ jobs:
       - run: git -C tool checkout -q origin/main
       - run: pip install -qr blog/requirements.txt
       - run: ./users_test.py
+      - run: ./release_test.py
       # LIVE names the parts of the pages that are out, between <!--when NAME-->
       # and <!--/when-->. Each release is live by itself, as v100.
+      # GitHub refuses the release's list of files to a runner that asks
+      # without a token, now and then, so the build asks with one and stops
+      # rather than publish a download page without it.
       - run: ./build.sh _site bins tool/brand
         env:
           LIVE: cloud bitbucket azure review explain scan dashboard chat
+          GH_TOKEN: ${{ github.token }}
+          NEED_RELEASE: yes
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
