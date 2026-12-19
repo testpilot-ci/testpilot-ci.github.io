@@ -640,6 +640,15 @@ msgstr "zip의 압축을 풀고 PowerShell에서 프로그램의 서명을 살�
 msgid "Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above."
 msgstr "Windows에는 gpgv가 없으므로 zip 자체는 위와 같이 Linux나 Mac 컴퓨터에서 확인하십시오."
 
+msgid "Then unpack it with <code>tar xzf testpilot-linux-amd64.tar.gz</code>."
+msgstr "그다음 <code>tar xzf testpilot-linux-amd64.tar.gz</code>로 압축을 풉니다."
+
+msgid "Install GnuPG with <code>brew install gnupg</code>. Then, in a new folder, download and check the same way."
+msgstr "<code>brew install gnupg</code>로 GnuPG를 설치합니다. 그다음 새 폴더에 같은 방법으로 내려받아 확인합니다."
+
+msgid "It should say Valid, signed by <code>CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it."
+msgstr "Valid, 그리고 <code>CN=Alex Gaetano Padula</code>의 서명이라고 나와야 합니다. 새 프로그램은 충분히 많은 사람이 실행하기 전까지 Windows가 경고할 수 있습니다."
+
 msgid "The key"
 msgstr "키"
 

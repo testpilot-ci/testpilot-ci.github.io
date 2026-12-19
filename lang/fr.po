@@ -640,6 +640,15 @@ msgstr "Décompressez le zip, et regardez la signature du programme dans PowerSh
 msgid "Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above."
 msgstr "Windows n'a pas gpgv, donc vérifiez le zip lui-même sur un ordinateur Linux ou Mac, comme ci-dessus."
 
+msgid "Then unpack it with <code>tar xzf testpilot-linux-amd64.tar.gz</code>."
+msgstr "Décompressez-la ensuite avec <code>tar xzf testpilot-linux-amd64.tar.gz</code>."
+
+msgid "Install GnuPG with <code>brew install gnupg</code>. Then, in a new folder, download and check the same way."
+msgstr "Installez GnuPG avec <code>brew install gnupg</code>. Puis, dans un nouveau dossier, téléchargez et vérifiez de la même façon."
+
+msgid "It should say Valid, signed by <code>CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it."
+msgstr "Il doit indiquer Valid, avec pour signataire <code>CN=Alex Gaetano Padula</code>. Windows peut encore avertir pour un nouveau programme, tant que peu de gens l'ont lancé."
+
 msgid "The key"
 msgstr "La clé"
 

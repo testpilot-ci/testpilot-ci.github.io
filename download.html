@@ -192,14 +192,14 @@ sha256sum -c --ignore-missing checksums.txt</pre></div>
         <div class="card code said"><pre translate="no">gpgv:                using EDDSA key 56449EC587288155E9334E5B9C2F1D25C8B2BA06
 gpgv: Good signature from "Alex Gaetano Padula (Testpilot release signing)"
 testpilot-linux-amd64.tar.gz: OK</pre></div>
-        <p>Then unpack it with <code translate="no">tar xzf testpilot-linux-amd64.tar.gz</code>.</p>
+        <p>Then unpack it with <code>tar xzf testpilot-linux-amd64.tar.gz</code>.</p>
       </div>
     </details>
 
     <details class="fold" data-os="macos">
       <summary><span translate="no">macOS</span></summary>
       <div>
-        <p>Install GnuPG with <code translate="no">brew install gnupg</code>. Then, in a new folder, download and check the same way.</p>
+        <p>Install GnuPG with <code>brew install gnupg</code>. Then, in a new folder, download and check the same way.</p>
         <div class="card code"><div class="cap"><span>Terminal</span></div><pre translate="no">base=https://github.com/testpilot-ci/testpilot/releases/latest/download
 curl -fsSL --remote-name-all $base/testpilot-darwin-arm64.tar.gz $base/checksums.txt $base/checksums.txt.asc
 curl -fsSLO https://testpilot.ci/key.gpg
@@ -222,7 +222,7 @@ codesign -vvvv -R=notarized --check-notarization testpilot</pre></div>
         <p>Unpack the zip, and look at the program’s signature in PowerShell. It is also under Digital Signatures in the file’s Properties.</p>
         <div class="card code"><div class="cap"><span translate="no">PowerShell</span></div><pre translate="no">$s = Get-AuthenticodeSignature .\testpilot.exe
 $s.Status; $s.SignerCertificate.Subject</pre></div>
-        <p>It should say Valid, signed by <code translate="no">CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it.</p>
+        <p>It should say Valid, signed by <code>CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it.</p>
         <p>Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above.</p>
       </div>
     </details>

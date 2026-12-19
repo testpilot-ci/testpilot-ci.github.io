@@ -640,6 +640,15 @@ msgstr "zip を展開し、PowerShell でプログラムの署名を確認しま
 msgid "Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above."
 msgstr "Windows には gpgv がないので、zip そのものは上のように Linux か Mac のコンピューターで確認してください。"
 
+msgid "Then unpack it with <code>tar xzf testpilot-linux-amd64.tar.gz</code>."
+msgstr "その後、<code>tar xzf testpilot-linux-amd64.tar.gz</code> で展開します。"
+
+msgid "Install GnuPG with <code>brew install gnupg</code>. Then, in a new folder, download and check the same way."
+msgstr "<code>brew install gnupg</code> で GnuPG をインストールします。それから新しいフォルダに、同じようにダウンロードして確認します。"
+
+msgid "It should say Valid, signed by <code>CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it."
+msgstr "Valid と、<code>CN=Alex Gaetano Padula</code> による署名が表示されるはずです。新しいプログラムには、十分な人が実行するまで Windows が警告を出すことがあります。"
+
 msgid "The key"
 msgstr "キー"
 
