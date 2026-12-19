@@ -197,9 +197,10 @@ done
 
 # The download page names the newest release, and the size of each of its
 # files as GitHub gives them. Without an answer from GitHub it leaves the
-# sizes out.
-sizes=$(curl -fsS --max-time 20 "https://api.github.com/repos/testpilot-ci/testpilot/releases/tags/v$latest" |
-  python3 -c 'import json, sys; [print(a["name"], "%.1f MB" % (a["size"] / 1e6)) for a in json.load(sys.stdin)["assets"]]') || sizes=
+# sizes out, unless NEED_RELEASE is set, as the publish workflow sets it, so
+# that no page goes out without them and the sentence below.
+sizes=$(./release.sh "v$latest") || sizes=
+[ -n "$sizes" ] || [ -z "${NEED_RELEASE-}" ] || { echo "so the site is not built"; exit 1; }
 # A release whose Windows programs have no Authenticode signature lists
 # windows-unsigned.txt, and the download page says so while it is the newest.
 grep -q '^windows-unsigned.txt ' <<<"$sizes" && live+=" unsigned"
