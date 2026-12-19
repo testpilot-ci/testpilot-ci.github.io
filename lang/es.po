@@ -280,6 +280,9 @@ msgstr "4 tareas pasaron en Testpilot"
 msgid "Badge"
 msgstr "Insignia"
 
+msgid "Split"
+msgstr "División"
+
 msgid "Agents"
 msgstr "Agentes"
 

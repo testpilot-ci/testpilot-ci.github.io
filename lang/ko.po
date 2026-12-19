@@ -340,6 +340,9 @@ msgstr "에이전트"
 msgid "Badge"
 msgstr "배지"
 
+msgid "Split"
+msgstr "나누기"
+
 msgid "Config"
 msgstr "설정"
 

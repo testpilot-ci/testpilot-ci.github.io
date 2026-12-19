@@ -340,6 +340,9 @@ msgstr "Agentes"
 msgid "Badge"
 msgstr "Selo"
 
+msgid "Split"
+msgstr "Divisão"
+
 msgid "Config"
 msgstr "Config"
 

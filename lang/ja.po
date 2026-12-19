@@ -340,6 +340,9 @@ msgstr "エージェント"
 msgid "Badge"
 msgstr "バッジ"
 
+msgid "Split"
+msgstr "分割"
+
 msgid "Config"
 msgstr "設定"
 
