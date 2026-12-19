@@ -172,14 +172,14 @@ msgstr "Auto"
 msgid "Device"
 msgstr "Gerät"
 
-msgid "Containers or virtual machines on a Linux server, ready in seconds."
-msgstr "Container oder virtuelle Maschinen auf einem Linux-Server, in Sekunden bereit."
+msgid "Docker, rootless Podman or virtual machines on a Linux server, ready in seconds."
+msgstr "Docker, Rootless Podman oder virtuelle Maschinen auf einem Linux-Server, in Sekunden bereit."
 
-msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
-msgstr "Virtuelle Maschinen mit KVM auf einem Linux-Server, Hyper-V auf einem Windows-PC oder Windows on ARM auf einem Mac."
+msgid "Virtual machines on Linux, Windows or a Mac. Forgejo’s runner has no Windows build."
+msgstr "Virtuelle Maschinen unter Linux, Windows oder auf einem Mac. Den Runner von Forgejo gibt es nicht für Windows."
 
-msgid "Virtual machines on a Mac with Apple silicon, two at a time."
-msgstr "Virtuelle Maschinen auf einem Mac mit Apple Silicon, zwei gleichzeitig."
+msgid "Virtual machines on a Mac with Apple silicon, two at a time, for every service but Forgejo."
+msgstr "Virtuelle Maschinen auf einem Mac mit Apple Silicon, zwei gleichzeitig, für jeden Dienst außer Forgejo."
 
 msgid "Simulators inside your macOS machines, with no extra pool."
 msgstr "Simulatoren in deinen macOS-Maschinen, ohne zusätzlichen Pool."
@@ -208,8 +208,8 @@ msgstr "Testpilot ruft nur nach außen, also funktioniert es hinter jeder Firewa
 msgid "Fenced in"
 msgstr "Eingezäunt"
 
-msgid "On Linux, a firewall keeps jobs off your local network and off the host."
-msgstr "Unter Linux hält eine Firewall Jobs von deinem lokalen Netzwerk und vom Host fern."
+msgid "On Linux, Windows and a Mac, jobs are kept off your local network, and on Linux and Windows off the host too."
+msgstr "Unter Linux, Windows und auf einem Mac bleiben Jobs von deinem lokalen Netz fern, unter Linux und Windows auch vom Host."
 
 msgid "Everything logged"
 msgstr "Alles im Log"
@@ -259,8 +259,8 @@ msgstr "4 Jobs auf Testpilot bestanden"
 msgid "Start with one machine"
 msgstr "Starte mit einer Maschine"
 
-msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
-msgstr "Unter Linux entfernt <code>testpilot remove</code> Testpilot wieder vom Host."
+msgid "On Linux, a Mac and Windows, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "Unter Linux, auf einem Mac und unter Windows entfernt <code>testpilot remove</code> Testpilot wieder vom Host."
 
 msgid "Join others discussing Testpilot."
 msgstr "Diskutiere mit anderen über Testpilot."
@@ -339,6 +339,9 @@ msgstr "Agents"
 
 msgid "Badge"
 msgstr "Badge"
+
+msgid "Split"
+msgstr "Aufteilen"
 
 msgid "Config"
 msgstr "Config"
@@ -568,8 +571,8 @@ msgstr "Downloads"
 msgid "Your system"
 msgstr "Dein System"
 
-msgid "Containers with Docker, and Linux, Windows and Android machines with QEMU."
-msgstr "Container mit Docker sowie Linux-, Windows- und Android-Maschinen mit QEMU."
+msgid "Containers with Docker or rootless Podman, and Linux, Windows and Android machines with QEMU."
+msgstr "Container mit Docker oder Rootless Podman sowie Linux-, Windows- und Android-Maschinen mit QEMU."
 
 msgid "The same on an ARM server. Machines of the other kind run too, but slowly."
 msgstr "Dasselbe auf einem ARM-Server. Maschinen der anderen Art laufen auch, aber langsam."
@@ -636,6 +639,24 @@ msgstr "Entpacke die zip-Datei und sieh dir die Signatur des Programms in PowerS
 
 msgid "Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above."
 msgstr "Windows hat kein gpgv. Prüfe die zip-Datei selbst also auf einem Linux- oder Mac-Computer, wie oben."
+
+msgid "Then unpack it with <code>tar xzf testpilot-linux-amd64.tar.gz</code>."
+msgstr "Entpacke sie dann mit <code>tar xzf testpilot-linux-amd64.tar.gz</code>."
+
+msgid "Install GnuPG with <code>brew install gnupg</code>. Then, in a new folder, download and check the same way."
+msgstr "Installiere GnuPG mit <code>brew install gnupg</code>. Lade dann in einem neuen Ordner auf dieselbe Weise herunter und prüfe."
+
+msgid "It should say Valid, signed by <code>CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it."
+msgstr "Es sollte Valid zeigen, signiert von <code>CN=Alex Gaetano Padula</code>. Windows warnt vielleicht trotzdem vor einem neuen Programm, bis genug Leute es ausgeführt haben."
+
+msgid "In a release with <code>windows-unsigned.txt</code>, PowerShell says NotSigned, and that check of the zip is the only proof. Windows may name an unknown publisher, and a PC with Smart App Control on may refuse the program."
+msgstr "In einem Release mit <code>windows-unsigned.txt</code> zeigt PowerShell NotSigned, und diese Prüfung der zip-Datei ist der einzige Beweis. Windows nennt vielleicht einen unbekannten Herausgeber, und ein PC mit eingeschalteter intelligenter App-Steuerung lehnt das Programm womöglich ab."
+
+msgid "The newest release has <code>windows-unsigned.txt</code>."
+msgstr "Das neueste Release hat <code>windows-unsigned.txt</code>."
+
+msgid "On Windows alone, these lines must show the same hash. That proves only that the zip is the one GitHub serves."
+msgstr "Allein unter Windows müssen diese Zeilen denselben Hash zeigen. Das beweist nur, dass die zip-Datei die ist, die GitHub ausliefert."
 
 msgid "The key"
 msgstr "Der Schlüssel"

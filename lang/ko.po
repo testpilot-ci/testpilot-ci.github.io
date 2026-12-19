@@ -172,14 +172,14 @@ msgstr "자동차"
 msgid "Device"
 msgstr "기기"
 
-msgid "Containers or virtual machines on a Linux server, ready in seconds."
-msgstr "Linux 서버의 컨테이너 또는 가상 머신이며, 몇 초 만에 준비됩니다."
+msgid "Docker, rootless Podman or virtual machines on a Linux server, ready in seconds."
+msgstr "Linux 서버의 Docker, 루트리스 Podman 또는 가상 머신이며, 몇 초 만에 준비됩니다."
 
-msgid "Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac."
-msgstr "Linux 서버의 KVM 가상 머신, Windows PC의 Hyper-V, 또는 Mac의 Windows on ARM을 사용합니다."
+msgid "Virtual machines on Linux, Windows or a Mac. Forgejo’s runner has no Windows build."
+msgstr "Linux, Windows 또는 Mac의 가상 머신을 사용합니다. Forgejo의 러너에는 Windows 빌드가 없습니다."
 
-msgid "Virtual machines on a Mac with Apple silicon, two at a time."
-msgstr "Apple silicon을 탑재한 Mac의 가상 머신이며, 한 번에 두 대까지 실행합니다."
+msgid "Virtual machines on a Mac with Apple silicon, two at a time, for every service but Forgejo."
+msgstr "Apple silicon을 탑재한 Mac의 가상 머신이며, 한 번에 두 대까지 실행합니다. Forgejo를 제외한 모든 서비스에서 쓸 수 있습니다."
 
 msgid "Simulators inside your macOS machines, with no extra pool."
 msgstr "macOS 머신 안의 시뮬레이터이며 별도의 풀이 필요 없습니다."
@@ -208,8 +208,8 @@ msgstr "Testpilot은 밖으로만 연결하므로 어떤 방화벽이나 가정�
 msgid "Fenced in"
 msgstr "격리됨"
 
-msgid "On Linux, a firewall keeps jobs off your local network and off the host."
-msgstr "Linux에서는 방화벽이 작업이 로컬 네트워크와 호스트에 접근하지 못하게 막습니다."
+msgid "On Linux, Windows and a Mac, jobs are kept off your local network, and on Linux and Windows off the host too."
+msgstr "Linux, Windows, Mac에서는 작업이 로컬 네트워크에 접근하지 못합니다. Linux와 Windows에서는 호스트에도 접근하지 못합니다."
 
 msgid "Everything logged"
 msgstr "모두 기록"
@@ -259,8 +259,8 @@ msgstr "Testpilot에서 작업 4개 통과"
 msgid "Start with one machine"
 msgstr "머신 하나로 시작하기"
 
-msgid "On Linux, <code>testpilot remove</code> takes Testpilot off the host again."
-msgstr "Linux에서는 <code>testpilot remove</code> 명령으로 호스트에서 Testpilot을 다시 제거할 수 있습니다."
+msgid "On Linux, a Mac and Windows, <code>testpilot remove</code> takes Testpilot off the host again."
+msgstr "Linux, Mac, Windows에서는 <code>testpilot remove</code> 명령으로 호스트에서 Testpilot을 다시 제거할 수 있습니다."
 
 msgid "Join others discussing Testpilot."
 msgstr "Testpilot을 이야기하는 사람들과 함께하세요."
@@ -339,6 +339,9 @@ msgstr "에이전트"
 
 msgid "Badge"
 msgstr "배지"
+
+msgid "Split"
+msgstr "나누기"
 
 msgid "Config"
 msgstr "설정"
@@ -568,8 +571,8 @@ msgstr "다운로드 파일"
 msgid "Your system"
 msgstr "사용 중인 시스템"
 
-msgid "Containers with Docker, and Linux, Windows and Android machines with QEMU."
-msgstr "Docker 컨테이너, 그리고 QEMU로 실행하는 Linux, Windows, Android 머신."
+msgid "Containers with Docker or rootless Podman, and Linux, Windows and Android machines with QEMU."
+msgstr "Docker 또는 루트리스 Podman 컨테이너, 그리고 QEMU로 실행하는 Linux, Windows, Android 머신."
 
 msgid "The same on an ARM server. Machines of the other kind run too, but slowly."
 msgstr "ARM 서버용 같은 프로그램입니다. 다른 종류의 머신도 실행되지만 느립니다."
@@ -636,6 +639,24 @@ msgstr "zip의 압축을 풀고 PowerShell에서 프로그램의 서명을 살�
 
 msgid "Windows has no gpgv, so check the zip itself on a Linux or Mac computer, as above."
 msgstr "Windows에는 gpgv가 없으므로 zip 자체는 위와 같이 Linux나 Mac 컴퓨터에서 확인하십시오."
+
+msgid "Then unpack it with <code>tar xzf testpilot-linux-amd64.tar.gz</code>."
+msgstr "그다음 <code>tar xzf testpilot-linux-amd64.tar.gz</code>로 압축을 풉니다."
+
+msgid "Install GnuPG with <code>brew install gnupg</code>. Then, in a new folder, download and check the same way."
+msgstr "<code>brew install gnupg</code>로 GnuPG를 설치합니다. 그다음 새 폴더에 같은 방법으로 내려받아 확인합니다."
+
+msgid "It should say Valid, signed by <code>CN=Alex Gaetano Padula</code>. Windows may still warn about a new program until enough people have run it."
+msgstr "Valid, 그리고 <code>CN=Alex Gaetano Padula</code>의 서명이라고 나와야 합니다. 새 프로그램은 충분히 많은 사람이 실행하기 전까지 Windows가 경고할 수 있습니다."
+
+msgid "In a release with <code>windows-unsigned.txt</code>, PowerShell says NotSigned, and that check of the zip is the only proof. Windows may name an unknown publisher, and a PC with Smart App Control on may refuse the program."
+msgstr "<code>windows-unsigned.txt</code>가 있는 릴리스에서는 PowerShell이 NotSigned라고 알리며, 이 zip 확인이 유일한 증명입니다. Windows가 게시자를 알 수 없다고 표시할 수 있고, 스마트 앱 컨트롤이 켜진 PC는 프로그램을 거부할 수 있습니다."
+
+msgid "The newest release has <code>windows-unsigned.txt</code>."
+msgstr "최신 릴리스에는 <code>windows-unsigned.txt</code>가 있습니다."
+
+msgid "On Windows alone, these lines must show the same hash. That proves only that the zip is the one GitHub serves."
+msgstr "Windows만으로 확인한다면 아래 줄들이 같은 해시를 보여야 합니다. 이것은 zip이 GitHub가 제공하는 것과 같다는 것만 증명합니다."
 
 msgid "The key"
 msgstr "키"

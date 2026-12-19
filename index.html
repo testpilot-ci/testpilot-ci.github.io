@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","description":"Self-hosted CI runners for GitHub Actions, GitLab,<!--when bitbucket--> Bitbucket,<!--/when--> Forgejo or any git service, on machines you can reach or in the cloud. Free and open source.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Testpilot","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","description":"Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo, on your own machines or in your own cloud.","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/testpilot-ci/testpilot"}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -349,9 +349,9 @@ jobs:
         <button type="button" class="kind" aria-pressed="false" data-kind="car">Car</button>
       </div>
       <div class="card code"><div class="cap"><span id="swapcap"></span><button class="copy" type="button">Copy</button></div><pre id="swapfile"></pre></div>
-      <p class="hint" data-os="linux">Containers or virtual machines on a Linux server, ready in seconds.</p>
-      <p class="hint" data-os="windows" hidden>Virtual machines with KVM on a Linux server, Hyper-V on a Windows PC, or Windows on ARM on a Mac.</p>
-      <p class="hint" data-os="macos" hidden>Virtual machines on a Mac with Apple silicon, two at a time.</p>
+      <p class="hint" data-os="linux">Docker, rootless Podman or virtual machines on a Linux server, ready in seconds.</p>
+      <p class="hint" data-os="windows" hidden>Virtual machines on Linux, Windows or a Mac. Forgejo’s runner has no Windows build.</p>
+      <p class="hint" data-os="macos" hidden>Virtual machines on a Mac with Apple silicon, two at a time, for every service but Forgejo.</p>
       <p class="hint" data-os="apple" hidden>Simulators inside your macOS machines, with no extra pool.</p>
       <p class="hint" data-os="android" hidden>Emulators inside virtual machines on a Linux server.</p>
       <p class="hint" data-os="browser" hidden>A fresh Chrome for every job, in the Linux image with more tools. Good for agents, screenshots and Playwright.</p>
@@ -365,7 +365,7 @@ jobs:
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 12 20 3.500M16 7.500l3 3"/></svg><h3>Keys stay put</h3><p>Jobs never see the key to your git service.</p></div>
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="1.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg><h3>No open ports</h3><p>Testpilot only calls out, so it works behind any firewall or home router.</p></div>
 <!--when v090-->
-    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.500"/><path d="M3 12h18M9.500 5v7M14.500 12v7"/></svg><h3>Fenced in</h3><p>On Linux, a firewall keeps jobs off your local network and off the host.</p></div>
+    <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.500"/><path d="M3 12h18M9.500 5v7M14.500 12v7"/></svg><h3>Fenced in</h3><p>On Linux, Windows and a Mac, jobs are kept off your local network, and on Linux and Windows off the host too.</p></div>
 <!--/when-->
     <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><h3>Everything logged</h3><p><code>testpilot why</code> shows what went wrong, and you can keep a failed job's machine.</p></div>
   </div>
@@ -411,7 +411,7 @@ jobs:
     <h2>Start with one machine</h2>
     <div class="ctas"><a class="btn big solid" href="docs.html#setup"><span>Get started</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a></div>
 <!--when v090-->
-    <p class="hint">On Linux, <code>testpilot remove</code> takes Testpilot off the host again.</p>
+    <p class="hint">On Linux, a Mac and Windows, <code>testpilot remove</code> takes Testpilot off the host again.</p>
 <!--/when-->
   </div>
 </section>

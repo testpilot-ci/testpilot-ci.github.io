@@ -174,9 +174,12 @@ menu() { # selected version
   printf '<details class="pick ver"><summary><span translate="no">%s</span><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary><div><nav>%s</nav></div></details>' "${name[$1]:-v$1}" "$o"
 }
 
+# The docs go by file, as the help of 1.1.0 is longer than one variable of
+# the environment may be.
 fill() { # file version robots name
-  TOC=$(cat "$tmp/$4.toc") DOCS=$(cat "$tmp/$4.docs") MENU=$(menu "$2") ROBOTS=$3 SITE=$site \
-    perl -0pi -e 's/\{\{(TOC|DOCS|MENU|ROBOTS|SITE)\}\}/$ENV{$1}/g' "$1"
+  TOC=$tmp/$4.toc DOCS=$tmp/$4.docs MENU=$(menu "$2") ROBOTS=$3 SITE=$site \
+    perl -0pi -e 'BEGIN { for (qw(TOC DOCS)) { open my $f, "<", $ENV{$_} or die; local $/; ($ENV{$_} = <$f>) =~ s/\n\z// } }
+      s/\{\{(TOC|DOCS|MENU|ROBOTS|SITE)\}\}/$ENV{$1}/g' "$1"
 }
 
 rm -rf "$out" && mkdir -p "$out"
@@ -197,6 +200,9 @@ done
 # sizes out.
 sizes=$(curl -fsS --max-time 20 "https://api.github.com/repos/testpilot-ci/testpilot/releases/tags/v$latest" |
   python3 -c 'import json, sys; [print(a["name"], "%.1f MB" % (a["size"] / 1e6)) for a in json.load(sys.stdin)["assets"]]') || sizes=
+# A release whose Windows programs have no Authenticode signature lists
+# windows-unsigned.txt, and the download page says so while it is the newest.
+grep -q '^windows-unsigned.txt ' <<<"$sizes" && live+=" unsigned"
 VERSION=$latest SIZES=$sizes perl -pi -e 'my %size = $ENV{SIZES} =~ /^(\S+) (.+)$/mg;
   s/\{\{VERSION\}\}/$ENV{VERSION}/g; s/\{\{SIZE (\S+)\}\}/$size{$1} \/\/ ""/ge' "$out/download.html"
 
