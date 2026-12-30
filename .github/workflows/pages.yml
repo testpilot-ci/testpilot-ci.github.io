@@ -51,7 +51,7 @@ jobs:
       # rather than publish a download page without it.
       - run: ./build.sh _site bins tool/brand
         env:
-          LIVE: cloud bitbucket azure review explain scan dashboard chat
+          LIVE: bitbucket azure review explain scan dashboard chat
           GH_TOKEN: ${{ github.token }}
           NEED_RELEASE: yes
       - uses: actions/upload-pages-artifact@v5

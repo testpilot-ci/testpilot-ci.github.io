@@ -511,6 +511,9 @@ msgstr "Qui est ajouté"
 msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves, customers of Testpilot Cloud included."
 msgstr "Seulement ceux qui le demandent. Nous vérifions que la personne peut parler au nom de l'entreprise, et nous n'ajoutons personne de notre côté, pas même les clients de Testpilot Cloud."
 
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
+msgstr "Seulement ceux qui le demandent. Nous vérifions que la personne peut parler au nom de l'entreprise, et nous n'ajoutons personne de notre côté."
+
 msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
 msgstr "Des runners CI auto-hébergés pour GitHub Actions, GitLab, Bitbucket, Forgejo ou tout service git, sur des machines à votre portée ou dans le cloud. Gratuit et open source."
 
@@ -693,6 +696,9 @@ msgstr "C'est un SVG de 20 ko ou moins, avec un fond transparent et rien que des
 
 msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines, or in your own Google Cloud, AWS or Azure with Testpilot Cloud."
 msgstr "Des runners CI gratuits et open source pour GitHub Actions, GitLab, Bitbucket et Forgejo sur vos machines, ou dans votre compte Google Cloud, AWS ou Azure avec Testpilot Cloud."
+
+msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines."
+msgstr "Des runners CI gratuits et open source pour GitHub Actions, GitLab, Bitbucket et Forgejo sur vos machines."
 
 msgid "Dependency scans"
 msgstr "Analyses des dépendances"

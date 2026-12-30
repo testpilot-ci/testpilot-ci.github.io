@@ -511,6 +511,9 @@ msgstr "Quem entra"
 msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves, customers of Testpilot Cloud included."
 msgstr "Só quem pede. Conferimos se quem pede pode falar pela empresa, e não incluímos ninguém por conta própria, nem clientes do Testpilot Cloud."
 
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
+msgstr "Só quem pede. Conferimos se quem pede pode falar pela empresa, e não incluímos ninguém por conta própria."
+
 msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
 msgstr "Runners de CI auto-hospedados para GitHub Actions, GitLab, Bitbucket, Forgejo ou qualquer serviço git, em máquinas que você alcança ou na nuvem. Grátis e de código aberto."
 
@@ -693,6 +696,9 @@ msgstr "Todas as versões anteriores estão <a href=\"https://github.com/testpil
 
 msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines, or in your own Google Cloud, AWS or Azure with Testpilot Cloud."
 msgstr "Runners de CI gratuitos e de código aberto para GitHub Actions, GitLab, Bitbucket e Forgejo nas suas máquinas, ou na sua conta do Google Cloud, AWS ou Azure com o Testpilot Cloud."
+
+msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines."
+msgstr "Runners de CI gratuitos e de código aberto para GitHub Actions, GitLab, Bitbucket e Forgejo nas suas máquinas."
 
 msgid "Dependency scans"
 msgstr "Análises de dependências"
