@@ -523,6 +523,9 @@ msgstr "掲載の対象"
 msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves, customers of Testpilot Cloud included."
 msgstr "依頼があったチームだけです。依頼者が会社を代表できることを確認します。Testpilot Cloud のお客様も含め、こちらから勝手に追加することはありません。"
 
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
+msgstr "依頼があったチームだけです。依頼者が会社を代表できることを確認します。こちらから勝手に追加することはありません。"
+
 msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
 msgstr "GitHub Actions、GitLab、Bitbucket、Forgejo などあらゆる Git サービスのためのセルフホスト CI ランナーです。手元のマシンでもクラウドでも動きます。無料のオープンソースです。"
 
@@ -693,6 +696,9 @@ msgstr "その他"
 
 msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines, or in your own Google Cloud, AWS or Azure with Testpilot Cloud."
 msgstr "GitHub Actions、GitLab、Bitbucket、Forgejoに対応した無料でオープンソースのCIランナー。自分のマシンで、またはTestpilot Cloudで自分のGoogle Cloud、AWS、Azureのアカウントで動きます。"
+
+msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines."
+msgstr "GitHub Actions、GitLab、Bitbucket、Forgejoに対応した無料でオープンソースのCIランナー。自分のマシンで動きます。"
 
 msgid "Dependency scans"
 msgstr "依存関係のスキャン"

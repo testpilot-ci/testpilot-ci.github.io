@@ -5,7 +5,7 @@ author: Alex Gaetano Padula
 website: https://alexpadula.com
 ---
 
-[Testpilot 1.0.0](https://github.com/testpilot-ci/testpilot/releases/tag/v1.0.0) is out today, on the day [Testpilot Cloud opens to everyone](testpilot-cloud-is-generally-available.html). It’s the first release with a promise attached.
+[Testpilot 1.0.0](https://github.com/testpilot-ci/testpilot/releases/tag/v1.0.0) is out today. It’s the first release with a promise attached.
 
 Until now, every release was free to break things. A setting could change its name between one version and the next, and the notes told you what to edit. That was the right way to get to a design worth keeping. It’s the wrong way to treat people who run their CI on it.
 
@@ -117,10 +117,6 @@ runs-on: testpilot-srv-a.linux
 ```
 
 A pool with a scale set and one without, with the same labels, share the jobs. `testpilot check` proves the App may make one first, and `testpilot remove` deletes this host’s, and never one that another host or program made. Without `GITHUB_SCALE_SET`, a pool works as before. Either way, a pool makes at most 8 calls to its service at once, and waits when the service says it has had too many. This works with GitHub only.
-
-## Testpilot Cloud in the docs
-
-`testpilot help cloud` says what [Testpilot Cloud](https://cloud.testpilot.ci/) is, where to get it, and that free Testpilot needs none of it. Its own help, `testpilot cloud help`, covers the rest.
 
 ## Before you upgrade
 

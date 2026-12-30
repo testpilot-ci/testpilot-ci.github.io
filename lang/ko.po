@@ -523,6 +523,9 @@ msgstr "올라가는 곳"
 msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves, customers of Testpilot Cloud included."
 msgstr "요청한 곳만 올라갑니다. 요청한 분이 회사를 대표할 수 있는지 확인하며, Testpilot Cloud 고객을 포함해 저희가 임의로 추가하는 곳은 없습니다."
 
+msgid "Only those who ask. We check that whoever asks can speak for the company, and we add nobody by ourselves."
+msgstr "요청한 곳만 올라갑니다. 요청한 분이 회사를 대표할 수 있는지 확인하며, 저희가 임의로 추가하는 곳은 없습니다."
+
 msgid "Self-hosted CI runners for GitHub Actions, GitLab, Bitbucket, Forgejo or any git service, on machines you can reach or in the cloud. Free and open source."
 msgstr "GitHub Actions, GitLab, Bitbucket, Forgejo 등 모든 Git 서비스를 위한 자체 호스팅 CI 러너입니다. 접근할 수 있는 머신이나 클라우드에서 실행합니다. 무료 오픈 소스입니다."
 
@@ -693,6 +696,9 @@ msgstr "더 보기"
 
 msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines, or in your own Google Cloud, AWS or Azure with Testpilot Cloud."
 msgstr "GitHub Actions, GitLab, Bitbucket, Forgejo를 위한 무료 오픈 소스 CI 러너. 내 머신에서, 또는 Testpilot Cloud로 내 Google Cloud, AWS, Azure 계정에서 실행합니다."
+
+msgid "Free, open source CI runners for GitHub Actions, GitLab, Bitbucket and Forgejo on your own machines."
+msgstr "GitHub Actions, GitLab, Bitbucket, Forgejo를 위한 무료 오픈 소스 CI 러너. 내 머신에서 실행합니다."
 
 msgid "Dependency scans"
 msgstr "의존성 스캔"
